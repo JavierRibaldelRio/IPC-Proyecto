@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- B10 - Registrar pedido (ventana modal). Al prototipo se le añade el Proveedor: el pago tiene que ir a alguien. -->
+<VBox prefWidth="640.0" spacing="12.0" styleClass="fondo" stylesheets="@estilo.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="javafxmlapplication.RegistrarPedidoController">
+   <children>
+      <Label alignment="CENTER" maxWidth="1.7976931348623157E308" styleClass="titulo" text="Registrar Pedido" />
+      <Label styleClass="obligatorio" text="*Datos obligatorios" />
+      <GridPane hgap="10.0" vgap="8.0">
+         <columnConstraints>
+            <ColumnConstraints halignment="RIGHT" minWidth="10.0" prefWidth="120.0" />
+            <ColumnConstraints minWidth="10.0" prefWidth="260.0" />
+            <ColumnConstraints minWidth="10.0" prefWidth="200.0" />
+         </columnConstraints>
+         <rowConstraints>
+            <RowConstraints minHeight="10.0" prefHeight="30.0" />
+            <RowConstraints minHeight="10.0" prefHeight="30.0" />
+            <RowConstraints minHeight="10.0" prefHeight="30.0" />
+            <RowConstraints minHeight="10.0" prefHeight="30.0" />
+         </rowConstraints>
+         <children>
+            <Label contentDisplay="RIGHT" text="Proveedor:" GridPane.rowIndex="0">
+               <graphic><Label styleClass="obligatorio" text="*" /></graphic>
+            </Label>
+            <ComboBox fx:id="proveedorCombo" maxWidth="1.7976931348623157E308" promptText="Elige un proveedor" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+            <Label contentDisplay="RIGHT" text="Producto:" GridPane.rowIndex="1">
+               <graphic><Label styleClass="obligatorio" text="*" /></graphic>
+            </Label>
+            <ComboBox fx:id="productoCombo" maxWidth="1.7976931348623157E308" promptText="Elige un producto" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+            <Label contentDisplay="RIGHT" text="Cantidad:" GridPane.rowIndex="2">
+               <graphic><Label styleClass="obligatorio" text="*" /></graphic>
+            </Label>
+            <TextField fx:id="cantidadField" promptText="Número sin decimales" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+            <Label fx:id="cantidadError" styleClass="error" text="Entero mayor que 0" GridPane.columnIndex="2" GridPane.rowIndex="2" />
+
+            <Label contentDisplay="RIGHT" text="Importe (€):" GridPane.rowIndex="3">
+               <graphic><Label styleClass="obligatorio" text="*" /></graphic>
+            </Label>
+            <TextField fx:id="importeField" promptText="Número sin decimales" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+            <Label fx:id="importeError" styleClass="error" text="Entero mayor que 0" GridPane.columnIndex="2" GridPane.rowIndex="3" />
+         </children>
+      </GridPane>
+      <HBox alignment="CENTER_RIGHT" spacing="15.0">
+         <children>
+            <Button cancelButton="true" mnemonicParsing="false" onAction="#handleCancelar" styleClass="enlace" text="Cancelar" />
+            <Button fx:id="registrarButton" defaultButton="true" mnemonicParsing="false" onAction="#handleRegistrar" styleClass="primario" text="Registrar" />
+         </children>
+         <VBox.margin>
+            <Insets top="10.0" />
+         </VBox.margin>
+      </HBox>
+   </children>
+   <padding>
+      <Insets bottom="25.0" left="30.0" right="30.0" top="25.0" />
+   </padding>
+</VBox>

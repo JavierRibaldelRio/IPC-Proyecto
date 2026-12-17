@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- B22 - Avisos. Cuatro indicadores; los que no se cumplen salen atenuados (setDisable, ver AvisosController). -->
+<VBox spacing="15.0" styleClass="fondo" stylesheets="@estilo.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="javafxmlapplication.AvisosController">
+   <children>
+      <Label styleClass="miga" text="Avisos" />
+      <GridPane hgap="25.0" vgap="25.0">
+         <columnConstraints>
+            <ColumnConstraints minWidth="10.0" prefWidth="420.0" />
+            <ColumnConstraints minWidth="10.0" prefWidth="420.0" />
+         </columnConstraints>
+         <children>
+            <!-- 1. Productos en su umbral o por debajo -->
+            <VBox fx:id="umbralBox" spacing="6.0" styleClass="indicador" GridPane.columnIndex="0" GridPane.rowIndex="0">
+               <children>
+                  <Label styleClass="seccion" text="Umbral ≥ Stock" />
+                  <Label fx:id="umbralLabel" wrapText="true" />
+               </children>
+            </VBox>
+
+            <!-- 2. Cobros y pagos que vencen en 10 días o menos -->
+            <VBox fx:id="vencenBox" spacing="6.0" styleClass="indicador" GridPane.columnIndex="1" GridPane.rowIndex="0">
+               <children>
+                  <Label styleClass="seccion" text="Vencimiento en 10 días" />
+                  <GridPane hgap="1.0" vgap="1.0" styleClass="mini-tabla">
+                     <children>
+                        <Label styleClass="mini-cabecera" text="Cobros" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                        <Label styleClass="mini-cabecera" text="Pagos" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                        <Label fx:id="cobrosVencenLabel" styleClass="mini-celda" text="0" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                        <Label fx:id="pagosVencenLabel" styleClass="mini-celda" text="0" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                     </children>
+                  </GridPane>
+               </children>
+            </VBox>
+
+            <!-- 3. Cobros y pagos ya vencidos -->
+            <VBox fx:id="vencidosBox" spacing="6.0" styleClass="indicador" GridPane.columnIndex="0" GridPane.rowIndex="1">
+               <children>
+                  <Label styleClass="seccion" text="Vencidos" />
+                  <GridPane hgap="1.0" vgap="1.0" styleClass="mini-tabla">
+                     <children>
+                        <Label styleClass="mini-cabecera" text="Cobros" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                        <Label styleClass="mini-cabecera" text="Pagos" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                        <Label fx:id="cobrosVencidosLabel" styleClass="mini-celda" text="0" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                        <Label fx:id="pagosVencidosLabel" styleClass="mini-celda" text="0" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                     </children>
+                  </GridPane>
+               </children>
+            </VBox>
+
+            <!-- 4. Saldo disponible (se avisa si es negativo) -->
+            <VBox fx:id="balanceBox" spacing="6.0" styleClass="indicador" GridPane.columnIndex="1" GridPane.rowIndex="1">
+               <children>
+                  <Label fx:id="balanceLabel" styleClass="seccion" text="Balance Tesorería: 0 €" />
+                  <Label fx:id="balanceNota" wrapText="true" />
+               </children>
+            </VBox>
+         </children>
+      </GridPane>
+      <Label styleClass="nota" text="Los avisos atenuados no se cumplen en este momento. Se actualizan solos al registrar ventas, pedidos, cobros, pagos o umbrales." wrapText="true" />
+   </children>
+   <padding>
+      <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+   </padding>
+</VBox>

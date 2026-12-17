@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- B7/B16 - Venta (detalle y cobro) y B15/B17 - Compra (detalle y pago). Ventana modal.
+     Los datos son de solo lectura; lo único que se puede hacer es registrar el cobro o el pago. -->
+<VBox prefWidth="560.0" spacing="12.0" styleClass="fondo" stylesheets="@estilo.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="javafxmlapplication.DetalleOperacionController">
+   <children>
+      <Label fx:id="tituloLabel" alignment="CENTER" maxWidth="1.7976931348623157E308" styleClass="titulo" text="Venta" />
+      <GridPane hgap="15.0" vgap="8.0">
+         <columnConstraints>
+            <ColumnConstraints halignment="RIGHT" minWidth="10.0" prefWidth="170.0" />
+            <ColumnConstraints minWidth="10.0" prefWidth="300.0" />
+         </columnConstraints>
+         <children>
+            <Label text="Fecha:" GridPane.rowIndex="0" />
+            <Label fx:id="fechaLabel" styleClass="dato" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+            <Label fx:id="externoTitulo" text="Cliente:" GridPane.rowIndex="1" />
+            <Label fx:id="externoLabel" styleClass="dato" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+            <Label text="Producto:" GridPane.rowIndex="2" />
+            <Label fx:id="productoLabel" styleClass="dato" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+            <Label text="Cantidad:" GridPane.rowIndex="3" />
+            <Label fx:id="cantidadLabel" styleClass="dato" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+            <Label text="Importe:" GridPane.rowIndex="4" />
+            <Label fx:id="importeLabel" styleClass="dato" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+            <Label text="Fecha vencimiento:" GridPane.rowIndex="5" />
+            <Label fx:id="vencimientoLabel" styleClass="dato" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+            <Label text="Estado:" GridPane.rowIndex="6" />
+            <Label fx:id="estadoLabel" styleClass="dato" GridPane.columnIndex="1" GridPane.rowIndex="6" />
+         </children>
+      </GridPane>
+      <VBox spacing="8.0" styleClass="recuadro">
+         <children>
+            <CheckBox fx:id="realizadoCheck" mnemonicParsing="false" text="Cobro realizado" />
+            <HBox alignment="CENTER_LEFT" spacing="10.0">
+               <children>
+                  <Label fx:id="fechaRealizacionTitulo" minWidth="-Infinity" text="Fecha de cobro:" />
+                  <DatePicker fx:id="fechaPicker" editable="false" prefWidth="150.0" />
+                  <Label fx:id="fechaError" styleClass="error" text="Entre la fecha de la venta y hoy" />
+               </children>
+            </HBox>
+         </children>
+      </VBox>
+      <HBox alignment="CENTER_RIGHT" spacing="15.0">
+         <children>
+            <Button fx:id="cancelarButton" cancelButton="true" mnemonicParsing="false" onAction="#handleCancelar" styleClass="enlace" text="Cancelar" />
+            <Button fx:id="finalizarButton" defaultButton="true" mnemonicParsing="false" onAction="#handleFinalizar" styleClass="primario" text="Finalizar" />
+         </children>
+         <VBox.margin>
+            <Insets top="10.0" />
+         </VBox.margin>
+      </HBox>
+   </children>
+   <padding>
+      <Insets bottom="25.0" left="30.0" right="30.0" top="25.0" />
+   </padding>
+</VBox>

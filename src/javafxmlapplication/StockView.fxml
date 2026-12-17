@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- B8 - Stock: stock actual de cada producto, filtros y tabla de movimientos (ventas = salidas, compras = entradas) -->
+<VBox spacing="10.0" styleClass="fondo" stylesheets="@estilo.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="javafxmlapplication.StockController">
+   <children>
+      <Label styleClass="miga" text="Stock" />
+      <Label styleClass="seccion" text="Stock Actual" />
+      <!-- las etiquetas de cada producto las crea StockController.pintarStock() -->
+      <HBox fx:id="stockBox" alignment="CENTER_LEFT" maxWidth="-Infinity" spacing="20.0" styleClass="recuadro" />
+      <Label styleClass="seccion" text="Filtros" />
+      <HBox alignment="CENTER_LEFT" maxWidth="-Infinity" spacing="10.0" styleClass="recuadro">
+         <children>
+            <Label text="Fecha: Desde" />
+            <DatePicker fx:id="desdePicker" editable="false" prefWidth="140.0" />
+            <Label text="Hasta" />
+            <DatePicker fx:id="hastaPicker" editable="false" prefWidth="140.0" />
+            <Label text="Producto:">
+               <HBox.margin>
+                  <Insets left="20.0" />
+               </HBox.margin>
+            </Label>
+            <ComboBox fx:id="productoCombo" prefWidth="150.0" promptText="Todos" />
+            <Button mnemonicParsing="false" onAction="#handleQuitarFiltros" styleClass="enlace" text="Quitar filtros" />
+         </children>
+      </HBox>
+      <HBox spacing="20.0" VBox.vgrow="ALWAYS">
+         <children>
+            <TableView fx:id="tabla" styleClass="tabla-salmon" HBox.hgrow="ALWAYS">
+               <columns>
+                  <TableColumn fx:id="accionCol" prefWidth="110.0" text="Acción" />
+                  <TableColumn fx:id="fechaCol" prefWidth="120.0" text="Fecha" />
+                  <TableColumn fx:id="productoCol" prefWidth="140.0" text="Producto" />
+                  <TableColumn fx:id="cantidadCol" prefWidth="110.0" text="Cantidad" />
+                  <TableColumn fx:id="importeCol" prefWidth="120.0" text="Importe (€)" />
+               </columns>
+            </TableView>
+            <!-- botones abajo a la derecha, como en el prototipo -->
+            <VBox alignment="BOTTOM_CENTER" spacing="12.0">
+               <children>
+                  <Region VBox.vgrow="ALWAYS" />
+                  <Button maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleUmbrales" styleClass="secundario" text="Umbrales" />
+                  <Button maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleRegistrarPedido" styleClass="primario" text="Registrar Pedido" />
+               </children>
+            </VBox>
+         </children>
+      </HBox>
+   </children>
+   <padding>
+      <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+   </padding>
+</VBox>

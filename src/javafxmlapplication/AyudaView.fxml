@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- Ayuda: versión y contactos. No tiene controlador: no hay nada que hacer, solo mostrar. -->
+<VBox spacing="10.0" styleClass="vista" stylesheets="@estilo.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
+   <children>
+      <Label styleClass="miga" text="Ayuda" />
+      <Label text="Versión 1.1">
+         <VBox.margin>
+            <Insets bottom="25.0" top="15.0" />
+         </VBox.margin>
+      </Label>
+      <Label text="Para consultas sobre ventas contacte: ventasG2@ipc.es" />
+      <Label text="Para consultas sobre stock contacte: stockG2@ipc.es" />
+      <Label text="Para consultas sobre tesorería contacte: tesoreriaG2@ipc.es" />
+      <Label text="Para consultas sobre externos contacte: rrhhG2@ipc.es" />
+      <Label text="Para consultas sobre incidencias contacte: sosG2@ipc.es" />
+   </children>
+   <padding>
+      <Insets bottom="20.0" left="40.0" right="20.0" top="20.0" />
+   </padding>
+</VBox>

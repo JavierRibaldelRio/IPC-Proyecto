@@ -1,0 +1,263 @@
+/* =====================================================================
+   Hoja de estilos de toda la aplicación (sesión 9).
+   Cada FXML la enlaza en su nodo raíz (stylesheets="@estilo.css"), así también se ve en Scene Builder.
+   ===================================================================== */
+
+/* ---------- Colores con nombre: se definen una vez en .root y se usan en todas las reglas ---------- */
+.root {
+    -ipo-borde: #0d2b3e;         /* bordes oscuros de tarjetas y botones */
+    -ipo-azul: #4a8fd8;          /* menú activo */
+    -ipo-azul-claro: #a8c9ec;    /* botones principales (Registrar, Inicio...) */
+    -ipo-azul-oscuro: #1f5f9f;   /* botones de filtro de tesorería */
+    -ipo-salmon: #f5c6ad;        /* cabeceras de tabla (ventas, stock, externos) */
+    -ipo-celeste: #87ceeb;       /* cabeceras de tabla de tesorería */
+    -ipo-rojo: #d32f2f;          /* errores y avisos */
+    -fx-font-size: 14px;
+}
+
+/* ---------- Textos ---------- */
+.titulo {
+    -fx-font-size: 26px;
+    -fx-font-weight: bold;
+    -fx-underline: true;
+}
+
+.subtitulo {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-underline: true;
+}
+
+.miga {                       /* la "miga de pan": Inicio → Usuario */
+    -fx-font-size: 16px;
+}
+
+.nota {
+    -fx-font-size: 12px;
+    -fx-text-fill: #444444;
+}
+
+.error, .obligatorio {
+    -fx-text-fill: -ipo-rojo;
+}
+
+/* ---------- Contenedores ---------- */
+.fondo {
+    -fx-background-color: white;
+}
+
+.tarjeta {                    /* recuadro con esquinas redondeadas del login */
+    -fx-background-color: white;
+    -fx-border-color: -ipo-borde;
+    -fx-border-radius: 40;
+    -fx-background-radius: 40;
+    -fx-padding: 30 40 30 40;
+}
+
+/* ---------- Botones ---------- */
+.button.primario {
+    -fx-background-color: -ipo-borde, -ipo-azul-claro;
+    -fx-background-insets: 0, 1;
+    -fx-background-radius: 6, 5;
+    -fx-text-fill: black;
+    -fx-padding: 6 26 6 26;
+}
+
+.button.primario:hover {
+    -fx-background-color: -ipo-borde, derive(-ipo-azul-claro, -12%);
+}
+
+.button.secundario {
+    -fx-background-color: -ipo-azul, white;
+    -fx-background-insets: 0, 1;
+    -fx-background-radius: 6, 5;
+    -fx-padding: 6 26 6 26;
+}
+
+.button.enlace {              /* "Cancelar", "Registrar Nuevo Usuario": parecen un enlace */
+    -fx-background-color: transparent;
+    -fx-underline: true;
+    -fx-cursor: hand;
+}
+
+/* ---------- Campos con error: pseudoclase propia ":error" (la activa Utils.marcarError) ---------- */
+.text-field:error {
+    -fx-border-color: -ipo-rojo;
+    -fx-border-width: 2;
+}
+
+/* ---------- Barra superior: menú + cerrar sesión ---------- */
+.barra-superior {
+    -fx-background-color: white;
+    -fx-border-color: transparent transparent -ipo-borde transparent;
+    -fx-padding: 0 10 0 0;
+}
+
+.barra-superior .menu-bar {
+    -fx-background-color: transparent;
+    -fx-font-size: 16px;
+}
+
+.menu-bar .menu.activo {      /* la opción del menú en la que estamos, en azul como en el prototipo */
+    -fx-background-color: -ipo-azul;
+}
+
+.menu-bar .menu.activo > .label {
+    -fx-text-fill: white;
+}
+
+.button.salir {
+    -fx-background-color: transparent;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+}
+
+/* ---------- Recuadros y títulos de sección (Stock Actual, Filtros, Año actual...) ---------- */
+.seccion {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+}
+
+.recuadro {
+    -fx-border-color: -ipo-borde;
+    -fx-border-radius: 8;
+    -fx-padding: 10 15 10 15;
+}
+
+.dato {                       /* valores de solo lectura en el detalle de una operación */
+    -fx-font-weight: bold;
+}
+
+.negativo {                   /* saldo o previsión por debajo de cero */
+    -fx-text-fill: -ipo-rojo;
+    -fx-font-weight: bold;
+}
+
+/* ---------- Stock actual: borde rojo con la pseudoclase propia ":bajo" (StockController) ---------- */
+.stock-producto {
+    -fx-padding: 6 12 6 12;
+    -fx-border-color: transparent;
+    -fx-border-width: 2;
+    -fx-border-radius: 6;
+}
+
+.stock-producto:bajo {
+    -fx-border-color: -ipo-rojo;
+    -fx-text-fill: -ipo-rojo;
+    -fx-font-weight: bold;
+}
+
+/* ---------- Cabeceras de tabla con el color del prototipo ---------- */
+.tabla-salmon .column-header-background,
+.tabla-salmon .column-header-background .filler,
+.tabla-salmon .column-header {
+    -fx-background-color: -ipo-salmon;
+}
+
+.tabla-azul .column-header-background,
+.tabla-azul .column-header-background .filler,
+.tabla-azul .column-header {
+    -fx-background-color: -ipo-celeste;
+}
+
+.table-view .column-header {
+    -fx-border-color: transparent derive(-ipo-borde, 60%) transparent transparent;
+}
+
+.table-view .column-header .label {
+    -fx-font-weight: bold;
+}
+
+/* ---------- Filas de tesorería: pseudoclases propias que activa TesoreriaController.FilaTesoreria ---------- */
+.table-row-cell:finalizada {              /* cobrada o pagada: gris */
+    -fx-background-color: #e0e0e0;
+}
+
+.table-row-cell:finalizada .table-cell {
+    -fx-text-fill: #6b6b6b;
+}
+
+.table-row-cell:vence-pronto {            /* vence en 10 días o menos: "borde" rojo */
+    /* dos fondos: uno rojo y encima uno blanco 2px más pequeño. Con -fx-border el texto se movería */
+    -fx-background-color: -ipo-rojo, white;
+    -fx-background-insets: 0, 2;
+}
+
+.table-row-cell:vencida {                 /* ya vencida: fondo rojo */
+    -fx-background-color: #f3a5a5;
+}
+
+.table-row-cell:finalizada:selected,
+.table-row-cell:vence-pronto:selected,
+.table-row-cell:vencida:selected {        /* que se vea la fila seleccionada aunque tenga color */
+    -fx-background-color: -ipo-azul;
+}
+
+/* la leyenda de colores debajo de la tabla */
+.leyenda {
+    -fx-font-size: 12px;
+    -fx-padding: 2 8 2 8;
+    -fx-border-width: 2;
+}
+
+.leyenda-finalizada {
+    -fx-background-color: #e0e0e0;
+    -fx-text-fill: #6b6b6b;
+}
+
+.leyenda-vence-pronto {
+    -fx-border-color: -ipo-rojo;
+}
+
+.leyenda-vencida {
+    -fx-background-color: #f3a5a5;
+}
+
+/* ---------- Botones de filtro de tesorería (ToggleButton): el pulsado, azul oscuro ---------- */
+.toggle-button.filtro {
+    -fx-background-color: -ipo-azul-oscuro, white;
+    -fx-background-insets: 0, 1;
+    -fx-background-radius: 0;
+    -fx-padding: 6 18 6 18;
+    -fx-cursor: hand;
+}
+
+.toggle-button.filtro:selected {
+    -fx-background-color: -ipo-azul-oscuro;
+    -fx-text-fill: white;
+}
+
+/* ---------- Avisos: los indicadores inactivos están deshabilitados y JavaFX los atenúa ---------- */
+.indicador {
+    -fx-border-color: -ipo-rojo;
+    -fx-border-width: 2;
+    -fx-border-radius: 10;
+    -fx-padding: 15;
+    -fx-min-height: 140;
+}
+
+.indicador:disabled {
+    -fx-border-color: #9e9e9e;
+}
+
+.mini-tabla {
+    -fx-background-color: -ipo-borde;       /* el hueco de 1px entre celdas hace de línea */
+    -fx-padding: 1;
+    -fx-max-width: 260;
+}
+
+.mini-cabecera, .mini-celda {
+    -fx-pref-width: 130;
+    -fx-alignment: center;
+    -fx-padding: 4;
+}
+
+.mini-cabecera {
+    -fx-background-color: -ipo-salmon;
+    -fx-font-weight: bold;
+}
+
+.mini-celda {
+    -fx-background-color: white;
+    -fx-font-size: 18px;
+}

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- B18 - Clientes y B20 - Proveedores. El MISMO FXML se incluye dos veces en MainView;
+     ExternosController.configurar() decide si es la de clientes o la de proveedores. -->
+<VBox spacing="15.0" styleClass="fondo" stylesheets="@estilo.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="javafxmlapplication.ExternosController">
+   <children>
+      <Label fx:id="migaLabel" styleClass="miga" text="Externos → Clientes" />
+      <HBox alignment="CENTER_LEFT" maxWidth="-Infinity" spacing="10.0" styleClass="recuadro">
+         <children>
+            <Label fx:id="buscadorLabel" text="Buscador cliente:" />
+            <TextField fx:id="buscarField" prefWidth="320.0" promptText="Nombre o NIF  🔍" />
+         </children>
+      </HBox>
+      <TableView fx:id="tabla" styleClass="tabla-salmon" VBox.vgrow="ALWAYS">
+         <columns>
+            <TableColumn fx:id="idCol" prefWidth="60.0" text="ID" />
+            <TableColumn fx:id="nombreCol" prefWidth="260.0" text="Nombre" />
+            <TableColumn fx:id="nifCol" prefWidth="130.0" text="NIF" />
+            <TableColumn fx:id="telefonoCol" prefWidth="130.0" text="Teléfono" />
+            <TableColumn fx:id="emailCol" prefWidth="300.0" text="Email" />
+         </columns>
+      </TableView>
+      <HBox alignment="CENTER_RIGHT">
+         <children>
+            <Button fx:id="nuevoButton" mnemonicParsing="false" onAction="#handleNuevo" styleClass="primario" text="Nuevo Cliente" />
+         </children>
+      </HBox>
+   </children>
+   <padding>
+      <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+   </padding>
+</VBox>
