@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- T11 - Detalles del stock de un producto y T12 - Evolución de su stock (ventana modal, solo lectura).
+     Se abre con un clic en la tarjeta del producto en Stock. -->
+<VBox prefHeight="560.0" prefWidth="760.0" styleClass="fondo" stylesheets="@estilo.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="javafxmlapplication.DetalleProductoController">
+   <children>
+      <HBox alignment="CENTER_LEFT" spacing="14.0" styleClass="cabecera-modal">
+         <children>
+            <ImageView fitHeight="34.0" fitWidth="34.0" pickOnBounds="true" preserveRatio="true">
+               <image><Image url="@iconos/stock-teal.png" /></image>
+            </ImageView>
+            <VBox spacing="2.0">
+               <children>
+                  <Label fx:id="tituloLabel" styleClass="titulo" text="Producto" />
+                  <Label styleClass="subtitulo" text="Stock actual y evolución con cada venta y cada pedido." />
+               </children>
+            </VBox>
+         </children>
+      </HBox>
+      <VBox spacing="14.0" VBox.vgrow="ALWAYS">
+         <children>
+            <!-- cifras del producto: las crea DetalleProductoController.initData con Utils.cifra -->
+            <HBox fx:id="cifrasBox" spacing="12.0" />
+            <Label styleClass="seccion" text="Evolución del stock" />
+            <TableView fx:id="tabla" VBox.vgrow="ALWAYS">
+               <columns>
+                  <TableColumn fx:id="fechaCol" prefWidth="100.0" sortable="false" text="Fecha" />
+                  <TableColumn fx:id="tipoCol" prefWidth="90.0" sortable="false" text="Movimiento" />
+                  <TableColumn fx:id="externoCol" prefWidth="220.0" sortable="false" text="Cliente / Proveedor" />
+                  <TableColumn fx:id="cambioCol" prefWidth="100.0" sortable="false" styleClass="numero" text="Unidades" />
+                  <TableColumn fx:id="stockCol" prefWidth="120.0" sortable="false" styleClass="numero" text="Stock después" />
+               </columns>
+            </TableView>
+         </children>
+         <padding><Insets bottom="18.0" left="24.0" right="24.0" top="10.0" /></padding>
+      </VBox>
+      <HBox alignment="CENTER_RIGHT" spacing="10.0" styleClass="pie-modal">
+         <children>
+            <Button fx:id="cerrarButton" cancelButton="true" defaultButton="true" minWidth="110.0" mnemonicParsing="false" onAction="#handleCerrar" styleClass="primario" text="Cerrar">
+               <graphic>
+                  <ImageView fitHeight="14.0" fitWidth="14.0" pickOnBounds="true" preserveRatio="true">
+                     <image><Image url="@iconos/cerrar-blanco.png" /></image>
+                  </ImageView>
+               </graphic>
+            </Button>
+         </children>
+      </HBox>
+   </children>
+</VBox>

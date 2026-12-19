@@ -8,6 +8,7 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Button;
+import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
@@ -25,6 +26,8 @@ public class RegistroUsuarioController implements Initializable {
     @FXML private PasswordField contrasenaField, repetirField;
     @FXML private Label nombreError, apellidosError, dniError, telefonoError, emailError,
                         contrasenaError, repetirError;
+    @FXML private ComboBox<String> rolCombo;
+    @FXML private Label rolError;
     @FXML private Button registrarButton;
 
     private Empresa empresa;
@@ -56,10 +59,15 @@ public class RegistroUsuarioController implements Initializable {
         Utils.validarAlPerderFoco(contrasenaField, contrasenaError, contrasenaValida);
         Utils.validarAlPerderFoco(repetirField, repetirError, repetirValida);
 
+        // el rol se elige de una lista (los tres roles de la empresa)
+        rolCombo.getItems().addAll(Empresa.ROLES);
+        Utils.validarAlPerderFoco(rolCombo, rolError, rolCombo.valueProperty().isNotNull());
+
         // 3) "Registrar" solo se habilita cuando TODO es válido
         registrarButton.disableProperty().bind(
             nombreValido.and(apellidosValido).and(dniValido).and(telefonoValido)
-                .and(emailValido).and(contrasenaValida).and(repetirValida).not());
+                .and(emailValido).and(contrasenaValida).and(repetirValida)
+                .and(rolCombo.valueProperty().isNotNull()).not());
     }
 
     /** Se llama después de cargar el FXML y antes de mostrar la ventana. */
@@ -76,7 +84,7 @@ public class RegistroUsuarioController implements Initializable {
         usuario = new Usuario(dniField.getText().trim().toUpperCase(),
                 nombreField.getText().trim(), apellidosField.getText().trim(),
                 telefonoField.getText().trim(), emailField.getText().trim(),
-                contrasenaField.getText(), Empresa.ROL_TRABAJADOR);
+                contrasenaField.getText(), rolCombo.getValue());
         aceptado = true;
         Utils.cerrarVentana(registrarButton);
     }

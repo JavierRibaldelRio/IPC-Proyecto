@@ -1,97 +1,143 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.Menu?>
 <?import javafx.scene.control.MenuBar?>
 <?import javafx.scene.control.MenuItem?>
 <?import javafx.scene.control.SeparatorMenuItem?>
+<?import javafx.scene.control.Tooltip?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.input.KeyCodeCombination?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
 
-<!-- Contenedor principal: menú arriba (top) y la vista activa en el centro (center).
-     Cada opción del menú pone su vista en el center (MainController.mostrar). -->
-<BorderPane fx:id="rootPane" prefHeight="650.0" prefWidth="1000.0" styleClass="fondo" stylesheets="@estilo.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="javafxmlapplication.MainController">
+<!-- Contenedor principal: menú arriba (top), la vista activa en el centro (center) y la barra de estado
+     abajo (bottom). Cada opción del menú pone su vista en el center (MainController.mostrar).
+     Lo que el rol del usuario no permite se oculta (MainController.aplicarPermisos). -->
+<BorderPane fx:id="rootPane" prefHeight="700.0" prefWidth="1120.0" styleClass="principal" stylesheets="@estilo.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="javafxmlapplication.MainController">
    <fx:define>
       <!-- Cada vista es un FXML aparte con su controlador. fx:define las crea pero no las pone en pantalla.
            fx:include fx:id="xxxView" inyecta el nodo en el campo xxxView y su controlador en xxxViewController.
            TesoreriaView y ExternosView se incluyen varias veces: cada include crea una vista y un controlador nuevos. -->
+      <fx:include fx:id="resumenView" source="ResumenView.fxml" />
       <fx:include fx:id="usuarioView" source="UsuarioView.fxml" />
       <fx:include fx:id="ventasView" source="VentasView.fxml" />
       <fx:include fx:id="stockView" source="StockView.fxml" />
       <fx:include fx:id="globalView" source="TesoreriaView.fxml" />
-      <fx:include fx:id="pagosView" source="TesoreriaView.fxml" />
       <fx:include fx:id="cobrosView" source="TesoreriaView.fxml" />
+      <fx:include fx:id="pagosView" source="TesoreriaView.fxml" />
+      <fx:include fx:id="previsionView" source="PrevisionView.fxml" />
+      <fx:include fx:id="todosView" source="ExternosView.fxml" />
       <fx:include fx:id="clientesView" source="ExternosView.fxml" />
       <fx:include fx:id="proveedoresView" source="ExternosView.fxml" />
       <fx:include fx:id="avisosView" source="AvisosView.fxml" />
       <fx:include fx:id="ayudaView" source="AyudaView.fxml" />
    </fx:define>
    <top>
-      <HBox alignment="CENTER_LEFT" spacing="12.0" styleClass="barra-superior">
+      <!-- barra superior: logo y nombre, menú, Avisos y Ayuda (un clic), menú del usuario y apagar -->
+      <HBox alignment="CENTER_LEFT" spacing="6.0" styleClass="barra-superior">
          <children>
-            <MenuBar fx:id="menuBar" maxWidth="1.7976931348623157E308" HBox.hgrow="ALWAYS">
+            <ImageView fitHeight="26.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
+               <image><Image url="@iconos/logo-blanco.png" /></image>
+            </ImageView>
+            <Label styleClass="nombre-app" text="Gestión G2">
+               <HBox.margin><Insets left="4.0" right="14.0" /></HBox.margin>
+            </Label>
+            <MenuBar fx:id="menuBar" minWidth="-Infinity">
                <menus>
-                  <Menu fx:id="inicioMenu" text="_Inicio">
+                  <Menu fx:id="inicioMenu" mnemonicParsing="true" text="_Inicio">
+                     <graphic><ImageView fitHeight="18.0" fitWidth="18.0" pickOnBounds="true" preserveRatio="true"><image><Image url="@iconos/inicio-blanco.png" /></image></ImageView></graphic>
                      <items>
-                        <MenuItem onAction="#handleUsuario" text="Usuario" />
+                        <MenuItem mnemonicParsing="false" onAction="#handleResumen" text="Resumen"><graphic><ImageView fitHeight="16.0" fitWidth="16.0" pickOnBounds="true" preserveRatio="true"><image><Image url="@iconos/inicio-teal.png" /></image></ImageView></graphic></MenuItem>
                         <SeparatorMenuItem />
-                        <MenuItem onAction="#handleGuardar" text="Guardar datos…">
-                           <accelerator>
-                              <KeyCodeCombination alt="UP" code="S" control="DOWN" meta="UP" shift="UP" shortcut="UP" />
-                           </accelerator>
-                        </MenuItem>
-                        <MenuItem onAction="#handleAbrir" text="Abrir datos…">
-                           <accelerator>
-                              <KeyCodeCombination alt="UP" code="O" control="DOWN" meta="UP" shift="UP" shortcut="UP" />
-                           </accelerator>
-                        </MenuItem>
+                        <MenuItem mnemonicParsing="false" onAction="#handleGuardar" text="Guardar datos…"><graphic><ImageView fitHeight="16.0" fitWidth="16.0" pickOnBounds="true" preserveRatio="true"><image><Image url="@iconos/guardar-teal.png" /></image></ImageView></graphic><accelerator><KeyCodeCombination alt="UP" code="S" control="DOWN" meta="UP" shift="UP" shortcut="UP" /></accelerator></MenuItem>
+                        <MenuItem mnemonicParsing="false" onAction="#handleAbrir" text="Abrir datos…"><graphic><ImageView fitHeight="16.0" fitWidth="16.0" pickOnBounds="true" preserveRatio="true"><image><Image url="@iconos/abrir-teal.png" /></image></ImageView></graphic><accelerator><KeyCodeCombination alt="UP" code="O" control="DOWN" meta="UP" shift="UP" shortcut="UP" /></accelerator></MenuItem>
                         <SeparatorMenuItem />
-                        <MenuItem onAction="#handleSalir" text="Salir" />
+                        <MenuItem mnemonicParsing="false" onAction="#handleSalir" text="Salir de la aplicación"><graphic><ImageView fitHeight="16.0" fitWidth="16.0" pickOnBounds="true" preserveRatio="true"><image><Image url="@iconos/salir-teal.png" /></image></ImageView></graphic></MenuItem>
                      </items>
                   </Menu>
-                  <Menu fx:id="ventasMenu" text="_Ventas">
+                  <Menu fx:id="ventasMenu" mnemonicParsing="true" text="_Ventas">
+                     <graphic><ImageView fitHeight="18.0" fitWidth="18.0" pickOnBounds="true" preserveRatio="true"><image><Image url="@iconos/ventas-blanco.png" /></image></ImageView></graphic>
                      <items>
-                        <MenuItem onAction="#handleVentas" text="Consultar ventas" />
-                        <MenuItem onAction="#handleRegistrarVenta" text="Registrar venta…" />
+                        <MenuItem mnemonicParsing="false" onAction="#handleVentas" text="Consultar ventas"><graphic><ImageView fitHeight="16.0" fitWidth="16.0" pickOnBounds="true" preserveRatio="true"><image><Image url="@iconos/ventas-teal.png" /></image></ImageView></graphic></MenuItem>
+                        <MenuItem mnemonicParsing="false" onAction="#handleRegistrarVenta" text="Registrar venta…"><graphic><ImageView fitHeight="16.0" fitWidth="16.0" pickOnBounds="true" preserveRatio="true"><image><Image url="@iconos/mas-teal.png" /></image></ImageView></graphic></MenuItem>
                      </items>
                   </Menu>
-                  <Menu fx:id="stockMenu" text="_Stock">
+                  <Menu fx:id="stockMenu" mnemonicParsing="true" text="_Stock">
+                     <graphic><ImageView fitHeight="18.0" fitWidth="18.0" pickOnBounds="true" preserveRatio="true"><image><Image url="@iconos/stock-blanco.png" /></image></ImageView></graphic>
                      <items>
-                        <MenuItem onAction="#handleStock" text="Consultar stock" />
-                        <MenuItem onAction="#handleUmbrales" text="Umbrales…" />
-                        <MenuItem onAction="#handleRegistrarPedido" text="Registrar pedido…" />
+                        <MenuItem mnemonicParsing="false" onAction="#handleStock" text="Consultar stock"><graphic><ImageView fitHeight="16.0" fitWidth="16.0" pickOnBounds="true" preserveRatio="true"><image><Image url="@iconos/stock-teal.png" /></image></ImageView></graphic></MenuItem>
+                        <MenuItem mnemonicParsing="false" onAction="#handleUmbrales" text="Umbrales…"><graphic><ImageView fitHeight="16.0" fitWidth="16.0" pickOnBounds="true" preserveRatio="true"><image><Image url="@iconos/alerta-teal.png" /></image></ImageView></graphic></MenuItem>
+                        <MenuItem mnemonicParsing="false" onAction="#handleRegistrarPedido" text="Registrar pedido…"><graphic><ImageView fitHeight="16.0" fitWidth="16.0" pickOnBounds="true" preserveRatio="true"><image><Image url="@iconos/mas-teal.png" /></image></ImageView></graphic></MenuItem>
                      </items>
                   </Menu>
-                  <Menu fx:id="tesoreriaMenu" text="_Tesorería">
+                  <Menu fx:id="tesoreriaMenu" mnemonicParsing="true" text="_Tesorería">
+                     <graphic><ImageView fitHeight="18.0" fitWidth="18.0" pickOnBounds="true" preserveRatio="true"><image><Image url="@iconos/tesoreria-blanco.png" /></image></ImageView></graphic>
                      <items>
-                        <MenuItem onAction="#handleGlobal" text="Global" />
-                        <MenuItem onAction="#handlePagos" text="Pagos" />
-                        <MenuItem onAction="#handleCobros" text="Cobros" />
+                        <MenuItem fx:id="globalItem" mnemonicParsing="false" onAction="#handleGlobal" text="Global"><graphic><ImageView fitHeight="16.0" fitWidth="16.0" pickOnBounds="true" preserveRatio="true"><image><Image url="@iconos/tesoreria-teal.png" /></image></ImageView></graphic></MenuItem>
+                        <MenuItem fx:id="cobrosItem" mnemonicParsing="false" onAction="#handleCobros" text="Cobros"><graphic><ImageView fitHeight="16.0" fitWidth="16.0" pickOnBounds="true" preserveRatio="true"><image><Image url="@iconos/cobro-teal.png" /></image></ImageView></graphic></MenuItem>
+                        <MenuItem fx:id="pagosItem" mnemonicParsing="false" onAction="#handlePagos" text="Pagos"><graphic><ImageView fitHeight="16.0" fitWidth="16.0" pickOnBounds="true" preserveRatio="true"><image><Image url="@iconos/pago-teal.png" /></image></ImageView></graphic></MenuItem>
+                        <SeparatorMenuItem fx:id="previsionSep" />
+                        <MenuItem fx:id="previsionItem" mnemonicParsing="false" onAction="#handlePrevision" text="Previsión"><graphic><ImageView fitHeight="16.0" fitWidth="16.0" pickOnBounds="true" preserveRatio="true"><image><Image url="@iconos/prevision-teal.png" /></image></ImageView></graphic></MenuItem>
                      </items>
                   </Menu>
-                  <Menu fx:id="externosMenu" text="_Externos">
+                  <Menu fx:id="externosMenu" mnemonicParsing="true" text="_Externos">
+                     <graphic><ImageView fitHeight="18.0" fitWidth="18.0" pickOnBounds="true" preserveRatio="true"><image><Image url="@iconos/externos-blanco.png" /></image></ImageView></graphic>
                      <items>
-                        <MenuItem onAction="#handleClientes" text="Clientes" />
-                        <MenuItem onAction="#handleProveedores" text="Proveedores" />
-                     </items>
-                  </Menu>
-                  <Menu fx:id="avisosMenu" text="A_visos">
-                     <items>
-                        <MenuItem onAction="#handleAvisos" text="Ver avisos" />
-                     </items>
-                  </Menu>
-                  <Menu fx:id="ayudaMenu" text="A_yuda">
-                     <items>
-                        <MenuItem onAction="#handleAyuda" text="Acerca de" />
+                        <MenuItem fx:id="todosItem" mnemonicParsing="false" onAction="#handleTodos" text="Todos"><graphic><ImageView fitHeight="16.0" fitWidth="16.0" pickOnBounds="true" preserveRatio="true"><image><Image url="@iconos/externos-teal.png" /></image></ImageView></graphic></MenuItem>
+                        <MenuItem fx:id="clientesItem" mnemonicParsing="false" onAction="#handleClientes" text="Clientes"><graphic><ImageView fitHeight="16.0" fitWidth="16.0" pickOnBounds="true" preserveRatio="true"><image><Image url="@iconos/usuario-teal.png" /></image></ImageView></graphic></MenuItem>
+                        <MenuItem fx:id="proveedoresItem" mnemonicParsing="false" onAction="#handleProveedores" text="Proveedores"><graphic><ImageView fitHeight="16.0" fitWidth="16.0" pickOnBounds="true" preserveRatio="true"><image><Image url="@iconos/stock-teal.png" /></image></ImageView></graphic></MenuItem>
                      </items>
                   </Menu>
                </menus>
             </MenuBar>
-            <Label fx:id="sesionLabel" styleClass="nota" />
-            <Button mnemonicParsing="false" onAction="#handleCerrarSesion" styleClass="salir" text="Cerrar sesión ⏏" />
+            <!-- Avisos y Ayuda tienen una sola opción: son botones y llevan directamente a su pantalla -->
+            <Button fx:id="avisosButton" minWidth="-Infinity" mnemonicParsing="true" onAction="#handleAvisos" styleClass="boton-barra" text="A_visos">
+               <graphic><ImageView fitHeight="18.0" fitWidth="18.0" pickOnBounds="true" preserveRatio="true"><image><Image url="@iconos/avisos-blanco.png" /></image></ImageView></graphic>
+               <tooltip><Tooltip text="Ver los avisos de stock y de tesorería" /></tooltip>
+            </Button>
+            <Button fx:id="ayudaButton" minWidth="-Infinity" mnemonicParsing="true" onAction="#handleAyuda" styleClass="boton-barra" text="A_yuda">
+               <graphic><ImageView fitHeight="18.0" fitWidth="18.0" pickOnBounds="true" preserveRatio="true"><image><Image url="@iconos/ayuda-blanco.png" /></image></ImageView></graphic>
+               <tooltip><Tooltip text="Versión, contacto, autores y usuarios de prueba" /></tooltip>
+            </Button>
+            <Region HBox.hgrow="ALWAYS" />
+            <!-- el nombre del usuario abre su menú: su rol, Mis datos y Cerrar sesión (otra MenuBar con un solo Menu) -->
+            <MenuBar fx:id="usuarioBar" minWidth="-Infinity">
+               <menus>
+                  <Menu fx:id="usuarioMenu" mnemonicParsing="false" text="Usuario">
+                     <graphic><ImageView fitHeight="18.0" fitWidth="18.0" pickOnBounds="true" preserveRatio="true"><image><Image url="@iconos/usuario-blanco.png" /></image></ImageView></graphic>
+                     <items>
+                        <MenuItem fx:id="rolItem" disable="true" mnemonicParsing="false" text="Rol" />
+                        <SeparatorMenuItem />
+                        <MenuItem fx:id="usuarioItem" mnemonicParsing="false" onAction="#handleUsuario" text="Mis datos"><graphic><ImageView fitHeight="16.0" fitWidth="16.0" pickOnBounds="true" preserveRatio="true"><image><Image url="@iconos/usuario-teal.png" /></image></ImageView></graphic></MenuItem>
+                        <SeparatorMenuItem />
+                        <MenuItem mnemonicParsing="false" onAction="#handleCerrarSesion" text="Cerrar sesión"><graphic><ImageView fitHeight="16.0" fitWidth="16.0" pickOnBounds="true" preserveRatio="true"><image><Image url="@iconos/apagar-teal.png" /></image></ImageView></graphic></MenuItem>
+                     </items>
+                  </Menu>
+               </menus>
+            </MenuBar>
+            <Button minWidth="-Infinity" mnemonicParsing="false" onAction="#handleCerrarSesion" styleClass="apagar">
+               <graphic><ImageView fitHeight="18.0" fitWidth="18.0" pickOnBounds="true" preserveRatio="true"><image><Image url="@iconos/apagar-blanco.png" /></image></ImageView></graphic>
+               <tooltip><Tooltip text="Cerrar sesión" /></tooltip>
+            </Button>
          </children>
       </HBox>
    </top>
+   <bottom>
+      <!-- barra de estado: el último resultado (Utils.avisar) y si hay cambios sin guardar -->
+      <HBox alignment="CENTER_LEFT" spacing="10.0" styleClass="barra-estado">
+         <children>
+            <Label fx:id="mensajeLabel" styleClass="mensaje-titulo" text="Listo" />
+            <Label fx:id="detalleLabel" styleClass="nota" text="" />
+            <Region HBox.hgrow="ALWAYS" />
+            <Label fx:id="sinGuardarLabel" styleClass="sin-guardar" text="● Cambios sin guardar">
+               <tooltip><Tooltip text="Inicio → Guardar datos… (Ctrl+S)" /></tooltip>
+            </Label>
+         </children>
+      </HBox>
+   </bottom>
 </BorderPane>

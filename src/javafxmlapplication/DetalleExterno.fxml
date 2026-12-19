@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- T28 - Detalles de un cliente y T30 - Detalles de un proveedor (ventana modal).
+     Datos de contacto, cifras de sus operaciones y la tabla de sus ventas (cliente) o compras (proveedor).
+     Un clic en una operación abre su detalle para registrar el cobro o el pago. -->
+<VBox prefHeight="600.0" prefWidth="820.0" styleClass="fondo" stylesheets="@estilo.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="javafxmlapplication.DetalleExternoController">
+   <children>
+      <HBox alignment="CENTER_LEFT" spacing="14.0" styleClass="cabecera-modal">
+         <children>
+            <ImageView fitHeight="34.0" fitWidth="34.0" pickOnBounds="true" preserveRatio="true">
+               <image><Image url="@iconos/externos-teal.png" /></image>
+            </ImageView>
+            <VBox spacing="2.0">
+               <children>
+                  <HBox alignment="CENTER_LEFT" spacing="10.0">
+                     <children>
+                        <Label fx:id="nombreLabel" styleClass="titulo" text="Nombre" />
+                        <Label fx:id="rolLabel" styleClass="etiqueta" text="Cliente" />
+                     </children>
+                  </HBox>
+                  <Label fx:id="idLabel" styleClass="subtitulo" text="ID 1" />
+               </children>
+            </VBox>
+         </children>
+      </HBox>
+      <VBox spacing="14.0" VBox.vgrow="ALWAYS">
+         <children>
+            <!-- datos de contacto en una fila -->
+            <GridPane hgap="10.0" styleClass="tarjeta" vgap="4.0">
+               <columnConstraints>
+                  <ColumnConstraints minWidth="10.0" prefWidth="160.0" />
+                  <ColumnConstraints minWidth="10.0" prefWidth="160.0" />
+                  <ColumnConstraints minWidth="10.0" prefWidth="300.0" />
+               </columnConstraints>
+               <children>
+                  <Label fx:id="nifTitulo" styleClass="nota" text="NIF" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                  <Label fx:id="nifLabel" styleClass="dato" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                  <Label styleClass="nota" text="Teléfono" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                  <Label fx:id="telefonoLabel" styleClass="dato" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                  <Label styleClass="nota" text="Email" GridPane.columnIndex="2" GridPane.rowIndex="0" />
+                  <Label fx:id="emailLabel" styleClass="dato" GridPane.columnIndex="2" GridPane.rowIndex="1" />
+               </children>
+            </GridPane>
+            <!-- cifras: las crea DetalleExternoController.actualizarCifras() -->
+            <HBox fx:id="cifrasBox" spacing="12.0" />
+            <HBox alignment="BOTTOM_LEFT">
+               <children>
+                  <Label fx:id="tablaTitulo" styleClass="seccion" text="Ventas" />
+                  <Region HBox.hgrow="ALWAYS" />
+                  <Label styleClass="nota" text="Haga clic en una operación para ver su detalle." />
+               </children>
+            </HBox>
+            <TableView fx:id="tabla" VBox.vgrow="ALWAYS">
+               <columns>
+                  <TableColumn fx:id="fechaCol" prefWidth="95.0" text="Fecha" />
+                  <TableColumn fx:id="productoCol" prefWidth="100.0" text="Producto" />
+                  <TableColumn fx:id="cantidadCol" prefWidth="80.0" styleClass="numero" text="Cantidad" />
+                  <TableColumn fx:id="importeCol" prefWidth="100.0" styleClass="numero" text="Importe" />
+                  <TableColumn fx:id="vencimientoCol" prefWidth="105.0" text="Vencimiento" />
+                  <TableColumn fx:id="estadoCol" prefWidth="100.0" styleClass="centrado" text="Estado" />
+               </columns>
+            </TableView>
+         </children>
+         <padding><Insets bottom="18.0" left="24.0" right="24.0" top="10.0" /></padding>
+      </VBox>
+      <HBox alignment="CENTER_RIGHT" spacing="10.0" styleClass="pie-modal">
+         <children>
+            <Button fx:id="cerrarButton" cancelButton="true" defaultButton="true" minWidth="110.0" mnemonicParsing="false" onAction="#handleCerrar" styleClass="primario" text="Cerrar">
+               <graphic>
+                  <ImageView fitHeight="14.0" fitWidth="14.0" pickOnBounds="true" preserveRatio="true">
+                     <image><Image url="@iconos/cerrar-blanco.png" /></image>
+                  </ImageView>
+               </graphic>
+            </Button>
+         </children>
+      </HBox>
+   </children>
+</VBox>

@@ -3,63 +3,98 @@
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.control.DatePicker?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.Tooltip?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.ColumnConstraints?>
 <?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
 
 <!-- B7/B16 - Venta (detalle y cobro) y B15/B17 - Compra (detalle y pago). Ventana modal.
      Los datos son de solo lectura; lo único que se puede hacer es registrar el cobro o el pago. -->
-<VBox prefWidth="560.0" spacing="12.0" styleClass="fondo" stylesheets="@estilo.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="javafxmlapplication.DetalleOperacionController">
+<VBox prefWidth="560.0" styleClass="fondo" stylesheets="@estilo.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="javafxmlapplication.DetalleOperacionController">
    <children>
-      <Label fx:id="tituloLabel" alignment="CENTER" maxWidth="1.7976931348623157E308" styleClass="titulo" text="Venta" />
-      <GridPane hgap="15.0" vgap="8.0">
-         <columnConstraints>
-            <ColumnConstraints halignment="RIGHT" minWidth="10.0" prefWidth="170.0" />
-            <ColumnConstraints minWidth="10.0" prefWidth="300.0" />
-         </columnConstraints>
+      <!-- cabecera: icono + título + explicación -->
+      <HBox alignment="CENTER_LEFT" spacing="14.0" styleClass="cabecera-modal">
          <children>
-            <Label text="Fecha:" GridPane.rowIndex="0" />
-            <Label fx:id="fechaLabel" styleClass="dato" GridPane.columnIndex="1" GridPane.rowIndex="0" />
-            <Label fx:id="externoTitulo" text="Cliente:" GridPane.rowIndex="1" />
-            <Label fx:id="externoLabel" styleClass="dato" GridPane.columnIndex="1" GridPane.rowIndex="1" />
-            <Label text="Producto:" GridPane.rowIndex="2" />
-            <Label fx:id="productoLabel" styleClass="dato" GridPane.columnIndex="1" GridPane.rowIndex="2" />
-            <Label text="Cantidad:" GridPane.rowIndex="3" />
-            <Label fx:id="cantidadLabel" styleClass="dato" GridPane.columnIndex="1" GridPane.rowIndex="3" />
-            <Label text="Importe:" GridPane.rowIndex="4" />
-            <Label fx:id="importeLabel" styleClass="dato" GridPane.columnIndex="1" GridPane.rowIndex="4" />
-            <Label text="Fecha vencimiento:" GridPane.rowIndex="5" />
-            <Label fx:id="vencimientoLabel" styleClass="dato" GridPane.columnIndex="1" GridPane.rowIndex="5" />
-            <Label text="Estado:" GridPane.rowIndex="6" />
-            <Label fx:id="estadoLabel" styleClass="dato" GridPane.columnIndex="1" GridPane.rowIndex="6" />
-         </children>
-      </GridPane>
-      <VBox spacing="8.0" styleClass="recuadro">
-         <children>
-            <CheckBox fx:id="realizadoCheck" mnemonicParsing="false" text="Cobro realizado" />
-            <HBox alignment="CENTER_LEFT" spacing="10.0">
+            <ImageView fx:id="iconoView" fitHeight="34.0" fitWidth="34.0" pickOnBounds="true" preserveRatio="true">
+               <image><Image url="@iconos/ventas-teal.png" /></image>
+            </ImageView>
+            <VBox spacing="2.0">
                <children>
-                  <Label fx:id="fechaRealizacionTitulo" minWidth="-Infinity" text="Fecha de cobro:" />
-                  <DatePicker fx:id="fechaPicker" editable="false" prefWidth="150.0" />
-                  <Label fx:id="fechaError" styleClass="error" text="Entre la fecha de la venta y hoy" />
+                  <Label fx:id="tituloLabel" styleClass="titulo" text="Venta" />
+                  <Label fx:id="subtituloLabel" styleClass="subtitulo" text="Detalle de la operación y registro del cobro." />
                </children>
-            </HBox>
+            </VBox>
          </children>
-      </VBox>
-      <HBox alignment="CENTER_RIGHT" spacing="15.0">
+      </HBox>
+      <VBox spacing="14.0">
          <children>
-            <Button fx:id="cancelarButton" cancelButton="true" mnemonicParsing="false" onAction="#handleCancelar" styleClass="enlace" text="Cancelar" />
-            <Button fx:id="finalizarButton" defaultButton="true" mnemonicParsing="false" onAction="#handleFinalizar" styleClass="primario" text="Finalizar" />
+         <!-- datos de solo lectura, en dos columnas de etiqueta + valor -->
+         <GridPane hgap="14.0" vgap="9.0">
+            <columnConstraints>
+               <ColumnConstraints halignment="RIGHT" minWidth="-Infinity" prefWidth="140.0" />
+               <ColumnConstraints minWidth="10.0" prefWidth="330.0" />
+            </columnConstraints>
+            <children>
+               <Label styleClass="nota" text="Fecha:" GridPane.rowIndex="0" />
+               <Label fx:id="fechaLabel" styleClass="dato" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+               <Label fx:id="externoTitulo" styleClass="nota" text="Cliente:" GridPane.rowIndex="1" />
+               <Label fx:id="externoLabel" styleClass="dato" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+               <Label styleClass="nota" text="Producto:" GridPane.rowIndex="2" />
+               <Label fx:id="productoLabel" styleClass="dato" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+               <Label styleClass="nota" text="Cantidad:" GridPane.rowIndex="3" />
+               <Label fx:id="cantidadLabel" styleClass="dato" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+               <Label styleClass="nota" text="Importe:" GridPane.rowIndex="4" />
+               <Label fx:id="importeLabel" styleClass="dato" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+               <Label styleClass="nota" text="Vencimiento:" GridPane.rowIndex="5" />
+               <Label fx:id="vencimientoLabel" styleClass="dato" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+               <Label styleClass="nota" text="Estado:" GridPane.rowIndex="6" />
+               <!-- el estado como etiqueta de color (Pendiente ámbar, Cobrada/Pagada verde, Vencida rojo) -->
+               <Label fx:id="estadoLabel" styleClass="etiqueta" GridPane.columnIndex="1" GridPane.rowIndex="6" />
+            </children>
+         </GridPane>
+         <!-- registrar el cobro o el pago -->
+         <VBox spacing="10.0" styleClass="tarjeta">
+            <children>
+               <CheckBox fx:id="realizadoCheck" mnemonicParsing="false" styleClass="seccion" text="Cobro realizado" />
+               <HBox alignment="CENTER_LEFT" spacing="10.0">
+                  <children>
+                     <Label fx:id="fechaRealizacionTitulo" minWidth="-Infinity" text="Fecha de cobro:" />
+                     <DatePicker fx:id="fechaPicker" editable="false" prefWidth="150.0" />
+                     <Label fx:id="fechaError" styleClass="error" text="Entre la fecha de la venta y hoy" />
+                  </children>
+               </HBox>
+            </children>
+         </VBox>
          </children>
-         <VBox.margin>
-            <Insets top="10.0" />
-         </VBox.margin>
+         <padding><Insets bottom="22.0" left="24.0" right="24.0" top="10.0" /></padding>
+      </VBox>
+      <!-- Cancelar y Registrar abajo a la derecha, siempre en el mismo sitio (evaluación del prototipo) -->
+      <HBox alignment="CENTER_RIGHT" spacing="10.0" styleClass="pie-modal">
+         <children>
+            <Button fx:id="cancelarButton" cancelButton="true" minWidth="110.0" mnemonicParsing="false" onAction="#handleCancelar" styleClass="secundario" text="Cancelar">
+               <graphic>
+                  <ImageView fitHeight="14.0" fitWidth="14.0" pickOnBounds="true" preserveRatio="true">
+                     <image><Image url="@iconos/cerrar-teal.png" /></image>
+                  </ImageView>
+               </graphic>
+            </Button>
+            <Button fx:id="finalizarButton" defaultButton="true" minWidth="110.0" mnemonicParsing="false" onAction="#handleFinalizar" styleClass="primario" text="Finalizar">
+               <graphic>
+                  <ImageView fitHeight="14.0" fitWidth="14.0" pickOnBounds="true" preserveRatio="true">
+                     <image><Image url="@iconos/check-blanco.png" /></image>
+                  </ImageView>
+               </graphic>
+            </Button>
+         </children>
       </HBox>
    </children>
-   <padding>
-      <Insets bottom="25.0" left="30.0" right="30.0" top="25.0" />
-   </padding>
 </VBox>

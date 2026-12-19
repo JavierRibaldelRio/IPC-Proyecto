@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- Inicio → Resumen: la primera pantalla tras iniciar sesión. Lo que se ve depende del rol del usuario:
+     cifras clave (un clic lleva a su pantalla), últimas operaciones, accesos rápidos y avisos.
+     Las tarjetas, los accesos y las líneas de avisos los crea ResumenController por código. -->
+<VBox spacing="16.0" styleClass="vista" stylesheets="@estilo.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="javafxmlapplication.ResumenController">
+   <children>
+      <HBox alignment="BOTTOM_LEFT">
+         <children>
+            <VBox spacing="2.0">
+               <children>
+                  <Label styleClass="miga" text="Inicio  ›  Resumen" />
+                  <Label fx:id="saludoLabel" styleClass="titulo" text="Buenos días" />
+                  <Label fx:id="fechaLabel" styleClass="subtitulo" text="hoy" />
+               </children>
+            </VBox>
+            <Region HBox.hgrow="ALWAYS" />
+            <Label fx:id="rolLabel" styleClass="etiqueta, neutra" text="Rol" />
+         </children>
+      </HBox>
+
+      <!-- cifras clave del rol: Utils.cifra + Utils.clicable -->
+      <HBox fx:id="cifrasBox" spacing="14.0" />
+
+      <HBox spacing="16.0" VBox.vgrow="ALWAYS">
+         <children>
+            <!-- izquierda: últimas operaciones (las del área del usuario) -->
+            <VBox spacing="8.0" styleClass="tarjeta" HBox.hgrow="ALWAYS">
+               <children>
+                  <HBox alignment="CENTER_LEFT">
+                     <children>
+                        <Label fx:id="ultimasLabel" styleClass="seccion" text="Últimas operaciones" />
+                        <Region HBox.hgrow="ALWAYS" />
+                        <Button mnemonicParsing="false" onAction="#handleVerTesoreria" styleClass="enlace" text="Ver todas  ›" />
+                     </children>
+                  </HBox>
+                  <TableView fx:id="tabla" VBox.vgrow="ALWAYS">
+                     <columns>
+                        <TableColumn fx:id="fechaCol" prefWidth="95.0" sortable="false" text="Fecha" />
+                        <TableColumn fx:id="tipoCol" prefWidth="75.0" sortable="false" text="Acción" />
+                        <TableColumn fx:id="externoCol" prefWidth="200.0" sortable="false" text="Cliente / Proveedor" />
+                        <TableColumn fx:id="importeCol" prefWidth="95.0" sortable="false" styleClass="numero" text="Importe" />
+                        <TableColumn fx:id="estadoCol" prefWidth="95.0" sortable="false" styleClass="centrado" text="Estado" />
+                     </columns>
+                  </TableView>
+               </children>
+            </VBox>
+
+            <!-- derecha: accesos rápidos y avisos -->
+            <VBox minWidth="330.0" prefWidth="330.0" spacing="16.0">
+               <children>
+                  <VBox spacing="10.0" styleClass="tarjeta">
+                     <children>
+                        <Label styleClass="seccion" text="Accesos rápidos: registrar" />
+                        <!-- botones en dos columnas: los coloca ResumenController -->
+                        <GridPane fx:id="accesosGrid" hgap="8.0" vgap="8.0">
+                           <columnConstraints>
+                              <ColumnConstraints hgrow="ALWAYS" percentWidth="50.0" />
+                              <ColumnConstraints hgrow="ALWAYS" percentWidth="50.0" />
+                           </columnConstraints>
+                        </GridPane>
+                     </children>
+                  </VBox>
+                  <VBox spacing="10.0" styleClass="tarjeta" VBox.vgrow="ALWAYS">
+                     <children>
+                        <HBox alignment="CENTER_LEFT">
+                           <children>
+                              <Label styleClass="seccion" text="Avisos" />
+                              <Region HBox.hgrow="ALWAYS" />
+                              <Button mnemonicParsing="false" onAction="#handleVerAvisos" styleClass="enlace" text="Ver avisos  ›" />
+                           </children>
+                        </HBox>
+                        <!-- una línea por aviso activo (o "Todo en orden"); un clic lleva a donde se resuelve -->
+                        <VBox fx:id="avisosBox" spacing="8.0" />
+                     </children>
+                  </VBox>
+               </children>
+            </VBox>
+         </children>
+      </HBox>
+   </children>
+</VBox>

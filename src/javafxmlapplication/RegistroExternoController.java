@@ -55,6 +55,7 @@ public class RegistroExternoController implements Initializable {
         } else {
             tituloLabel.setText("Registrar Nuevo Proveedor");
             nifLabel.setText("CIF:");                 // así lo pone el prototipo para proveedores
+            nifField.setPromptText("CIF (o DNI/NIE si es autónomo)");
         }
     }
 

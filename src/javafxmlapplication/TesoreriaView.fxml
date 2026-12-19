@@ -6,58 +6,68 @@
 <?import javafx.scene.control.TableView?>
 <?import javafx.scene.control.ToggleButton?>
 <?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.control.Tooltip?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
 
 <!-- B11 - Tesorería global, B13 - Cobros y B14 - Pagos. El MISMO FXML se incluye tres veces en MainView;
      TesoreriaController.configurar() decide cuál de las tres es. -->
-<VBox spacing="10.0" styleClass="fondo" stylesheets="@estilo.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="javafxmlapplication.TesoreriaController">
+<VBox spacing="14.0" styleClass="vista" stylesheets="@estilo.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="javafxmlapplication.TesoreriaController">
    <fx:define>
       <!-- un ToggleGroup hace que solo pueda estar pulsado un botón de filtro a la vez (sesión 1) -->
       <ToggleGroup fx:id="filtroGroup" />
    </fx:define>
    <children>
-      <Label fx:id="migaLabel" styleClass="miga" text="Tesorería → Global" />
-      <HBox alignment="BOTTOM_LEFT" spacing="20.0">
+      <HBox alignment="BOTTOM_LEFT">
          <children>
-            <!-- el resumen (año actual, saldo, previsión...) lo rellena TesoreriaController.actualizarResumen() -->
-            <VBox fx:id="resumenBox" spacing="4.0" styleClass="recuadro" />
-            <Region HBox.hgrow="ALWAYS" />
-            <HBox spacing="0.0">
+            <VBox spacing="2.0">
                <children>
-                  <ToggleButton fx:id="todosToggle" mnemonicParsing="false" selected="true" styleClass="filtro" text="Todos" toggleGroup="$filtroGroup" />
+                  <Label fx:id="migaLabel" styleClass="miga" text="Tesorería  ›  Global" />
+                  <Label fx:id="tituloLabel" styleClass="titulo" text="Tesorería global" />
+                  <Label styleClass="subtitulo" text="Haga clic en una operación para ver su detalle y registrar el cobro o el pago." />
+               </children>
+            </VBox>
+            <Region HBox.hgrow="ALWAYS" />
+            <!-- filtros: botones pegados; el pulsado se rellena de color (clases primero / ultimo en estilo.css) -->
+            <HBox>
+               <children>
+                  <ToggleButton fx:id="todosToggle" mnemonicParsing="false" selected="true" styleClass="filtro, primero" text="Todos" toggleGroup="$filtroGroup" />
                   <ToggleButton fx:id="segundoToggle" mnemonicParsing="false" styleClass="filtro" text="Cobros" toggleGroup="$filtroGroup" />
-                  <ToggleButton fx:id="tercerToggle" mnemonicParsing="false" styleClass="filtro" text="Pagos" toggleGroup="$filtroGroup" />
+                  <ToggleButton fx:id="tercerToggle" mnemonicParsing="false" styleClass="filtro, ultimo" text="Pagos" toggleGroup="$filtroGroup" />
                </children>
             </HBox>
          </children>
       </HBox>
-      <TableView fx:id="tabla" styleClass="tabla-azul" VBox.vgrow="ALWAYS">
+
+      <!-- cifras (año actual, saldo, pendientes...): tarjetas que crea TesoreriaController.actualizarResumen() -->
+      <HBox fx:id="resumenBox" spacing="12.0" />
+
+      <TableView fx:id="tabla" VBox.vgrow="ALWAYS">
          <columns>
             <TableColumn fx:id="accionCol" prefWidth="80.0" text="Acción" />
-            <TableColumn fx:id="fechaCol" prefWidth="100.0" text="Fecha" />
+            <TableColumn fx:id="fechaCol" prefWidth="95.0" text="Fecha" />
             <TableColumn fx:id="externoCol" prefWidth="200.0" text="Cliente / Proveedor" />
-            <TableColumn fx:id="productoCol" prefWidth="100.0" text="Producto" />
-            <TableColumn fx:id="cantidadCol" prefWidth="80.0" text="Cantidad" />
-            <TableColumn fx:id="importeCol" prefWidth="100.0" text="Importe (€)" />
-            <TableColumn fx:id="vencimientoCol" prefWidth="140.0" text="Fecha vencimiento" />
-            <TableColumn fx:id="estadoCol" prefWidth="100.0" text="Estado" />
+            <TableColumn fx:id="productoCol" prefWidth="95.0" text="Producto" />
+            <TableColumn fx:id="cantidadCol" prefWidth="80.0" styleClass="numero" text="Cantidad" />
+            <TableColumn fx:id="importeCol" prefWidth="100.0" styleClass="numero" text="Importe" />
+            <TableColumn fx:id="vencimientoCol" prefWidth="110.0" text="Vencimiento" />
+            <TableColumn fx:id="estadoCol" prefWidth="100.0" styleClass="centrado" text="Estado" />
          </columns>
       </TableView>
-      <!-- leyenda de los colores de las filas -->
-      <HBox alignment="CENTER_LEFT" spacing="15.0">
+
+      <!-- leyenda de los colores de las filas + contador -->
+      <HBox alignment="CENTER_LEFT" spacing="10.0">
          <children>
             <Label styleClass="nota" text="Leyenda:" />
-            <Label styleClass="leyenda, leyenda-finalizada" text="Finalizada" />
+            <Label styleClass="leyenda, leyenda-finalizada" text="Cobrada / pagada" />
             <Label styleClass="leyenda, leyenda-vence-pronto" text="Vence en 10 días o menos" />
-            <Label styleClass="leyenda, leyenda-vencida" text="Vencida" />
+            <Label styleClass="leyenda, leyenda-vencida" text="Vencida">
+               <tooltip><Tooltip text="Pendiente y con la fecha de vencimiento ya pasada" /></tooltip>
+            </Label>
             <Region HBox.hgrow="ALWAYS" />
-            <Label fx:id="ayudaLabel" styleClass="nota" text="Haz clic en una fila para ver el detalle y registrar el cobro o el pago." />
+            <Label fx:id="totalLabel" styleClass="nota" text="0 operaciones" />
          </children>
       </HBox>
    </children>
-   <padding>
-      <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
-   </padding>
 </VBox>

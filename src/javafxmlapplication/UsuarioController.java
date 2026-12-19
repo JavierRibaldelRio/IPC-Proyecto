@@ -11,6 +11,7 @@ import javafx.fxml.Initializable;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
+import javafx.scene.layout.VBox;
 import modelo.Empresa;
 import modelo.Usuario;
 
@@ -23,7 +24,8 @@ public class UsuarioController implements Initializable {
 
     @FXML private TextField nombreField, apellidosField, dniField, telefonoField, emailField;
     @FXML private Label nombreError, apellidosError, dniError, telefonoError, emailError;
-    @FXML private Label rolLabel;
+    @FXML private Label rolLabel, inicialesLabel, nombreCompletoLabel, contactoLabel, editandoLabel;
+    @FXML private VBox formularioBox;
     @FXML private Button cancelarButton, modificarButton, guardarButton;
 
     private final BooleanProperty editando = new SimpleBooleanProperty(false);
@@ -57,6 +59,16 @@ public class UsuarioController implements Initializable {
         modificarButton.disableProperty().bind(editando);
         cancelarButton.disableProperty().bind(editando.not());
         guardarButton.disableProperty().bind(editando.not().or(todoValido.not()));   // "se habilita cuando se ha clicado Modificar"
+
+        // la etiqueta "Editando" y el borde de la tarjeta indican que se está modificando
+        editandoLabel.visibleProperty().bind(editando);
+        editando.addListener((obs, antes, ahora) -> {
+            if (ahora) {
+                formularioBox.getStyleClass().add("editando");
+            } else {
+                formularioBox.getStyleClass().remove("editando");
+            }
+        });
     }
 
     /** Lo llama MainController al crear la ventana principal. */
@@ -74,6 +86,10 @@ public class UsuarioController implements Initializable {
         telefonoField.setText(usuario.getTelefono());
         emailField.setText(usuario.getEmail());
         rolLabel.setText(usuario.getRol());
+        // tarjeta de perfil: iniciales, nombre completo y contacto
+        inicialesLabel.setText(("" + usuario.getNombre().charAt(0) + usuario.getApellidos().charAt(0)).toUpperCase());
+        nombreCompletoLabel.setText(usuario.getNombreCompleto());
+        contactoLabel.setText(usuario.getEmail() + "  ·  " + usuario.getTelefono() + "  ·  " + usuario.getDni());
         Utils.marcarError(nombreField, nombreError, false);
         Utils.marcarError(apellidosField, apellidosError, false);
         Utils.marcarError(dniField, dniError, false);
@@ -99,6 +115,7 @@ public class UsuarioController implements Initializable {
                 nombreField.getText().trim(), apellidosField.getText().trim(),
                 telefonoField.getText().trim(), emailField.getText().trim());
         editando.set(false);
-        Utils.mostrarInfo("Datos personales", "Los cambios se han guardado.");
+        cargarDatos();                   // la tarjeta de perfil muestra ya los datos nuevos
+        Utils.avisar("Datos guardados", "sus datos personales se han actualizado");
     }
 }

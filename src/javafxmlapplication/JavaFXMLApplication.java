@@ -30,10 +30,11 @@ public class JavaFXMLApplication extends Application {
         Locale.setDefault(new Locale("es", "ES"));
 
         ventana = stage;
-        escena = new Scene(new Pane(), 1000, 650);    // la raíz de verdad la pone mostrarLogin()
+        escena = new Scene(new Pane(), 1120, 720);    // la raíz de verdad la pone mostrarLogin()
         stage.setScene(escena);
-        stage.setMinWidth(900);
-        stage.setMinHeight(600);
+        stage.setMinWidth(1040);                       // por debajo de esto el menú y las tablas no caben
+        stage.setMinHeight(660);
+        stage.getIcons().add(Utils.ICONO_APP);         // icono de la ventana (sesión 9)
 
         // Antes de cerrar la ventana (la X o Inicio -> Salir): si hay cambios sin guardar, preguntamos (sesión 8)
         stage.setOnCloseRequest(event -> {
@@ -54,7 +55,7 @@ public class JavaFXMLApplication extends Application {
         LoginController controlador = loader.getController();
         controlador.setEmpresa(empresa);
         escena.setRoot(root);
-        ventana.setTitle("Gestión empresarial — Iniciar sesión");
+        ventana.setTitle("Gestión G2 — Iniciar sesión");
     }
 
     /** Pone la ventana principal (menú + vistas). Se carga de nuevo en cada inicio de sesión. */
@@ -64,7 +65,7 @@ public class JavaFXMLApplication extends Application {
         MainController controlador = loader.getController();
         controlador.setEmpresa(empresa);
         escena.setRoot(root);
-        ventana.setTitle("Gestión empresarial — " + empresa.getUsuarioActual().getNombreCompleto());
+        ventana.setTitle("Gestión G2 — " + empresa.getUsuarioActual().getNombreCompleto());
     }
 
     public static void main(String[] args) {

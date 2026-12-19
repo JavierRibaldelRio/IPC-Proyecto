@@ -5,46 +5,101 @@
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.PasswordField?>
 <?import javafx.scene.control.TextField?>
-<?import javafx.scene.layout.ColumnConstraints?>
-<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.control.Tooltip?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.HBox?>
-<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
-<!-- B1 - Inicio de sesión. La tarjeta (VBox con borde redondeado) se queda centrada en la ventana. -->
-<StackPane styleClass="fondo" stylesheets="@estilo.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="javafxmlapplication.LoginController">
+<!-- B1 - Inicio de sesión. Dos mitades (HBox): a la izquierda la presentación de la aplicación (degradado
+     teal) y a la derecha la tarjeta con el formulario, centrada (StackPane). -->
+<HBox styleClass="principal" stylesheets="@estilo.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="javafxmlapplication.LoginController">
    <children>
-      <VBox alignment="TOP_CENTER" maxHeight="-Infinity" maxWidth="-Infinity" prefWidth="520.0" spacing="18.0" styleClass="tarjeta">
+      <!-- mitad izquierda: logo, nombre y qué se puede hacer con la aplicación -->
+      <VBox alignment="CENTER_LEFT" prefWidth="430.0" spacing="14.0" styleClass="login-panel">
          <children>
-            <Label styleClass="titulo" text="Iniciar Sesión" />
-            <GridPane hgap="10.0" vgap="12.0">
-               <columnConstraints>
-                  <ColumnConstraints halignment="RIGHT" minWidth="10.0" prefWidth="130.0" />
-                  <ColumnConstraints minWidth="10.0" prefWidth="260.0" />
-               </columnConstraints>
-               <rowConstraints>
-                  <RowConstraints minHeight="10.0" prefHeight="30.0" />
-                  <RowConstraints minHeight="10.0" prefHeight="30.0" />
-               </rowConstraints>
-               <children>
-                  <Label text="Usuario:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
-                  <TextField fx:id="usuarioField" promptText="DNI/NIE o email" GridPane.columnIndex="1" GridPane.rowIndex="0" />
-                  <Label text="Contraseña:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
-                  <PasswordField fx:id="contrasenaField" GridPane.columnIndex="1" GridPane.rowIndex="1" />
-               </children>
-            </GridPane>
-            <Button fx:id="inicioButton" defaultButton="true" mnemonicParsing="false" onAction="#handleInicio" prefWidth="180.0" styleClass="primario" text="Inicio" />
-            <Label fx:id="errorLabel" styleClass="error" text="Usuario o contraseña incorrectos" visible="false" />
-            <HBox alignment="CENTER_LEFT">
-               <children>
-                  <Button mnemonicParsing="false" onAction="#handleRegistrar" styleClass="enlace" text="Registrar Nuevo Usuario" />
-               </children>
-            </HBox>
+            <ImageView fitHeight="64.0" fitWidth="64.0" pickOnBounds="true" preserveRatio="true">
+               <image><Image url="@iconos/logo-blanco.png" /></image>
+            </ImageView>
+            <Label styleClass="login-marca" text="Gestión G2" />
+            <Label styleClass="login-lema" text="Ventas, stock y tesorería de la empresa en un solo sitio." wrapText="true" />
+            <Region minHeight="20.0" />
+            <Label text="Registre ventas y pedidos">
+               <graphic>
+                  <ImageView fitHeight="20.0" fitWidth="20.0" pickOnBounds="true" preserveRatio="true">
+                     <image><Image url="@iconos/ventas-blanco.png" /></image>
+                  </ImageView>
+               </graphic>
+            </Label>
+            <Label text="Controle el stock y sus umbrales">
+               <graphic>
+                  <ImageView fitHeight="20.0" fitWidth="20.0" pickOnBounds="true" preserveRatio="true">
+                     <image><Image url="@iconos/stock-blanco.png" /></image>
+                  </ImageView>
+               </graphic>
+            </Label>
+            <Label text="Siga cobros, pagos y vencimientos">
+               <graphic>
+                  <ImageView fitHeight="20.0" fitWidth="20.0" pickOnBounds="true" preserveRatio="true">
+                     <image><Image url="@iconos/tesoreria-blanco.png" /></image>
+                  </ImageView>
+               </graphic>
+            </Label>
+            <Label text="Reciba avisos cuando algo necesita atención">
+               <graphic>
+                  <ImageView fitHeight="20.0" fitWidth="20.0" pickOnBounds="true" preserveRatio="true">
+                     <image><Image url="@iconos/avisos-blanco.png" /></image>
+                  </ImageView>
+               </graphic>
+            </Label>
          </children>
       </VBox>
+
+      <!-- mitad derecha: la tarjeta del formulario, centrada -->
+      <StackPane HBox.hgrow="ALWAYS">
+         <children>
+            <VBox maxHeight="-Infinity" maxWidth="-Infinity" prefWidth="400.0" spacing="8.0" styleClass="login-tarjeta">
+               <children>
+                  <Label styleClass="titulo" text="Iniciar sesión" />
+                  <Label styleClass="subtitulo" text="Introduzca sus datos para acceder." />
+                  <Region minHeight="10.0" />
+                  <Label text="Usuario" />
+                  <TextField fx:id="usuarioField" promptText="DNI/NIE o email">
+                     <tooltip><Tooltip text="Puede entrar con su DNI/NIE o con su email" /></tooltip>
+                  </TextField>
+                  <Region minHeight="4.0" />
+                  <Label text="Contraseña" />
+                  <PasswordField fx:id="contrasenaField" promptText="Contraseña" />
+                  <!-- un solo Label para el error ("incorrectos") y para el éxito ("registrado") -->
+                  <Label fx:id="avisoLabel" maxWidth="1.7976931348623157E308" styleClass="aviso-login" text="Usuario o contraseña incorrectos" visible="false" wrapText="true">
+                     <VBox.margin><Insets top="6.0" /></VBox.margin>
+                  </Label>
+                  <Button fx:id="inicioButton" defaultButton="true" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleInicio" styleClass="primario" text="Inicio">
+                     <graphic>
+                        <ImageView fitHeight="14.0" fitWidth="14.0" pickOnBounds="true" preserveRatio="true">
+                           <image><Image url="@iconos/flecha-blanco.png" /></image>
+                        </ImageView>
+                     </graphic>
+                     <VBox.margin><Insets top="12.0" /></VBox.margin>
+                  </Button>
+                  <Region styleClass="separador">
+                     <VBox.margin><Insets bottom="4.0" top="14.0" /></VBox.margin>
+                  </Region>
+                  <!-- "Registrar nuevo usuario" dentro del recuadro de login (evaluación del prototipo) -->
+                  <HBox alignment="CENTER" spacing="2.0">
+                     <children>
+                        <Label styleClass="nota" text="¿Aún no tiene cuenta?" />
+                        <Button mnemonicParsing="false" onAction="#handleRegistrar" styleClass="enlace" text="Registrar Nuevo Usuario" />
+                     </children>
+                  </HBox>
+               </children>
+            </VBox>
+            <Label styleClass="nota" text="Usuarios de prueba (contraseña 1234): 12345678Z administrador · 22222222J ventas · 33333333P almacén" StackPane.alignment="BOTTOM_CENTER">
+               <StackPane.margin><Insets bottom="18.0" /></StackPane.margin>
+            </Label>
+         </children>
+      </StackPane>
    </children>
-   <padding>
-      <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
-   </padding>
-</StackPane>
+</HBox>

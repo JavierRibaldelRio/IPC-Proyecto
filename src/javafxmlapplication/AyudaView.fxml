@@ -2,24 +2,86 @@
 
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
-<!-- Ayuda: versión y contactos. No tiene controlador: no hay nada que hacer, solo mostrar. -->
-<VBox spacing="10.0" styleClass="vista" stylesheets="@estilo.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
+<!-- Ayuda (Acerca de): versión, autores, usuarios de prueba, guía rápida, contacto y logos.
+     No tiene controlador: solo muestra información. Todo en un único recuadro, sin adornos. -->
+<VBox spacing="14.0" styleClass="vista" stylesheets="@estilo.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
    <children>
-      <Label styleClass="miga" text="Ayuda" />
-      <Label text="Versión 1.1">
-         <VBox.margin>
-            <Insets bottom="25.0" top="15.0" />
-         </VBox.margin>
-      </Label>
-      <Label text="Para consultas sobre ventas contacte: ventasG2@ipc.es" />
-      <Label text="Para consultas sobre stock contacte: stockG2@ipc.es" />
-      <Label text="Para consultas sobre tesorería contacte: tesoreriaG2@ipc.es" />
-      <Label text="Para consultas sobre externos contacte: rrhhG2@ipc.es" />
-      <Label text="Para consultas sobre incidencias contacte: sosG2@ipc.es" />
+      <VBox spacing="2.0">
+         <children>
+            <Label styleClass="miga" text="Ayuda  ›  Acerca de" />
+            <Label styleClass="titulo" text="Acerca de Gestión G2" />
+         </children>
+      </VBox>
+
+      <VBox spacing="5.0" styleClass="tarjeta" VBox.vgrow="ALWAYS">
+         <children>
+            <!-- versión y autores -->
+            <Label styleClass="seccion" text="Gestión G2 - Versión 1.1" />
+            <Label text="Proyecto de IPC, curso 2026-27, grupo G2 (Doble Grado en ADE e Ingeniería Informática)." wrapText="true" />
+            <Label text="Autores: Javier Ribal del Río, Pau Minguet Micó, Xumaio Cheng y Sonia Chimeno." wrapText="true" />
+            <Separator />
+
+            <!-- usuarios de prueba: solo para probar los permisos de cada rol -->
+            <Label styleClass="seccion" text="Usuarios de prueba (no se incluirían en la versión final)" />
+            <GridPane hgap="30.0" vgap="1.0">
+               <children>
+                  <Label text="12345678Z" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                  <Label text="Ana García López" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                  <Label text="Administrador" GridPane.columnIndex="2" GridPane.rowIndex="0" />
+                  <Label text="11111111H" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                  <Label text="Javier Ribal del Río" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                  <Label text="Administrador" GridPane.columnIndex="2" GridPane.rowIndex="1" />
+                  <Label text="22222222J" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                  <Label text="Pau Minguet Micó" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                  <Label text="Ventas" GridPane.columnIndex="2" GridPane.rowIndex="2" />
+                  <Label text="33333333P" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+                  <Label text="Xumaio Cheng" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                  <Label text="Almacén" GridPane.columnIndex="2" GridPane.rowIndex="3" />
+                  <Label text="44444444A" GridPane.columnIndex="0" GridPane.rowIndex="4" />
+                  <Label text="Sonia Chimeno" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+                  <Label text="Ventas" GridPane.columnIndex="2" GridPane.rowIndex="4" />
+               </children>
+            </GridPane>
+            <Label styleClass="nota" text="También se puede entrar con el correo (nombre@empresa.es). Contraseña de todos: 1234. Datos inventados." wrapText="true" />
+            <Separator />
+
+            <!-- guía rápida -->
+            <Label styleClass="seccion" text="Guía rápida" />
+            <Label text="- Registrar una venta: Ventas → Registrar Venta. Reponer stock: Stock → Registrar Pedido." wrapText="true" />
+            <Label text="- Cobrar o pagar: clic en la operación (Ventas o Tesorería) y marcar «realizado». Evolución de un producto: clic en su recuadro en Stock." wrapText="true" />
+            <Label text="- Atajos: Ctrl+S guardar, Ctrl+O abrir, Intro acepta y Esc cancela." wrapText="true" />
+            <Separator />
+
+            <!-- contactos por área -->
+            <Label styleClass="seccion" text="Contacto" />
+            <Label text="Ventas: ventasG2@ipc.es   Stock: stockG2@ipc.es   Tesorería: tesoreriaG2@ipc.es   Externos: rrhhG2@ipc.es   Incidencias: sosG2@ipc.es" wrapText="true" />
+
+            <!-- logos de la universidad y de los dos centros del doble grado.
+                 Los PNG son mucho más grandes: si el ImageView los reduce de golpe se pierden trazos.
+                 Por eso el Image ya se carga reducido y suavizado (requestedHeight = el doble del fitHeight,
+                 para que también se vea nítido en pantallas de alta resolución). -->
+            <HBox alignment="CENTER_LEFT" spacing="20.0">
+               <children>
+                  <ImageView fitHeight="44.0" pickOnBounds="true" preserveRatio="true">
+                     <image><Image url="@logos/upv.png" requestedHeight="88.0" preserveRatio="true" smooth="true" /></image>
+                  </ImageView>
+                  <ImageView fitHeight="30.0" pickOnBounds="true" preserveRatio="true">
+                     <image><Image url="@logos/etsinf.png" requestedHeight="60.0" preserveRatio="true" smooth="true" /></image>
+                  </ImageView>
+                  <ImageView fitHeight="48.0" pickOnBounds="true" preserveRatio="true">
+                     <image><Image url="@logos/fade.png" requestedHeight="96.0" preserveRatio="true" smooth="true" /></image>
+                  </ImageView>
+               </children>
+               <padding><Insets top="6.0" /></padding>
+            </HBox>
+         </children>
+      </VBox>
    </children>
-   <padding>
-      <Insets bottom="20.0" left="40.0" right="20.0" top="20.0" />
-   </padding>
 </VBox>

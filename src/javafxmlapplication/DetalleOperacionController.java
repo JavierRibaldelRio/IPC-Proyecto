@@ -16,6 +16,8 @@ import javafx.scene.control.Button;
 import javafx.scene.control.CheckBox;
 import javafx.scene.control.DatePicker;
 import javafx.scene.control.Label;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import modelo.Empresa;
 import modelo.Operacion;
 
@@ -28,7 +30,8 @@ import modelo.Operacion;
  */
 public class DetalleOperacionController implements Initializable {
 
-    @FXML private Label tituloLabel, fechaLabel, externoTitulo, externoLabel, productoLabel, cantidadLabel,
+    @FXML private ImageView iconoView;
+    @FXML private Label tituloLabel, subtituloLabel, fechaLabel, externoTitulo, externoLabel, productoLabel, cantidadLabel,
                         importeLabel, vencimientoLabel, estadoLabel, fechaRealizacionTitulo, fechaError;
     @FXML private CheckBox realizadoCheck;
     @FXML private DatePicker fechaPicker;
@@ -52,6 +55,9 @@ public class DetalleOperacionController implements Initializable {
 
         if (controlador.isAceptado()) {
             empresa.marcarRealizada(operacion, controlador.getFecha());
+            Utils.avisar((operacion.isVenta() ? "Cobro registrado" : "Pago registrado"),
+                    Utils.euros(operacion.getImporte()) + "  ·  " + operacion.getExterno()
+                    + "  ·  " + controlador.getFecha().format(Utils.FORMATO_FECHA));
         }
     }
 
@@ -66,7 +72,7 @@ public class DetalleOperacionController implements Initializable {
                           && !ahora.isBefore(operacion.getFecha())
                           && !ahora.isAfter(LocalDate.now());
             fechaValida.set(valida);
-            fechaError.setVisible(!valida);
+            Utils.marcarError(fechaPicker, fechaError, !valida);   // mensaje + borde rojo (sesión 9)
         });
         fechaError.setVisible(false);
     }
@@ -76,14 +82,22 @@ public class DetalleOperacionController implements Initializable {
         boolean venta = operacion.isVenta();
 
         tituloLabel.setText(venta ? "Venta" : "Compra");
+        subtituloLabel.setText(venta ? "Detalle de la venta y registro de su cobro."
+                                     : "Detalle de la compra y registro de su pago.");
+        iconoView.setImage(new Image(getClass().getResourceAsStream(
+                venta ? "iconos/cobro-teal.png" : "iconos/pago-teal.png")));
         externoTitulo.setText(venta ? "Cliente:" : "Proveedor:");
         fechaLabel.setText(operacion.getFecha().format(Utils.FORMATO_FECHA));
-        externoLabel.setText(operacion.getExterno().getNombre() + "  (NIF " + operacion.getExterno().getNif() + ")");
+        externoLabel.setText(operacion.getExterno().getNombre() + "  (" + (venta ? "NIF " : "CIF ")
+                + operacion.getExterno().getNif() + ")");
         productoLabel.setText(operacion.getProducto().getNombre());
         cantidadLabel.setText(String.valueOf(operacion.getCantidad()));
-        importeLabel.setText(operacion.getImporte() + " €");
+        importeLabel.setText(Utils.euros(operacion.getImporte()));
         vencimientoLabel.setText(operacion.getVencimiento().format(Utils.FORMATO_FECHA));
-        estadoLabel.setText(operacion.getEstado());
+        // el estado como etiqueta de color; si está pendiente y ya ha vencido, se dice
+        boolean vencida = operacion.estaVencida(LocalDate.now());
+        estadoLabel.setText(vencida ? "Pendiente · vencida" : operacion.getEstado());
+        estadoLabel.getStyleClass().add(operacion.isRealizada() ? "realizada" : vencida ? "vencida" : "pendiente");
 
         realizadoCheck.setText(venta ? "Cobro realizado" : "Pago realizado");
         fechaRealizacionTitulo.setText(venta ? "Fecha de cobro:" : "Fecha de pago:");
@@ -99,6 +113,8 @@ public class DetalleOperacionController implements Initializable {
             finalizarButton.setVisible(false);
             finalizarButton.setManaged(false);                // que no ocupe sitio: Cerrar queda a la derecha
             cancelarButton.setText("Cerrar");
+            subtituloLabel.setText((venta ? "Cobrada el " : "Pagada el ")
+                    + operacion.getFechaRealizacion().format(Utils.FORMATO_FECHA) + ". No se puede modificar.");
         } else {
             fechaPicker.setValue(LocalDate.now());                    // propuesta: hoy
             // Finalizar: casilla marcada y fecha correcta

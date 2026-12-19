@@ -79,7 +79,12 @@ public final class DatosIO {
             try {
                 switch (c[0]) {
                     case "USUARIO":
-                        empresa.getUsuarios().add(new Usuario(c[1], c[2], c[3], c[4], c[5], c[6], c[7]));
+                        // los ficheros antiguos tenían el rol único "Trabajador": pasa a Administrador
+                        String rol = c[7].equals("Trabajador") ? Empresa.ROL_ADMIN : c[7];
+                        if (!java.util.Arrays.asList(Empresa.ROLES).contains(rol)) {
+                            throw new IllegalArgumentException("rol incorrecto");
+                        }
+                        empresa.getUsuarios().add(new Usuario(c[1], c[2], c[3], c[4], c[5], c[6], rol));
                         break;
                     case "EXTERNO":
                         if (!(c[2].equals(Externo.CLIENTE) || c[2].equals(Externo.PROVEEDOR))) {

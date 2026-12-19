@@ -7,16 +7,16 @@ import java.util.ResourceBundle;
 import javafx.beans.Observable;
 import javafx.collections.transformation.FilteredList;
 import javafx.collections.transformation.SortedList;
-import javafx.css.PseudoClass;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
-import javafx.scene.control.TableRow;
 import javafx.scene.control.TableView;
 import javafx.scene.control.ToggleButton;
 import javafx.scene.control.ToggleGroup;
 import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
 import modelo.Empresa;
 import modelo.Externo;
@@ -24,10 +24,10 @@ import modelo.Operacion;
 import modelo.Producto;
 
 /**
- * B11 - Tesorería global (T17, T18, T22, T23), B13 - Cobros (T19, T20) y B14 - Pagos (T21, T24).
+ * B11 - Tesorería global (T17), B13 - Cobros (T19, T21, T23, T25) y B14 - Pagos (T20, T22, T24, T26).
  * Un solo controlador para las tres vistas: configurar() fija el modo.
  * Colores de las filas (prototipo): gris = finalizada, borde rojo = vence en 10 días o menos,
- * fondo rojo = vencida. Se hace con pseudoclases CSS (sesión 9) puestas en cada fila de la tabla.
+ * fondo rojo = vencida. Lo hace Utils.FilaOperacion con pseudoclases CSS (sesión 9).
  */
 public class TesoreriaController implements Initializable {
 
@@ -35,12 +35,8 @@ public class TesoreriaController implements Initializable {
     public static final String COBROS = "Cobros";
     public static final String PAGOS = "Pagos";
 
-    private static final PseudoClass FINALIZADA = PseudoClass.getPseudoClass("finalizada");
-    private static final PseudoClass VENCE_PRONTO = PseudoClass.getPseudoClass("vence-pronto");
-    private static final PseudoClass VENCIDA = PseudoClass.getPseudoClass("vencida");
-
-    @FXML private Label migaLabel;
-    @FXML private VBox resumenBox;
+    @FXML private Label migaLabel, tituloLabel, totalLabel;
+    @FXML private HBox resumenBox;
     @FXML private ToggleGroup filtroGroup;
     @FXML private ToggleButton todosToggle, segundoToggle, tercerToggle;
     @FXML private TableView<Operacion> tabla;
@@ -54,23 +50,6 @@ public class TesoreriaController implements Initializable {
     private String modo;                          // GLOBAL, COBROS o PAGOS
     private FilteredList<Operacion> filtrada;
 
-    /**
-     * Fila de la tabla de tesorería. Es el mismo patrón que las celdas de la sesión 7 (ImagenTabCell):
-     * se redefine updateItem(), que JavaFX llama cada vez que la fila pasa a mostrar otra operación
-     * o cuando la operación cambia. Aquí, en vez de poner un texto, se activan las pseudoclases de color.
-     */
-    private class FilaTesoreria extends TableRow<Operacion> {
-        @Override
-        protected void updateItem(Operacion operacion, boolean empty) {
-            super.updateItem(operacion, empty);
-            boolean hay = operacion != null && !empty;
-            LocalDate hoy = LocalDate.now();
-            pseudoClassStateChanged(FINALIZADA, hay && operacion.isRealizada());
-            pseudoClassStateChanged(VENCE_PRONTO, hay && operacion.vencePronto(hoy));
-            pseudoClassStateChanged(VENCIDA, hay && operacion.estaVencida(hoy));
-        }
-    }
-
     @Override
     public void initialize(URL url, ResourceBundle rb) {
         accionCol.setCellValueFactory(new PropertyValueFactory<>("tipo"));
@@ -80,14 +59,17 @@ public class TesoreriaController implements Initializable {
         productoCol.setCellValueFactory(new PropertyValueFactory<>("producto"));
         cantidadCol.setCellValueFactory(new PropertyValueFactory<>("cantidad"));
         importeCol.setCellValueFactory(new PropertyValueFactory<>("importe"));
+        importeCol.setCellFactory(c -> new Utils.CeldaEuros<>());
         vencimientoCol.setCellValueFactory(new PropertyValueFactory<>("vencimiento"));
         vencimientoCol.setCellFactory(c -> new Utils.CeldaFecha<>());
         estadoCol.setCellValueFactory(c -> c.getValue().estadoProperty());   // cambia: Property
-        tabla.setPlaceholder(new Label("No hay operaciones con este filtro"));
+        estadoCol.setCellFactory(c -> new Utils.CeldaEstado<>());
+        tabla.setPlaceholder(new Label("No hay operaciones con este filtro."));
 
-        // cada fila es una FilaTesoreria (colores) y un clic en ella abre el detalle (B7 / B15)
+        // cada fila es una FilaOperacion (colores) y un clic en ella abre el detalle (B7 / B15)
         tabla.setRowFactory(t -> {
-            FilaTesoreria fila = new FilaTesoreria();
+            Utils.FilaOperacion fila = new Utils.FilaOperacion();
+            fila.getStyleClass().add("fila-clicable");
             fila.setOnMouseClicked(e -> {
                 if (!fila.isEmpty()) {
                     abrirDetalle(fila.getItem());
@@ -111,22 +93,30 @@ public class TesoreriaController implements Initializable {
     public void configurar(Empresa empresa, String modo) {
         this.empresa = empresa;
         this.modo = modo;
-        migaLabel.setText("Tesorería → " + modo);
+        migaLabel.setText("Tesorería  ›  " + modo);
         if (modo.equals(GLOBAL)) {
+            tituloLabel.setText("Tesorería global");
             segundoToggle.setText("Cobros");
             tercerToggle.setText("Pagos");
         } else {
+            tituloLabel.setText(modo);
             segundoToggle.setText("Pendientes");
             tercerToggle.setText(modo.equals(COBROS) ? "Cobradas" : "Pagadas");
             externoCol.setText(modo.equals(COBROS) ? "Cliente" : "Proveedor");
             accionCol.setVisible(false);              // todas son del mismo tipo: la columna sobra
         }
+        Utils.repartirColumnas(tabla);                 // después de ocultar la columna que sobra
 
         filtrada = new FilteredList<>(empresa.getOperaciones());
         SortedList<Operacion> ordenada = new SortedList<>(filtrada);
         ordenada.comparatorProperty().bind(tabla.comparatorProperty());
         tabla.setItems(ordenada);
         aplicarFiltro();
+        filtrada.addListener((Observable obs) -> {
+            int n = filtrada.size();
+            totalLabel.setText(n + (n == 1 ? " operación" : " operaciones"));
+        });
+        totalLabel.setText(filtrada.size() + " operaciones");
 
         // si cambia cualquier operación (nueva, cobrada...) se recalcula el resumen
         empresa.getOperaciones().addListener((Observable obs) -> actualizarResumen());
@@ -151,36 +141,44 @@ public class TesoreriaController implements Initializable {
         });
     }
 
-    /** Recuadro de arriba a la izquierda: totales del año, saldo y previsión (B11, B12). */
+    /** Tarjetas de cifras de arriba (B11: año actual y saldo; B13/B14: pendientes y vencidos). */
     private void actualizarResumen() {
         resumenBox.getChildren().clear();
         int anio = LocalDate.now().getYear();
         if (modo.equals(GLOBAL)) {
             int cobros = empresa.totalRealizadoEnAnio(true, anio);
             int pagos = empresa.totalRealizadoEnAnio(false, anio);
-            anadirLinea("Año actual (" + anio + ")", "seccion");
-            anadirLinea("Cobros: " + cobros + " €    Pagos: " + pagos + " €    Total: " + (cobros - pagos) + " €", null);
             int saldo = empresa.saldoDisponible();
-            int prevision = empresa.prevision();
-            anadirLinea("Saldo disponible: " + saldo + " €", saldo < 0 ? "negativo" : null);
-            anadirLinea("Previsión (cobrando y pagando lo pendiente): " + prevision + " €",
-                        prevision < 0 ? "negativo" : null);
+            anadirCifra("cobro", "COBRADO EN " + anio, Utils.euros(cobros), "dinero que ha entrado", Utils.NEUTRA);
+            anadirCifra("pago", "PAGADO EN " + anio, Utils.euros(pagos), "dinero que ha salido", Utils.NEUTRA);
+            anadirCifra("tesoreria", "RESULTADO " + anio, Utils.euros(cobros - pagos),
+                    cobros - pagos < 0 ? "este año se ha pagado más de lo cobrado" : "cobrado − pagado",
+                    cobros - pagos < 0 ? Utils.MAL : Utils.BIEN);
+            anadirCifra("monedas", "SALDO DISPONIBLE", Utils.euros(saldo),
+                    saldo < 0 ? "¡en negativo!" : "con todo lo cobrado y pagado", saldo < 0 ? Utils.MAL : Utils.DESTACADA);
         } else {
             boolean cobros = modo.equals(COBROS);
-            anadirLinea(cobros ? "Cobros" : "Pagos", "seccion");
-            anadirLinea("Pendientes: " + empresa.contarPendientes(cobros) + "  ("
-                        + empresa.totalPendiente(cobros) + " €)", null);
-            anadirLinea((cobros ? "Cobrado" : "Pagado") + " en " + anio + ": "
-                        + empresa.totalRealizadoEnAnio(cobros, anio) + " €", null);
+            int vencidas = empresa.contarVencidas(cobros);
+            int pronto = empresa.contarVencenPronto(cobros);
+            int pendientes = empresa.contarPendientes(cobros);
+            anadirCifra(cobros ? "cobro" : "pago", cobros ? "PENDIENTE DE COBRO" : "PENDIENTE DE PAGO",
+                    Utils.euros(empresa.totalPendiente(cobros)),
+                    pendientes + (cobros ? (pendientes == 1 ? " cobro sin cobrar" : " cobros sin cobrar")
+                                         : (pendientes == 1 ? " pago sin pagar" : " pagos sin pagar")), Utils.DESTACADA);
+            anadirCifra("reloj", "VENCEN EN 10 DÍAS", String.valueOf(pronto),
+                    pronto == 0 ? "ninguno a punto de vencer" : pronto == 1 ? "operación por atender" : "operaciones por atender",
+                    pronto > 0 ? Utils.ATENCION : Utils.BIEN);
+            anadirCifra("alerta", "VENCIDOS", String.valueOf(vencidas),
+                    vencidas == 0 ? "todo dentro de plazo" : vencidas == 1 ? "fuera de plazo" : "fuera de plazo",
+                    vencidas > 0 ? Utils.MAL : Utils.BIEN);
+            anadirCifra("check", (cobros ? "COBRADO EN " : "PAGADO EN ") + anio,
+                    Utils.euros(empresa.totalRealizadoEnAnio(cobros, anio)), "ya realizados", Utils.NEUTRA);
         }
     }
 
-    private void anadirLinea(String texto, String claseCss) {
-        Label linea = new Label(texto);
-        if (claseCss != null) {
-            linea.getStyleClass().add(claseCss);
-        }
-        resumenBox.getChildren().add(linea);
+    /** Añade una tarjeta de cifra (Utils.cifra) a la fila de arriba. */
+    private void anadirCifra(String icono, String titulo, String valor, String nota, String tono) {
+        resumenBox.getChildren().add(Utils.cifra(icono, titulo, valor, nota, tono));
     }
 
     private void abrirDetalle(Operacion operacion) {
