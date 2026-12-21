@@ -21,7 +21,7 @@
          <children>
             <Label styleClass="miga" text="Stock  ›  Consultar stock" />
             <Label styleClass="titulo" text="Stock" />
-            <Label styleClass="subtitulo" text="Haga clic en un producto para ver cómo ha evolucionado su stock." />
+            <Label fx:id="subtituloLabel" styleClass="subtitulo" text="Haga clic en un producto para ver cómo ha evolucionado su stock." />
          </children>
       </VBox>
 
@@ -65,7 +65,7 @@
          <children>
             <Label fx:id="totalLabel" styleClass="nota" text="0 movimientos" />
             <Region HBox.hgrow="ALWAYS" />
-            <Button minWidth="110.0" mnemonicParsing="false" onAction="#handleUmbrales" styleClass="secundario" text="Umbrales">
+            <Button fx:id="umbralesButton" minWidth="110.0" mnemonicParsing="false" onAction="#handleUmbrales" styleClass="secundario" text="Umbrales">
                <graphic>
                   <ImageView fitHeight="14.0" fitWidth="14.0" pickOnBounds="true" preserveRatio="true">
                      <image><Image url="@iconos/alerta-teal.png" /></image>
@@ -73,7 +73,7 @@
                </graphic>
                <tooltip><Tooltip text="Consultar y cambiar el stock mínimo de cada producto" /></tooltip>
             </Button>
-            <Button mnemonicParsing="false" onAction="#handleRegistrarPedido" styleClass="primario" text="Registrar Pedido">
+            <Button fx:id="pedidoButton" mnemonicParsing="false" onAction="#handleRegistrarPedido" styleClass="primario" text="Registrar Pedido">
                <graphic>
                   <ImageView fitHeight="14.0" fitWidth="14.0" pickOnBounds="true" preserveRatio="true">
                      <image><Image url="@iconos/mas-blanco.png" /></image>

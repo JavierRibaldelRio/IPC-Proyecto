@@ -37,7 +37,8 @@ public class MainController implements Initializable {
     @FXML private BorderPane rootPane;
     @FXML private MenuBar menuBar, usuarioBar;
     @FXML private Menu inicioMenu, ventasMenu, stockMenu, tesoreriaMenu, externosMenu, usuarioMenu;
-    @FXML private MenuItem rolItem, globalItem, cobrosItem, pagosItem, previsionItem, todosItem, clientesItem, proveedoresItem;
+    @FXML private MenuItem rolItem, globalItem, cobrosItem, pagosItem, previsionItem, todosItem, clientesItem, proveedoresItem,
+                             umbralesItem, pedidoItem;
     @FXML private SeparatorMenuItem previsionSep;
     @FXML private Button avisosButton, ayudaButton;
     @FXML private Label mensajeLabel, detalleLabel, sinGuardarLabel;
@@ -116,7 +117,12 @@ public class MainController implements Initializable {
         boolean ventas = usuario.puedeVentas();
         boolean almacen = usuario.puedeAlmacen();
         ventasMenu.setVisible(ventas);
-        stockMenu.setVisible(almacen);
+        // Stock: Ventas también lo ve (para saber cuánto puede vender), pero solo para consultar;
+        // cambiar umbrales y registrar pedidos sigue siendo cosa de Almacén
+        stockMenu.setVisible(ventas || almacen);
+        umbralesItem.setVisible(almacen);
+        pedidoItem.setVisible(almacen);
+        stockViewController.setSoloConsulta(!almacen);
         globalItem.setVisible(admin);
         cobrosItem.setVisible(ventas);
         pagosItem.setVisible(almacen);

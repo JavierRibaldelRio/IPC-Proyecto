@@ -41,6 +41,8 @@ public class StockController implements Initializable {
     private static final PseudoClass BAJO = PseudoClass.getPseudoClass("bajo");
 
     @FXML private HBox stockBox;
+    @FXML private Label subtituloLabel;
+    @FXML private Button umbralesButton, pedidoButton;
     @FXML private DatePicker desdePicker, hastaPicker;
     @FXML private ComboBox<Producto> productoCombo;
     @FXML private TableView<Operacion> tabla;
@@ -90,6 +92,21 @@ public class StockController implements Initializable {
         desdePicker.valueProperty().addListener((obs, antes, ahora) -> aplicarFiltros());
         hastaPicker.valueProperty().addListener((obs, antes, ahora) -> aplicarFiltros());
         productoCombo.valueProperty().addListener((obs, antes, ahora) -> aplicarFiltros());
+    }
+
+    /**
+     * Perfil Ventas: puede consultar el stock (para saber cuánto puede vender) pero no cambiarlo.
+     * Se ocultan Umbrales y Registrar Pedido; setManaged(false) hace que no dejen hueco.
+     */
+    public void setSoloConsulta(boolean soloConsulta) {
+        umbralesButton.setVisible(!soloConsulta);
+        umbralesButton.setManaged(!soloConsulta);
+        pedidoButton.setVisible(!soloConsulta);
+        pedidoButton.setManaged(!soloConsulta);
+        if (soloConsulta) {
+            subtituloLabel.setText("Solo consulta: unidades disponibles para vender. "
+                    + "Haga clic en un producto para ver cómo ha evolucionado su stock.");
+        }
     }
 
     /** Lo llama MainController al crear la ventana principal. */

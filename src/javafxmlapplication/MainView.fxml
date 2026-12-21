@@ -71,8 +71,8 @@
                      <graphic><ImageView fitHeight="18.0" fitWidth="18.0" pickOnBounds="true" preserveRatio="true"><image><Image url="@iconos/stock-blanco.png" /></image></ImageView></graphic>
                      <items>
                         <MenuItem mnemonicParsing="false" onAction="#handleStock" text="Consultar stock"><graphic><ImageView fitHeight="16.0" fitWidth="16.0" pickOnBounds="true" preserveRatio="true"><image><Image url="@iconos/stock-teal.png" /></image></ImageView></graphic></MenuItem>
-                        <MenuItem mnemonicParsing="false" onAction="#handleUmbrales" text="Umbrales…"><graphic><ImageView fitHeight="16.0" fitWidth="16.0" pickOnBounds="true" preserveRatio="true"><image><Image url="@iconos/alerta-teal.png" /></image></ImageView></graphic></MenuItem>
-                        <MenuItem mnemonicParsing="false" onAction="#handleRegistrarPedido" text="Registrar pedido…"><graphic><ImageView fitHeight="16.0" fitWidth="16.0" pickOnBounds="true" preserveRatio="true"><image><Image url="@iconos/mas-teal.png" /></image></ImageView></graphic></MenuItem>
+                        <MenuItem fx:id="umbralesItem" mnemonicParsing="false" onAction="#handleUmbrales" text="Umbrales…"><graphic><ImageView fitHeight="16.0" fitWidth="16.0" pickOnBounds="true" preserveRatio="true"><image><Image url="@iconos/alerta-teal.png" /></image></ImageView></graphic></MenuItem>
+                        <MenuItem fx:id="pedidoItem" mnemonicParsing="false" onAction="#handleRegistrarPedido" text="Registrar pedido…"><graphic><ImageView fitHeight="16.0" fitWidth="16.0" pickOnBounds="true" preserveRatio="true"><image><Image url="@iconos/mas-teal.png" /></image></ImageView></graphic></MenuItem>
                      </items>
                   </Menu>
                   <Menu fx:id="tesoreriaMenu" mnemonicParsing="true" text="_Tesorería">
