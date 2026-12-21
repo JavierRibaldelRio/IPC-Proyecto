@@ -85,6 +85,8 @@ public class StockController implements Initializable {
         Utils.repartirColumnas(tabla);
 
         // cualquier cambio en un filtro vuelve a calcular qué filas se ven
+        // sin fechas futuras ni periodos al revés (Desde posterior a Hasta)
+        Utils.filtroDesdeHasta(desdePicker, hastaPicker);
         desdePicker.valueProperty().addListener((obs, antes, ahora) -> aplicarFiltros());
         hastaPicker.valueProperty().addListener((obs, antes, ahora) -> aplicarFiltros());
         productoCombo.valueProperty().addListener((obs, antes, ahora) -> aplicarFiltros());

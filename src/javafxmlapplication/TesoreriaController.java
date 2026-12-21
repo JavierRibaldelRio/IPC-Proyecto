@@ -7,8 +7,11 @@ import java.util.ResourceBundle;
 import javafx.beans.Observable;
 import javafx.collections.transformation.FilteredList;
 import javafx.collections.transformation.SortedList;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
+import javafx.scene.control.Button;
+import javafx.scene.control.DatePicker;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
@@ -39,6 +42,8 @@ public class TesoreriaController implements Initializable {
     @FXML private HBox resumenBox;
     @FXML private ToggleGroup filtroGroup;
     @FXML private ToggleButton todosToggle, segundoToggle, tercerToggle;
+    @FXML private DatePicker desdePicker, hastaPicker;
+    @FXML private Button quitarButton;
     @FXML private TableView<Operacion> tabla;
     @FXML private TableColumn<Operacion, String> accionCol, estadoCol;
     @FXML private TableColumn<Operacion, LocalDate> fechaCol, vencimientoCol;
@@ -64,7 +69,7 @@ public class TesoreriaController implements Initializable {
         vencimientoCol.setCellFactory(c -> new Utils.CeldaFecha<>());
         estadoCol.setCellValueFactory(c -> c.getValue().estadoProperty());   // cambia: Property
         estadoCol.setCellFactory(c -> new Utils.CeldaEstado<>());
-        tabla.setPlaceholder(new Label("No hay operaciones con este filtro."));
+        tabla.setPlaceholder(new Label("No hay operaciones con estos filtros."));
 
         // cada fila es una FilaOperacion (colores) y un clic en ella abre el detalle (B7 / B15)
         tabla.setRowFactory(t -> {
@@ -87,6 +92,12 @@ public class TesoreriaController implements Initializable {
                 aplicarFiltro();
             }
         });
+
+        // filtro de fechas: sin fechas futuras ni periodos al revés (Desde posterior a Hasta)
+        Utils.filtroDesdeHasta(desdePicker, hastaPicker);
+        desdePicker.valueProperty().addListener((obs, antes, ahora) -> aplicarFiltro());
+        hastaPicker.valueProperty().addListener((obs, antes, ahora) -> aplicarFiltro());
+        quitarButton.setDisable(true);                 // al principio no hay filtros que quitar
     }
 
     /** Lo llama MainController: modo es GLOBAL, COBROS o PAGOS. */
@@ -123,14 +134,19 @@ public class TesoreriaController implements Initializable {
         actualizarResumen();
     }
 
-    /** Filtra según el modo de la vista y el botón de filtro pulsado. */
+    /** Filtra según el modo de la vista, el botón de filtro pulsado y las fechas Desde / Hasta. */
     private void aplicarFiltro() {
         if (filtrada == null) {
             return;
         }
         boolean segundo = segundoToggle.isSelected();
         boolean tercero = tercerToggle.isSelected();
+        LocalDate desde = desdePicker.getValue();       // null = sin límite
+        LocalDate hasta = hastaPicker.getValue();
         filtrada.setPredicate(o -> {
+            if (!Utils.entreFechas(o.getFecha(), desde, hasta)) {
+                return false;
+            }
             if (modo.equals(GLOBAL)) {                 // Todos / Cobros / Pagos
                 return (!segundo || o.isVenta()) && (!tercero || !o.isVenta());
             }
@@ -139,6 +155,15 @@ public class TesoreriaController implements Initializable {
                 && (!segundo || !o.isRealizada())
                 && (!tercero || o.isRealizada());
         });
+        quitarButton.setDisable(desde == null && hasta == null && todosToggle.isSelected());
+    }
+
+    /** Quitar filtros: sin fechas y con el botón "Todos" pulsado. */
+    @FXML
+    private void handleQuitarFiltros(ActionEvent event) {
+        desdePicker.setValue(null);
+        hastaPicker.setValue(null);
+        todosToggle.setSelected(true);
     }
 
     /** Tarjetas de cifras de arriba (B11: año actual y saldo; B13/B14: pendientes y vencidos). */

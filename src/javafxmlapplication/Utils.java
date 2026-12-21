@@ -4,6 +4,7 @@ import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.Optional;
 import java.util.function.Predicate;
+import java.util.function.Supplier;
 import javafx.beans.binding.BooleanExpression;
 import javafx.beans.property.BooleanProperty;
 import javafx.beans.property.SimpleBooleanProperty;
@@ -17,6 +18,8 @@ import javafx.scene.control.Alert;
 import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.ButtonType;
 import javafx.scene.control.Control;
+import javafx.scene.control.DateCell;
+import javafx.scene.control.DatePicker;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableCell;
 import javafx.scene.control.TableColumn;
@@ -354,6 +357,39 @@ public final class Utils {
                 c.setResizable(false);
             }
         }
+    }
+
+    /**
+     * Limita los días que se pueden elegir en el calendario de un DatePicker: los que quedan fuera de
+     * [mínimo, máximo] salen deshabilitados (grises) y no se pueden pulsar. Como los DatePicker de la
+     * aplicación no son editables (editable="false"), el calendario es la única forma de poner una fecha.
+     * Es el mismo patrón que las celdas de la sesión 7: el calendario está hecho de celdas (DateCell),
+     * y en updateItem() se decide si cada día se puede elegir.
+     * Los límites se pasan como lambdas (Supplier, "algo que devuelve un valor") para que se lean en el
+     * momento de abrir el calendario: así "hasta" puede depender de lo que valga ahora "desde".
+     * Si una lambda devuelve null, ese lado no tiene límite.
+     */
+    public static void limitarFechas(DatePicker picker, Supplier<LocalDate> minimo, Supplier<LocalDate> maximo) {
+        picker.setDayCellFactory(p -> new DateCell() {
+            @Override
+            public void updateItem(LocalDate dia, boolean empty) {
+                super.updateItem(dia, empty);
+                LocalDate min = minimo.get();
+                LocalDate max = maximo.get();
+                boolean fuera = dia != null && ((min != null && dia.isBefore(min)) || (max != null && dia.isAfter(max)));
+                setDisable(empty || fuera);
+            }
+        });
+    }
+
+    /**
+     * Filtro Desde / Hasta (Ventas y Stock): ninguna de las dos fechas puede ser futura, y no se puede
+     * elegir un periodo "al revés": "Desde" no puede pasar de "Hasta" ni "Hasta" quedar antes de "Desde".
+     */
+    public static void filtroDesdeHasta(DatePicker desde, DatePicker hasta) {
+        limitarFechas(desde, () -> null,
+                () -> hasta.getValue() != null ? hasta.getValue() : LocalDate.now());
+        limitarFechas(hasta, () -> desde.getValue(), () -> LocalDate.now());
     }
 
     /** ¿Está la fecha entre desde y hasta (ambas incluidas)? Si desde o hasta son null, no limitan. */

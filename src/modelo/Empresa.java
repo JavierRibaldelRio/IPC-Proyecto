@@ -255,6 +255,10 @@ public class Empresa {
         if (operacion.isRealizada()) {
             throw new IllegalArgumentException("La operación ya estaba cobrada/pagada");
         }
+        // no se puede cobrar/pagar antes de la venta/compra ni con una fecha futura
+        if (fecha == null || fecha.isBefore(operacion.getFecha()) || fecha.isAfter(LocalDate.now())) {
+            throw new IllegalArgumentException("La fecha de cobro/pago debe estar entre la de la operación y hoy");
+        }
         operacion.realizar(fecha);
         sinGuardar.set(true);
     }

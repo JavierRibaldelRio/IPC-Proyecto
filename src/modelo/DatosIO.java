@@ -107,10 +107,21 @@ public final class DatosIO {
                                 || !(c[1].equals(Operacion.VENTA) || c[1].equals(Operacion.COMPRA))) {
                             throw new IllegalArgumentException("externo, producto o tipo incorrecto");
                         }
-                        Operacion o = new Operacion(c[1], LocalDate.parse(c[2]), ext, prod,
-                                Integer.parseInt(c[5]), Integer.parseInt(c[6]), LocalDate.parse(c[7]));
+                        LocalDate fecha = LocalDate.parse(c[2]);
+                        LocalDate vencimiento = LocalDate.parse(c[7]);
+                        // fechas coherentes: la operación no es futura y no vence antes de hacerse
+                        if (fecha.isAfter(LocalDate.now()) || vencimiento.isBefore(fecha)) {
+                            throw new IllegalArgumentException("fechas incoherentes");
+                        }
+                        Operacion o = new Operacion(c[1], fecha, ext, prod,
+                                Integer.parseInt(c[5]), Integer.parseInt(c[6]), vencimiento);
                         if (!c[8].equals(Operacion.PENDIENTE)) {
-                            o.realizar(LocalDate.parse(c[9]));
+                            // el cobro/pago, entre la fecha de la operación y hoy
+                            LocalDate realizada = LocalDate.parse(c[9]);
+                            if (realizada.isBefore(fecha) || realizada.isAfter(LocalDate.now())) {
+                                throw new IllegalArgumentException("fecha de cobro/pago incoherente");
+                            }
+                            o.realizar(realizada);
                         }
                         empresa.getOperaciones().add(o);
                         break;

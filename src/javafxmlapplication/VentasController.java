@@ -75,6 +75,8 @@ public class VentasController implements Initializable {
             return fila;
         });
 
+        // sin fechas futuras ni periodos al revés (Desde posterior a Hasta)
+        Utils.filtroDesdeHasta(desdePicker, hastaPicker);
         desdePicker.valueProperty().addListener((obs, antes, ahora) -> aplicarFiltros());
         hastaPicker.valueProperty().addListener((obs, antes, ahora) -> aplicarFiltros());
         clienteCombo.valueProperty().addListener((obs, antes, ahora) -> aplicarFiltros());

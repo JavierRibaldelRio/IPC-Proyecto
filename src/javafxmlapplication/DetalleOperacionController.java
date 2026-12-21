@@ -66,6 +66,10 @@ public class DetalleOperacionController implements Initializable {
         // la fecha solo se puede tocar con la casilla marcada (binding, sesión 4)
         fechaPicker.disableProperty().bind(realizadoCheck.selectedProperty().not());
 
+        // la fecha de cobro/pago va de la fecha de la operación a hoy: ni antes de la venta/compra ni en el futuro.
+        // En el calendario solo se pueden pulsar esos días; la comprobación de abajo queda como red de seguridad.
+        Utils.limitarFechas(fechaPicker, () -> operacion == null ? null : operacion.getFecha(), () -> LocalDate.now());
+
         // la fecha es válida si está entre la fecha de la operación y hoy
         fechaPicker.valueProperty().addListener((obs, antes, ahora) -> {
             boolean valida = ahora != null
