@@ -18,7 +18,7 @@
          <children>
             <Label styleClass="miga" text="Inicio  ›  Usuario" />
             <Label styleClass="titulo" text="Mis datos" />
-            <Label styleClass="subtitulo" text="Pulse Modificar para cambiar sus datos personales." />
+            <Label styleClass="subtitulo" text="Pulse Modificar para cambiar sus datos personales, o Cambiar contraseña para poner una nueva." />
          </children>
       </VBox>
 
@@ -37,6 +37,15 @@
                   </HBox>
                </children>
             </VBox>
+            <Region HBox.hgrow="ALWAYS" />
+            <!-- la contraseña se cambia aparte, en una ventana modal (CambiarContrasena.fxml) -->
+            <Button fx:id="contrasenaButton" mnemonicParsing="false" onAction="#handleCambiarContrasena" styleClass="secundario" text="Cambiar contraseña…">
+               <graphic>
+                  <ImageView fitHeight="14.0" fitWidth="14.0" pickOnBounds="true" preserveRatio="true">
+                     <image><Image url="@iconos/escudo-teal.png" /></image>
+                  </ImageView>
+               </graphic>
+            </Button>
          </children>
       </HBox>
 

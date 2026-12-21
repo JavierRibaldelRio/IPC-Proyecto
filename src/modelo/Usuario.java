@@ -13,7 +13,7 @@ public class Usuario {
     private String telefono;
     private String email;
     private String contrasena;
-    private final String rol;
+    private String rol;                     // lo puede cambiar un administrador (Gestión de usuarios)
 
     public Usuario(String dni, String nombre, String apellidos, String telefono,
                    String email, String contrasena, String rol) {
@@ -42,8 +42,10 @@ public class Usuario {
     public void setEmail(String email) { this.email = email; }
 
     public String getContrasena() { return contrasena; }
+    public void setContrasena(String contrasena) { this.contrasena = contrasena; }
 
     public String getRol() { return rol; }
+    public void setRol(String rol) { this.rol = rol; }
 
     public String getNombreCompleto() {
         return nombre + " " + apellidos;

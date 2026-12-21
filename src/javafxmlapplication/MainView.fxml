@@ -25,6 +25,7 @@
            TesoreriaView y ExternosView se incluyen varias veces: cada include crea una vista y un controlador nuevos. -->
       <fx:include fx:id="resumenView" source="ResumenView.fxml" />
       <fx:include fx:id="usuarioView" source="UsuarioView.fxml" />
+      <fx:include fx:id="usuariosView" source="UsuariosView.fxml" />
       <fx:include fx:id="ventasView" source="VentasView.fxml" />
       <fx:include fx:id="stockView" source="StockView.fxml" />
       <fx:include fx:id="globalView" source="TesoreriaView.fxml" />
@@ -114,6 +115,8 @@
                         <MenuItem fx:id="rolItem" disable="true" mnemonicParsing="false" text="Rol" />
                         <SeparatorMenuItem />
                         <MenuItem fx:id="usuarioItem" mnemonicParsing="false" onAction="#handleUsuario" text="Mis datos"><graphic><ImageView fitHeight="16.0" fitWidth="16.0" pickOnBounds="true" preserveRatio="true"><image><Image url="@iconos/usuario-teal.png" /></image></ImageView></graphic></MenuItem>
+                        <!-- solo administradores (MainController.aplicarPermisos) -->
+                        <MenuItem fx:id="gestionItem" mnemonicParsing="false" onAction="#handleGestionUsuarios" text="Gestión de usuarios"><graphic><ImageView fitHeight="16.0" fitWidth="16.0" pickOnBounds="true" preserveRatio="true"><image><Image url="@iconos/escudo-teal.png" /></image></ImageView></graphic></MenuItem>
                         <SeparatorMenuItem />
                         <MenuItem mnemonicParsing="false" onAction="#handleCerrarSesion" text="Cerrar sesión"><graphic><ImageView fitHeight="16.0" fitWidth="16.0" pickOnBounds="true" preserveRatio="true"><image><Image url="@iconos/apagar-teal.png" /></image></ImageView></graphic></MenuItem>
                      </items>

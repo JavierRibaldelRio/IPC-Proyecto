@@ -474,6 +474,10 @@
 .etiqueta.cliente   { -fx-background-color: -ipo-primario-claro; -fx-text-fill: -ipo-primario-oscuro; }
 .etiqueta.proveedor { -fx-background-color: #e0e7ff; -fx-text-fill: #3730a3; }
 .etiqueta.neutra    { -fx-background-color: -ipo-linea; -fx-text-fill: -ipo-texto-suave; }
+/* roles de los usuarios (Gestión de usuarios) */
+.etiqueta.rol-admin   { -fx-background-color: -ipo-primario-claro; -fx-text-fill: -ipo-primario-oscuro; }
+.etiqueta.rol-ventas  { -fx-background-color: #e0e7ff; -fx-text-fill: #3730a3; }
+.etiqueta.rol-almacen { -fx-background-color: #e2e8f0; -fx-text-fill: #334155; }
 
 /* ---------- 8. Tablas ---------- */
 .table-view {

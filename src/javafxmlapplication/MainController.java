@@ -18,6 +18,7 @@ import javafx.scene.control.MenuItem;
 import javafx.scene.control.SeparatorMenuItem;
 import javafx.scene.layout.BorderPane;
 import javafx.stage.FileChooser;
+import javafx.stage.Stage;
 import javafx.stage.Window;
 import javafx.stage.WindowEvent;
 import modelo.DatosIO;
@@ -38,16 +39,17 @@ public class MainController implements Initializable {
     @FXML private MenuBar menuBar, usuarioBar;
     @FXML private Menu inicioMenu, ventasMenu, stockMenu, tesoreriaMenu, externosMenu, usuarioMenu;
     @FXML private MenuItem rolItem, globalItem, cobrosItem, pagosItem, previsionItem, todosItem, clientesItem, proveedoresItem,
-                             umbralesItem, pedidoItem;
+                             umbralesItem, pedidoItem, gestionItem;
     @FXML private SeparatorMenuItem previsionSep;
     @FXML private Button avisosButton, ayudaButton;
     @FXML private Label mensajeLabel, detalleLabel, sinGuardarLabel;
 
     // las vistas (Node) y sus controladores: <fx:include fx:id="xxxView"> => campo xxxViewController
-    @FXML private Node resumenView, usuarioView, ventasView, stockView, globalView, pagosView, cobrosView,
+    @FXML private Node resumenView, usuarioView, usuariosView, ventasView, stockView, globalView, pagosView, cobrosView,
                        previsionView, todosView, clientesView, proveedoresView, avisosView, ayudaView;
     @FXML private ResumenController resumenViewController;
     @FXML private UsuarioController usuarioViewController;
+    @FXML private UsuariosController usuariosViewController;
     @FXML private VentasController ventasViewController;
     @FXML private StockController stockViewController;
     @FXML private TesoreriaController globalViewController, pagosViewController, cobrosViewController;
@@ -86,7 +88,8 @@ public class MainController implements Initializable {
         // Resumen y Avisos reciben también este controlador (setMain, como en ContenedorIPO) porque
         // sus botones y tarjetas llevan a otras pantallas.
         resumenViewController.setEmpresa(empresa, this);
-        usuarioViewController.setEmpresa(empresa);
+        usuarioViewController.setEmpresa(empresa, this);
+        usuariosViewController.setEmpresa(empresa, this);
         ventasViewController.setEmpresa(empresa);
         stockViewController.setEmpresa(empresa);
         globalViewController.configurar(empresa, TesoreriaController.GLOBAL);
@@ -131,6 +134,7 @@ public class MainController implements Initializable {
         todosItem.setVisible(admin);
         clientesItem.setVisible(ventas);
         proveedoresItem.setVisible(almacen);
+        gestionItem.setVisible(admin);                 // Gestión de usuarios: solo administradores
     }
 
     private void actualizarMenuAvisos() {
@@ -236,7 +240,20 @@ public class MainController implements Initializable {
 
     @FXML
     private void handleUsuario(ActionEvent event) {
+        usuarioViewController.refrescar();            // por si se cambió desde Gestión de usuarios
         mostrar(usuarioView, usuarioMenu);
+    }
+
+    /** Usuario -> Gestión de usuarios (solo administradores: el menú lo oculta a los demás). */
+    @FXML
+    private void handleGestionUsuarios(ActionEvent event) {
+        mostrar(usuariosView, usuarioMenu);
+    }
+
+    /** El usuario de la sesión ha cambiado su nombre: se pone en el menú y en el título de la ventana. */
+    public void actualizarNombreUsuario() {
+        usuarioMenu.setText(usuario.getNombreCompleto());
+        ((Stage) rootPane.getScene().getWindow()).setTitle("Gestión G2 — " + usuario.getNombreCompleto());
     }
 
     /** Inicio -> Guardar datos…: todo el estado de la aplicación a un fichero CSV (sesión 8). */

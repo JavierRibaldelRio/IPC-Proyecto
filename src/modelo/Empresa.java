@@ -169,6 +169,47 @@ public class Empresa {
         sinGuardar.set(true);
     }
 
+    /** Cambia la contraseña (desde Mis datos, o un administrador desde Gestión de usuarios). */
+    public void cambiarContrasena(Usuario u, String nueva) {
+        u.setContrasena(nueva);
+        sinGuardar.set(true);
+    }
+
+    /** ¿Cuántos administradores hay? Siempre tiene que quedar al menos uno. */
+    public int contarAdmins() {
+        int n = 0;
+        for (Usuario u : usuarios) {
+            if (u.esAdmin()) {
+                n++;
+            }
+        }
+        return n;
+    }
+
+    /** Cambia el rol de un usuario (solo administradores). No se puede quitar el último administrador. */
+    public void cambiarRol(Usuario u, String rol) {
+        if (u.esAdmin() && !rol.equals(ROL_ADMIN) && contarAdmins() == 1) {
+            throw new IllegalArgumentException("Tiene que quedar al menos un administrador");
+        }
+        u.setRol(rol);
+        sinGuardar.set(true);
+    }
+
+    /**
+     * Da de baja a un usuario (solo administradores). No se puede eliminar al usuario que tiene la
+     * sesión iniciada ni al último administrador. Sus ventas y compras no se tocan: no guardan quién las hizo.
+     */
+    public void eliminarUsuario(Usuario u) {
+        if (u == usuarioActual) {
+            throw new IllegalArgumentException("No puede eliminar su propio usuario");
+        }
+        if (u.esAdmin() && contarAdmins() == 1) {
+            throw new IllegalArgumentException("Tiene que quedar al menos un administrador");
+        }
+        usuarios.remove(u);
+        sinGuardar.set(true);
+    }
+
     // ===================== Externos (clientes y proveedores) =====================
     public ObservableList<Externo> getExternos() { return externos; }
     public ObservableList<Externo> getClientes() { return clientes; }
