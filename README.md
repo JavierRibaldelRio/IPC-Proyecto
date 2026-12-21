@@ -91,7 +91,8 @@ src/
     ├── Usuario, Externo, Producto, Operacion, MovimientoStock
     └── DatosIO                guardar y abrir los datos en CSV
 docs/
-└── Proyecto IPC.pdf           documento del proyecto (1ª entrega): requisitos, escenarios y casos de uso
+└── Proyecto IPC.pdf           documento del proyecto: 1ª entrega (requisitos, escenarios y casos de uso)
+                               y 2ª entrega (objetos de tarea, diagrama de contenidos, prototipo, tareas y evaluación)
 ```
 
 Cada vista se carga con `fx:include` en `MainView.fxml` y la vista activa se pone en el centro de un
