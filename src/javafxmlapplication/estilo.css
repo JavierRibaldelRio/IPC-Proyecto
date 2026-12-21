@@ -173,6 +173,17 @@
     -fx-text-fill: -ipo-primario-oscuro;
 }
 
+/* botón del ojo dentro de los campos de contraseña del registro: solo el icono, sin fondo ni borde */
+.toggle-button.ojo {
+    -fx-background-color: transparent;
+    -fx-padding: 3 5 3 5;
+}
+
+.toggle-button.ojo:hover {
+    -fx-background-color: -ipo-primario-suave;
+    -fx-background-radius: 4;
+}
+
 /* ---------- 5. Campos de formulario ---------- */
 .text-field, .password-field, .combo-box-base, .date-picker > .text-field {
     -fx-background-color: -ipo-linea, white;
@@ -188,6 +199,10 @@
 .text-field:disabled, .combo-box-base:disabled {  /* campos de solo lectura (Usuario sin pulsar Modificar) */
     -fx-opacity: 1;
     -fx-background-color: -ipo-linea, -ipo-fondo;
+}
+
+.text-field.con-ojo {                 /* hueco a la derecha para que el texto no quede debajo del ojo */
+    -fx-padding: 0.333333em 30 0.333333em 0.583em;
 }
 
 /* campos con error: pseudoclase propia ":error" que activa Utils.marcarError (sesión 9) */

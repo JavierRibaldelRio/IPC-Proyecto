@@ -8,6 +8,7 @@
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.PasswordField?>
 <?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ToggleButton?>
 <?import javafx.scene.control.Tooltip?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
@@ -15,6 +16,7 @@
 <?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
 <!-- B2 - Formulario de registro de trabajador (ventana modal).
@@ -76,12 +78,30 @@
             <Label contentDisplay="RIGHT" text="Contraseña:" GridPane.rowIndex="5">
                <graphic><Label styleClass="obligatorio" text="*" /></graphic>
             </Label>
-            <PasswordField fx:id="contrasenaField" promptText="Mínimo 4 caracteres" GridPane.columnIndex="1" GridPane.rowIndex="5"/>
+            <!-- contraseña con botón de ojo: el PasswordField (puntos) y un TextField (texto a la vista) están uno
+                 encima del otro en un StackPane y el ojo decide cuál se ve (RegistroUsuarioController.botonOjo) -->
+            <StackPane GridPane.columnIndex="1" GridPane.rowIndex="5">
+               <children>
+                  <PasswordField fx:id="contrasenaField" promptText="Mínimo 4 caracteres" styleClass="con-ojo" />
+                  <TextField fx:id="contrasenaVisible" promptText="Mínimo 4 caracteres" styleClass="con-ojo" visible="false" />
+                  <ToggleButton fx:id="contrasenaOjo" focusTraversable="false" mnemonicParsing="false" styleClass="ojo" StackPane.alignment="CENTER_RIGHT">
+                     <StackPane.margin><Insets right="3.0" /></StackPane.margin>
+                  </ToggleButton>
+               </children>
+            </StackPane>
             <Label fx:id="contrasenaError" styleClass="error" text="Mínimo 4 caracteres" GridPane.columnIndex="2" GridPane.rowIndex="5" />
             <Label contentDisplay="RIGHT" text="Repetir contraseña:" GridPane.rowIndex="6">
                <graphic><Label styleClass="obligatorio" text="*" /></graphic>
             </Label>
-            <PasswordField fx:id="repetirField" GridPane.columnIndex="1" GridPane.rowIndex="6"/>
+            <StackPane GridPane.columnIndex="1" GridPane.rowIndex="6">
+               <children>
+                  <PasswordField fx:id="repetirField" styleClass="con-ojo" />
+                  <TextField fx:id="repetirVisible" styleClass="con-ojo" visible="false" />
+                  <ToggleButton fx:id="repetirOjo" focusTraversable="false" mnemonicParsing="false" styleClass="ojo" StackPane.alignment="CENTER_RIGHT">
+                     <StackPane.margin><Insets right="3.0" /></StackPane.margin>
+                  </ToggleButton>
+               </children>
+            </StackPane>
             <Label fx:id="repetirError" styleClass="error" text="No coincide" GridPane.columnIndex="2" GridPane.rowIndex="6" />
             <!-- el rol decide qué partes de la aplicación podrá usar -->
             <Label contentDisplay="RIGHT" text="Rol:" GridPane.rowIndex="7">

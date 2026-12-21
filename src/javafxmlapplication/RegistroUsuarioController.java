@@ -12,6 +12,10 @@ import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
+import javafx.scene.control.ToggleButton;
+import javafx.scene.control.Tooltip;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import modelo.Empresa;
 import modelo.Usuario;
 
@@ -24,6 +28,8 @@ public class RegistroUsuarioController implements Initializable {
 
     @FXML private TextField nombreField, apellidosField, dniField, telefonoField, emailField;
     @FXML private PasswordField contrasenaField, repetirField;
+    @FXML private TextField contrasenaVisible, repetirVisible;     // las mismas contraseñas, a la vista
+    @FXML private ToggleButton contrasenaOjo, repetirOjo;
     @FXML private Label nombreError, apellidosError, dniError, telefonoError, emailError,
                         contrasenaError, repetirError;
     @FXML private ComboBox<String> rolCombo;
@@ -58,6 +64,13 @@ public class RegistroUsuarioController implements Initializable {
         Utils.validarAlPerderFoco(emailField, emailError, emailValido);
         Utils.validarAlPerderFoco(contrasenaField, contrasenaError, contrasenaValida);
         Utils.validarAlPerderFoco(repetirField, repetirError, repetirValida);
+        //    (los campos que enseñan la contraseña a la vista se validan igual)
+        Utils.validarAlPerderFoco(contrasenaVisible, contrasenaError, contrasenaValida);
+        Utils.validarAlPerderFoco(repetirVisible, repetirError, repetirValida);
+
+        // botón del ojo para ver lo que se escribe (solo aquí, en el registro; el login no lo tiene)
+        botonOjo(contrasenaField, contrasenaVisible, contrasenaOjo, contrasenaError);
+        botonOjo(repetirField, repetirVisible, repetirOjo, repetirError);
 
         // el rol se elige de una lista (los tres roles de la empresa)
         rolCombo.getItems().addAll(Empresa.ROLES);
@@ -68,6 +81,43 @@ public class RegistroUsuarioController implements Initializable {
             nombreValido.and(apellidosValido).and(dniValido).and(telefonoValido)
                 .and(emailValido).and(contrasenaValida).and(repetirValida)
                 .and(rolCombo.valueProperty().isNotNull()).not());
+    }
+
+    /**
+     * Botón del ojo de un campo de contraseña. En el FXML hay dos campos uno encima del otro (StackPane):
+     * el PasswordField, que enseña puntos, y un TextField, que enseña el texto. Con bindBidirectional
+     * (sesión 4) los dos tienen siempre el mismo texto: lo escrito en uno aparece en el otro, así que el
+     * resto del formulario puede seguir leyendo el PasswordField. El ojo (ToggleButton) decide cuál se ve.
+     */
+    private void botonOjo(PasswordField oculto, TextField visible, ToggleButton ojo, Label error) {
+        visible.textProperty().bindBidirectional(oculto.textProperty());
+        visible.visibleProperty().bind(ojo.selectedProperty());           // pulsado: se ve el texto
+        oculto.visibleProperty().bind(ojo.selectedProperty().not());      // sin pulsar: puntos
+
+        Image verImagen = new Image(getClass().getResourceAsStream("iconos/ojo-gris.png"));
+        Image ocultarImagen = new Image(getClass().getResourceAsStream("iconos/ojo-tachado-teal.png"));
+        ImageView icono = new ImageView(verImagen);
+        icono.setFitWidth(16);
+        icono.setFitHeight(16);
+        ojo.setGraphic(icono);
+        ojo.setTooltip(new Tooltip("Mostrar la contraseña"));
+
+        ojo.selectedProperty().addListener((obs, antes, mostrar) -> {
+            icono.setImage(mostrar ? ocultarImagen : verImagen);
+            ojo.getTooltip().setText(mostrar ? "Ocultar la contraseña" : "Mostrar la contraseña");
+            // el campo que se esconde y el que aparece
+            TextField sale = mostrar ? oculto : visible;       // PasswordField es un TextField: vale para los dos
+            TextField entra = mostrar ? visible : oculto;
+            boolean habiaError = error.isVisible();
+            // si se estaba escribiendo, se sigue escribiendo en el otro campo, con el cursor al final
+            if (sale.isFocused()) {
+                entra.requestFocus();
+                entra.end();
+            }
+            // el error (borde rojo) pasa al campo que se ve; cambiar de campo así no cuenta como "salir"
+            Utils.marcarError(sale, error, false);
+            Utils.marcarError(entra, error, habiaError);
+        });
     }
 
     /** Se llama después de cargar el FXML y antes de mostrar la ventana. */

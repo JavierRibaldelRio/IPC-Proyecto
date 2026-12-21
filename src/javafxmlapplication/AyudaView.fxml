@@ -3,13 +3,14 @@
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.Tooltip?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
-<!-- Ayuda (Acerca de): versión, autores, usuarios de prueba, guía rápida, contacto y logos.
+<!-- Ayuda (Acerca de): versión, autores, usuarios de prueba, guía rápida, contacto y logos con el origen de las imágenes.
      No tiene controlador: solo muestra información. Todo en un único recuadro, sin adornos. -->
 <VBox spacing="14.0" styleClass="vista" stylesheets="@estilo.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
    <children>
@@ -78,6 +79,18 @@
                   <ImageView fitHeight="48.0" pickOnBounds="true" preserveRatio="true">
                      <image><Image url="@logos/fade.png" requestedHeight="96.0" preserveRatio="true" smooth="true" /></image>
                   </ImageView>
+                  <!-- origen de las imágenes, junto a los logos (aquí sobra sitio a lo ancho y no hace más alta la vista) -->
+                  <VBox spacing="2.0" HBox.hgrow="ALWAYS">
+                     <children>
+                        <Label styleClass="nota" text="Iconos: generados con IA (Claude, de Anthropic).">
+                           <tooltip><Tooltip text="Los iconos de la carpeta iconos/ los dibujó la inteligencia artificial Claude mediante código Python (biblioteca Pillow)." /></tooltip>
+                        </Label>
+                        <Label styleClass="nota" text="Logotipos: oficiales de la UPV, ETSINF y FADE (uso académico).">
+                           <tooltip><Tooltip text="Logotipos oficiales de la Universitat Politècnica de València, la ETSINF y la Facultad de ADE, recortados y con fondo transparente. Son propiedad de la UPV." /></tooltip>
+                        </Label>
+                     </children>
+                     <HBox.margin><Insets left="10.0" /></HBox.margin>
+                  </VBox>
                </children>
                <padding><Insets top="6.0" /></padding>
             </HBox>
