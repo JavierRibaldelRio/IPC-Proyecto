@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- B12 - Previsión de tesorería (T18): saldo actual + lo pendiente de cobrar − lo pendiente de pagar,
+     y la lista de vencimientos pendientes por orden de fecha con el saldo que quedaría tras cada uno. -->
+<VBox spacing="14.0" styleClass="vista" stylesheets="@estilo.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="javafxmlapplication.PrevisionController">
+   <children>
+      <VBox spacing="2.0">
+         <children>
+            <Label styleClass="miga" text="Tesorería  ›  Previsión" />
+            <Label styleClass="titulo" text="Previsión de tesorería" />
+            <Label styleClass="subtitulo" text="Cómo quedaría el saldo si se cobra y se paga todo lo pendiente, en el orden de vencimiento." />
+         </children>
+      </VBox>
+
+      <!-- saldo + cobros − pagos = previsión: las tarjetas las crea PrevisionController.actualizar() -->
+      <HBox fx:id="cifrasBox" alignment="CENTER" spacing="10.0" />
+
+      <HBox alignment="BOTTOM_LEFT">
+         <children>
+            <Label styleClass="seccion" text="Próximos vencimientos" />
+            <Region HBox.hgrow="ALWAYS" />
+            <Label fx:id="totalLabel" styleClass="nota" text="0 pendientes" />
+         </children>
+      </HBox>
+      <TableView fx:id="tabla" VBox.vgrow="ALWAYS">
+         <columns>
+            <!-- no se pueden ordenar: el saldo previsto depende de ir en orden de vencimiento -->
+            <TableColumn fx:id="vencimientoCol" prefWidth="100.0" sortable="false" text="Vencimiento" />
+            <TableColumn fx:id="plazoCol" prefWidth="130.0" sortable="false" text="Plazo" />
+            <TableColumn fx:id="tipoCol" prefWidth="70.0" sortable="false" text="Tipo" />
+            <TableColumn fx:id="externoCol" prefWidth="210.0" sortable="false" text="Cliente / Proveedor" />
+            <TableColumn fx:id="importeCol" prefWidth="110.0" sortable="false" styleClass="numero" text="Importe" />
+            <TableColumn fx:id="saldoCol" prefWidth="130.0" sortable="false" styleClass="numero" text="Saldo previsto" />
+         </columns>
+      </TableView>
+   </children>
+</VBox>

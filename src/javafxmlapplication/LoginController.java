@@ -21,7 +21,7 @@ public class LoginController implements Initializable {
     @FXML private TextField usuarioField;
     @FXML private PasswordField contrasenaField;      // un TextField que muestra puntos en vez de letras
     @FXML private Button inicioButton;
-    @FXML private Label errorLabel;
+    @FXML private Label avisoLabel;                   // error (credenciales) o éxito (registro), en rojo o en verde
 
     private Empresa empresa;
 
@@ -31,9 +31,24 @@ public class LoginController implements Initializable {
         inicioButton.disableProperty().bind(
             usuarioField.textProperty().isEmpty().or(contrasenaField.textProperty().isEmpty()));
 
-        // en cuanto el usuario vuelve a escribir, quitamos el mensaje de error
-        usuarioField.textProperty().addListener((obs, antes, ahora) -> errorLabel.setVisible(false));
-        contrasenaField.textProperty().addListener((obs, antes, ahora) -> errorLabel.setVisible(false));
+        // en cuanto el usuario vuelve a escribir, quitamos el mensaje
+        usuarioField.textProperty().addListener((obs, antes, ahora) -> avisoLabel.setVisible(false));
+        contrasenaField.textProperty().addListener((obs, antes, ahora) -> avisoLabel.setVisible(false));
+        // si el mensaje no se ve, que tampoco ocupe sitio (managed enlazado a visible, sesión 4)
+        avisoLabel.managedProperty().bind(avisoLabel.visibleProperty());
+
+        // SOLO PARA PROBAR: el administrador de prueba ya viene escrito, así se entra con un clic en "Inicio".
+        // NO iría en la versión final (basta con borrar estas dos líneas).
+        usuarioField.setText("12345678Z");
+        contrasenaField.setText("1234");
+    }
+
+    /** Muestra el mensaje en rojo (error) o en verde (éxito): cambia la clase CSS (sesión 9). */
+    private void mostrarAviso(String texto, boolean esError) {
+        avisoLabel.setText(texto);
+        avisoLabel.getStyleClass().removeAll("error", "exito");
+        avisoLabel.getStyleClass().add(esError ? "error" : "exito");
+        avisoLabel.setVisible(true);
     }
 
     /** Lo llama JavaFXMLApplication después de cargar el FXML (paso de parámetros, sesión 6). */
@@ -47,7 +62,7 @@ public class LoginController implements Initializable {
         if (usuario == null) {
             contrasenaField.clear();                  // OJO: antes de mostrar el error, porque al cambiar
             contrasenaField.requestFocus();           // el texto el listener de initialize() lo oculta
-            errorLabel.setVisible(true);              // credenciales incorrectas: avisamos y no entramos
+            mostrarAviso("Usuario o contraseña incorrectos.", true);   // no entramos
         } else {
             JavaFXMLApplication.mostrarPrincipal();   // cambia la raíz de la escena por la ventana principal
         }
@@ -69,8 +84,7 @@ public class LoginController implements Initializable {
             usuarioField.setText(nuevo.getDni());
             contrasenaField.clear();
             contrasenaField.requestFocus();
-            Utils.mostrarInfo("Registro completado",
-                "Usuario registrado. Ya puede iniciar sesión con su DNI/NIE o su email.");
+            mostrarAviso("Usuario registrado. Escriba su contraseña para entrar.", false);
         }
     }
 }

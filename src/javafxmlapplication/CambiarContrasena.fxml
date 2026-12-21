@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- Cambiar contraseña (ventana modal). La abren Mis datos (el propio usuario: pide la actual) y
+     Gestión de usuarios (un administrador cambia la de otro: no la pide). La modal no toca el modelo. -->
+<VBox prefWidth="620.0" styleClass="fondo" stylesheets="@estilo.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="javafxmlapplication.CambiarContrasenaController">
+   <children>
+      <!-- cabecera: icono + título + explicación -->
+      <HBox alignment="CENTER_LEFT" spacing="14.0" styleClass="cabecera-modal">
+         <children>
+            <ImageView fitHeight="34.0" fitWidth="34.0" pickOnBounds="true" preserveRatio="true">
+               <image><Image url="@iconos/escudo-teal.png" /></image>
+            </ImageView>
+            <VBox spacing="2.0">
+               <children>
+                  <Label styleClass="titulo" text="Cambiar contraseña" />
+                  <Label fx:id="subtituloLabel" styleClass="subtitulo" text="Escriba su contraseña actual y la nueva dos veces." />
+               </children>
+            </VBox>
+         </children>
+      </HBox>
+      <VBox spacing="14.0">
+         <children>
+            <!-- rejilla de 3 columnas: etiqueta | campo | mensaje de error (como en el registro) -->
+            <GridPane hgap="12.0" vgap="12.0">
+               <columnConstraints>
+                  <ColumnConstraints halignment="RIGHT" minWidth="-Infinity" prefWidth="170.0" />
+                  <ColumnConstraints minWidth="10.0" prefWidth="230.0" />
+                  <ColumnConstraints minWidth="-Infinity" prefWidth="160.0" />
+               </columnConstraints>
+               <children>
+                  <Label fx:id="actualTitulo" contentDisplay="RIGHT" text="Contraseña actual:" GridPane.rowIndex="0">
+                     <graphic><Label styleClass="obligatorio" text="*" /></graphic>
+                  </Label>
+                  <PasswordField fx:id="actualField" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                  <Label fx:id="actualError" styleClass="error" text="No es correcta" GridPane.columnIndex="2" GridPane.rowIndex="0" />
+                  <Label contentDisplay="RIGHT" text="Nueva contraseña:" GridPane.rowIndex="1">
+                     <graphic><Label styleClass="obligatorio" text="*" /></graphic>
+                  </Label>
+                  <PasswordField fx:id="nuevaField" promptText="Mínimo 4 caracteres" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                  <Label fx:id="nuevaError" styleClass="error" text="Mínimo 4 caracteres" GridPane.columnIndex="2" GridPane.rowIndex="1" />
+                  <Label contentDisplay="RIGHT" text="Repetir nueva:" GridPane.rowIndex="2">
+                     <graphic><Label styleClass="obligatorio" text="*" /></graphic>
+                  </Label>
+                  <PasswordField fx:id="repetirField" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                  <Label fx:id="repetirError" styleClass="error" text="No coincide" GridPane.columnIndex="2" GridPane.rowIndex="2" />
+               </children>
+            </GridPane>
+         </children>
+         <padding><Insets bottom="22.0" left="24.0" right="24.0" top="18.0" /></padding>
+      </VBox>
+      <!-- Cancelar y Cambiar abajo a la derecha, siempre en el mismo sitio (evaluación del prototipo) -->
+      <HBox alignment="CENTER_RIGHT" spacing="10.0" styleClass="pie-modal">
+         <children>
+            <Button cancelButton="true" minWidth="110.0" mnemonicParsing="false" onAction="#handleCancelar" styleClass="secundario" text="Cancelar">
+               <graphic>
+                  <ImageView fitHeight="14.0" fitWidth="14.0" pickOnBounds="true" preserveRatio="true">
+                     <image><Image url="@iconos/cerrar-teal.png" /></image>
+                  </ImageView>
+               </graphic>
+            </Button>
+            <Button fx:id="cambiarButton" defaultButton="true" minWidth="110.0" mnemonicParsing="false" onAction="#handleCambiar" styleClass="primario" text="Cambiar contraseña">
+               <graphic>
+                  <ImageView fitHeight="14.0" fitWidth="14.0" pickOnBounds="true" preserveRatio="true">
+                     <image><Image url="@iconos/check-blanco.png" /></image>
+                  </ImageView>
+               </graphic>
+            </Button>
+         </children>
+      </HBox>
+   </children>
+</VBox>

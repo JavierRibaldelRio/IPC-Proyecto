@@ -2,69 +2,95 @@
 
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
 <?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
 <?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.Tooltip?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.ColumnConstraints?>
 <?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.HBox?>
-<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
 
 <!-- B6 - Registrar venta (ventana modal) -->
-<VBox prefWidth="660.0" spacing="12.0" styleClass="fondo" stylesheets="@estilo.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="javafxmlapplication.RegistrarVentaController">
+<VBox prefWidth="660.0" styleClass="fondo" stylesheets="@estilo.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="javafxmlapplication.RegistrarVentaController">
    <children>
-      <Label alignment="CENTER" maxWidth="1.7976931348623157E308" styleClass="titulo" text="Registrar Venta" />
-      <Label styleClass="obligatorio" text="*Datos obligatorios" />
-      <GridPane hgap="10.0" vgap="8.0">
-         <columnConstraints>
-            <ColumnConstraints halignment="RIGHT" minWidth="10.0" prefWidth="120.0" />
-            <ColumnConstraints minWidth="10.0" prefWidth="260.0" />
-            <ColumnConstraints minWidth="10.0" prefWidth="220.0" />
-         </columnConstraints>
-         <rowConstraints>
-            <RowConstraints minHeight="10.0" prefHeight="30.0" />
-            <RowConstraints minHeight="10.0" prefHeight="30.0" />
-            <RowConstraints minHeight="10.0" prefHeight="30.0" />
-            <RowConstraints minHeight="10.0" prefHeight="30.0" />
-         </rowConstraints>
+      <!-- cabecera: icono + título + explicación -->
+      <HBox alignment="CENTER_LEFT" spacing="14.0" styleClass="cabecera-modal">
          <children>
+            <ImageView fitHeight="34.0" fitWidth="34.0" pickOnBounds="true" preserveRatio="true">
+               <image><Image url="@iconos/ventas-teal.png" /></image>
+            </ImageView>
+            <VBox spacing="2.0">
+               <children>
+                  <Label styleClass="titulo" text="Registrar Venta" />
+                  <Label styleClass="subtitulo" text="La venta se registra con la fecha de hoy." />
+               </children>
+            </VBox>
+         </children>
+      </HBox>
+      <VBox spacing="14.0">
+         <children>
+         <Label styleClass="nota" text="Los campos con * son obligatorios.">
+            <graphic><Label styleClass="obligatorio" text="*" /></graphic>
+         </Label>
+         <GridPane hgap="12.0" vgap="12.0">
+            <columnConstraints>
+               <ColumnConstraints halignment="RIGHT" minWidth="-Infinity" prefWidth="110.0" />
+               <ColumnConstraints minWidth="10.0" prefWidth="270.0" />
+               <ColumnConstraints minWidth="-Infinity" prefWidth="200.0" />
+            </columnConstraints>
+            <children>
             <Label contentDisplay="RIGHT" text="Cliente:" GridPane.rowIndex="0">
                <graphic><Label styleClass="obligatorio" text="*" /></graphic>
             </Label>
-            <ComboBox fx:id="clienteCombo" maxWidth="1.7976931348623157E308" promptText="Elige un cliente" GridPane.columnIndex="1" GridPane.rowIndex="0" />
-
+            <ComboBox fx:id="clienteCombo" maxWidth="1.7976931348623157E308" promptText="Elija un cliente" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+            <Label fx:id="clienteError" styleClass="error" text="Elija un cliente" GridPane.columnIndex="2" GridPane.rowIndex="0" />
             <Label contentDisplay="RIGHT" text="Producto:" GridPane.rowIndex="1">
                <graphic><Label styleClass="obligatorio" text="*" /></graphic>
             </Label>
-            <ComboBox fx:id="productoCombo" maxWidth="1.7976931348623157E308" promptText="Elige un producto" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+            <ComboBox fx:id="productoCombo" maxWidth="1.7976931348623157E308" promptText="Elija un producto" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
             <Label fx:id="stockLabel" styleClass="nota" GridPane.columnIndex="2" GridPane.rowIndex="1" />
-
             <Label contentDisplay="RIGHT" text="Cantidad:" GridPane.rowIndex="2">
                <graphic><Label styleClass="obligatorio" text="*" /></graphic>
             </Label>
-            <TextField fx:id="cantidadField" promptText="Número sin decimales" GridPane.columnIndex="1" GridPane.rowIndex="2" />
-            <!-- el mismo Label muestra "Entero mayor que 0" o "¡Supera Stock!" -->
+            <TextField fx:id="cantidadField" promptText="Número sin decimales" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
             <Label fx:id="cantidadError" styleClass="error" text="Entero mayor que 0" GridPane.columnIndex="2" GridPane.rowIndex="2" />
-
             <Label contentDisplay="RIGHT" text="Importe (€):" GridPane.rowIndex="3">
                <graphic><Label styleClass="obligatorio" text="*" /></graphic>
             </Label>
-            <TextField fx:id="importeField" promptText="Número sin decimales" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+            <TextField fx:id="importeField" promptText="Número sin decimales" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
             <Label fx:id="importeError" styleClass="error" text="Entero mayor que 0" GridPane.columnIndex="2" GridPane.rowIndex="3" />
+            </children>
+         </GridPane>
+         <!-- lo que va a pasar al registrar: se rellena cuando el formulario es correcto -->
+         <Label fx:id="resumenLabel" maxWidth="1.7976931348623157E308" styleClass="nota" wrapText="true" text="Al registrar la venta se descuenta el stock y se genera un cobro pendiente a 30 días." />
          </children>
-      </GridPane>
-      <HBox alignment="CENTER_RIGHT" spacing="15.0">
+         <padding><Insets bottom="22.0" left="24.0" right="24.0" top="10.0" /></padding>
+      </VBox>
+      <!-- Cancelar y Registrar abajo a la derecha, siempre en el mismo sitio (evaluación del prototipo) -->
+      <HBox alignment="CENTER_RIGHT" spacing="10.0" styleClass="pie-modal">
          <children>
-            <Button cancelButton="true" mnemonicParsing="false" onAction="#handleCancelar" styleClass="enlace" text="Cancelar" />
-            <Button fx:id="registrarButton" defaultButton="true" mnemonicParsing="false" onAction="#handleRegistrar" styleClass="primario" text="Registrar" />
+            <Button cancelButton="true" minWidth="110.0" mnemonicParsing="false" onAction="#handleCancelar" styleClass="secundario" text="Cancelar">
+               <graphic>
+                  <ImageView fitHeight="14.0" fitWidth="14.0" pickOnBounds="true" preserveRatio="true">
+                     <image><Image url="@iconos/cerrar-teal.png" /></image>
+                  </ImageView>
+               </graphic>
+            </Button>
+            <Button fx:id="registrarButton" defaultButton="true" minWidth="110.0" mnemonicParsing="false" onAction="#handleRegistrar" styleClass="primario" text="Registrar">
+               <graphic>
+                  <ImageView fitHeight="14.0" fitWidth="14.0" pickOnBounds="true" preserveRatio="true">
+                     <image><Image url="@iconos/check-blanco.png" /></image>
+                  </ImageView>
+               </graphic>
+            </Button>
          </children>
-         <VBox.margin>
-            <Insets top="10.0" />
-         </VBox.margin>
       </HBox>
    </children>
-   <padding>
-      <Insets bottom="25.0" left="30.0" right="30.0" top="25.0" />
-   </padding>
 </VBox>

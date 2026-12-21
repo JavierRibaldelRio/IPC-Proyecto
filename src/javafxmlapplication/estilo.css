@@ -1,263 +1,872 @@
 /* =====================================================================
    Hoja de estilos de toda la aplicación (sesión 9).
    Cada FXML la enlaza en su nodo raíz (stylesheets="@estilo.css"), así también se ve en Scene Builder.
+   Orden: colores · textos · contenedores · botones · campos · barra superior y de estado ·
+          tarjetas de datos · tablas · tesorería · stock · avisos · diálogos.
    ===================================================================== */
 
-/* ---------- Colores con nombre: se definen una vez en .root y se usan en todas las reglas ---------- */
+/* ---------- 1. Colores con nombre: se definen una vez en .root y se usan en todas las reglas ---------- */
 .root {
-    -ipo-borde: #0d2b3e;         /* bordes oscuros de tarjetas y botones */
-    -ipo-azul: #4a8fd8;          /* menú activo */
-    -ipo-azul-claro: #a8c9ec;    /* botones principales (Registrar, Inicio...) */
-    -ipo-azul-oscuro: #1f5f9f;   /* botones de filtro de tesorería */
-    -ipo-salmon: #f5c6ad;        /* cabeceras de tabla (ventas, stock, externos) */
-    -ipo-celeste: #87ceeb;       /* cabeceras de tabla de tesorería */
-    -ipo-rojo: #d32f2f;          /* errores y avisos */
+    -ipo-primario: #0f766e;          /* verde azulado (teal): botones principales, barra de menú */
+    -ipo-primario-oscuro: #115e59;   /* hover de los botones, títulos */
+    -ipo-primario-medio: #14b8a6;    /* degradado de la barra de menú */
+    -ipo-primario-claro: #ccfbf1;    /* fondos suaves, selección */
+    -ipo-primario-suave: #f0fdfa;    /* cabeceras de tabla */
+
+    -ipo-fondo: #f2f5f7;             /* fondo de las vistas (gris muy claro) */
+    -ipo-superficie: white;          /* tarjetas y tablas */
+    -ipo-linea: #dfe5ea;             /* bordes finos */
+    -ipo-texto: #1f2933;
+    -ipo-texto-suave: #61707d;
+
+    -ipo-rojo: #c62828;              /* errores, vencidos, bajo umbral */
+    -ipo-rojo-suave: #fde4e4;
+    -ipo-ambar: #a16207;             /* pendientes, vence pronto: amarillo oscuro (que no se confunda con el rojo) */
+    -ipo-ambar-suave: #fef9c3;
+    -ipo-verde: #15803d;             /* cobrado / pagado, todo en orden */
+    -ipo-verde-suave: #dcfce7;
+
     -fx-font-size: 14px;
+    -fx-text-fill: -ipo-texto;
+    -fx-accent: -ipo-primario;       /* color de selección de JavaFX (listas, tablas, casillas...) */
+    -fx-focus-color: -ipo-primario;
+    -fx-faint-focus-color: #0f766e22;
 }
 
-/* ---------- Textos ---------- */
-.titulo {
-    -fx-font-size: 26px;
+/* ---------- 2. Textos ---------- */
+.titulo {                             /* título de cada pantalla y de cada ventana modal */
+    -fx-font-size: 24px;
     -fx-font-weight: bold;
-    -fx-underline: true;
+    -fx-text-fill: -ipo-texto;
 }
 
-.subtitulo {
-    -fx-font-size: 18px;
+.subtitulo {                          /* texto de ayuda debajo del título */
+    -fx-font-size: 13px;
+    -fx-text-fill: -ipo-texto-suave;
+}
+
+.miga {                               /* miga de pan: "Tesorería  ›  Cobros" */
+    -fx-font-size: 13px;
+    -fx-text-fill: -ipo-primario;
     -fx-font-weight: bold;
-    -fx-underline: true;
 }
 
-.miga {                       /* la "miga de pan": Inicio → Usuario */
-    -fx-font-size: 16px;
+.seccion {                            /* título de una tarjeta: "Filtros", "Stock actual"... */
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -ipo-texto;
 }
 
 .nota {
     -fx-font-size: 12px;
-    -fx-text-fill: #444444;
+    -fx-text-fill: -ipo-texto-suave;
 }
 
 .error, .obligatorio {
     -fx-text-fill: -ipo-rojo;
+    -fx-font-size: 12px;
 }
 
-/* ---------- Contenedores ---------- */
-.fondo {
-    -fx-background-color: white;
+.exito {                              /* mensaje "todo ha ido bien" (login, barra de estado) */
+    -fx-text-fill: -ipo-verde;
 }
 
-.tarjeta {                    /* recuadro con esquinas redondeadas del login */
-    -fx-background-color: white;
-    -fx-border-color: -ipo-borde;
-    -fx-border-radius: 40;
-    -fx-background-radius: 40;
-    -fx-padding: 30 40 30 40;
+.dato {                               /* valores de solo lectura (detalles) */
+    -fx-font-weight: bold;
 }
 
-/* ---------- Botones ---------- */
-.button.primario {
-    -fx-background-color: -ipo-borde, -ipo-azul-claro;
-    -fx-background-insets: 0, 1;
-    -fx-background-radius: 6, 5;
-    -fx-text-fill: black;
-    -fx-padding: 6 26 6 26;
+.negativo {                           /* saldos por debajo de cero */
+    -fx-text-fill: -ipo-rojo;
+}
+
+/* ---------- 3. Contenedores ---------- */
+.vista {                              /* raíz de cada pantalla que va en el centro de la ventana */
+    -fx-background-color: -ipo-fondo;
+    -fx-padding: 20 26 20 26;
+}
+
+.principal {                          /* la ventana principal (MainView): sin márgenes */
+    -fx-background-color: -ipo-fondo;
+}
+
+.fondo {                              /* raíz de las ventanas modales */
+    -fx-background-color: -ipo-superficie;
+}
+
+.tarjeta {                            /* recuadro blanco con sombra (sesión 9: dropshadow) */
+    -fx-background-color: -ipo-superficie;
+    -fx-background-radius: 10;
+    -fx-border-color: -ipo-linea;
+    -fx-border-radius: 10;
+    -fx-padding: 14 18 14 18;
+    -fx-effect: dropshadow(gaussian, rgba(15, 40, 60, 0.08), 12, 0, 0, 3);
+}
+
+.pie-modal {                          /* franja de abajo de las modales: Cancelar + Registrar */
+    -fx-background-color: -ipo-fondo;
+    -fx-border-color: -ipo-linea transparent transparent transparent;
+    -fx-padding: 12 24 12 24;
+}
+
+.cabecera-modal {                     /* franja de arriba de las modales: icono + título */
+    -fx-padding: 20 24 6 24;
+}
+
+.separador {                          /* línea horizontal fina */
+    -fx-background-color: -ipo-linea;
+    -fx-min-height: 1;
+    -fx-max-height: 1;
+}
+
+/* ---------- 4. Botones ---------- */
+.button, .toggle-button {
+    -fx-cursor: hand;
+    -fx-background-radius: 6;
+    -fx-border-radius: 6;
+    -fx-padding: 7 18 7 18;
+}
+
+.button.primario {                    /* la acción principal de cada pantalla: Registrar, Guardar, Inicio */
+    -fx-background-color: -ipo-primario;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
 }
 
 .button.primario:hover {
-    -fx-background-color: -ipo-borde, derive(-ipo-azul-claro, -12%);
+    -fx-background-color: -ipo-primario-oscuro;
 }
 
-.button.secundario {
-    -fx-background-color: -ipo-azul, white;
+.button.primario:pressed {
+    -fx-background-color: derive(-ipo-primario-oscuro, -20%);
+}
+
+.button.secundario {                  /* acciones secundarias: Cancelar, Umbrales, Modificar */
+    -fx-background-color: -ipo-superficie;
+    -fx-border-color: -ipo-primario;
+    -fx-text-fill: -ipo-primario;
+}
+
+.button.secundario:hover {
+    -fx-background-color: -ipo-primario-suave;
+}
+
+.button.secundario:pressed {
+    -fx-background-color: -ipo-primario-claro;
+}
+
+.button.primario:focused, .button.secundario:focused {   /* que se vea con el teclado quién tiene el foco */
+    -fx-effect: dropshadow(gaussian, #0f766e66, 6, 0.5, 0, 0);
+}
+
+.button:disabled {                    /* JavaFX ya baja la opacidad; además lo ponemos gris */
+    -fx-opacity: 0.45;
+}
+
+.button.enlace {                      /* parece un enlace: "Quitar filtros", "Ver detalle" */
+    -fx-background-color: transparent;
+    -fx-text-fill: -ipo-primario;
+    -fx-underline: true;
+    -fx-padding: 4 6 4 6;
+}
+
+.button.enlace:hover {
+    -fx-text-fill: -ipo-primario-oscuro;
+}
+
+/* botón del ojo dentro de los campos de contraseña del registro: solo el icono, sin fondo ni borde */
+.toggle-button.ojo {
+    -fx-background-color: transparent;
+    -fx-padding: 3 5 3 5;
+}
+
+.toggle-button.ojo:hover {
+    -fx-background-color: -ipo-primario-suave;
+    -fx-background-radius: 4;
+}
+
+/* ---------- 5. Campos de formulario ---------- */
+.text-field, .password-field, .combo-box-base, .date-picker > .text-field {
+    -fx-background-color: -ipo-linea, white;
     -fx-background-insets: 0, 1;
     -fx-background-radius: 6, 5;
-    -fx-padding: 6 26 6 26;
 }
 
-.button.enlace {              /* "Cancelar", "Registrar Nuevo Usuario": parecen un enlace */
-    -fx-background-color: transparent;
-    -fx-underline: true;
-    -fx-cursor: hand;
+.text-field:focused, .password-field:focused, .combo-box-base:focused {
+    -fx-background-color: -ipo-primario, white;
+    -fx-background-insets: 0, 2;
 }
 
-/* ---------- Campos con error: pseudoclase propia ":error" (la activa Utils.marcarError) ---------- */
-.text-field:error {
-    -fx-border-color: -ipo-rojo;
-    -fx-border-width: 2;
+.text-field:disabled, .combo-box-base:disabled {  /* campos de solo lectura (Usuario sin pulsar Modificar) */
+    -fx-opacity: 1;
+    -fx-background-color: -ipo-linea, -ipo-fondo;
 }
 
-/* ---------- Barra superior: menú + cerrar sesión ---------- */
-.barra-superior {
-    -fx-background-color: white;
-    -fx-border-color: transparent transparent -ipo-borde transparent;
-    -fx-padding: 0 10 0 0;
+.text-field.con-ojo {                 /* hueco a la derecha para que el texto no quede debajo del ojo */
+    -fx-padding: 0.333333em 30 0.333333em 0.583em;
+}
+
+/* campos con error: pseudoclase propia ":error" que activa Utils.marcarError (sesión 9) */
+.text-field:error, .password-field:error, .combo-box-base:error {
+    -fx-background-color: -ipo-rojo, #fffafa;
+    -fx-background-insets: 0, 2;
+}
+
+.combo-box .list-cell {
+    -fx-padding: 3 6 3 6;
+}
+
+/* ---------- 6. Barra superior (menú) y barra de estado ---------- */
+.barra-superior {                     /* degradado de izquierda a derecha (sesión 9: linear-gradient) */
+    -fx-background-color: linear-gradient(to right, -ipo-primario-oscuro, -ipo-primario 60%, -ipo-primario-medio);
+    -fx-padding: 0 14 0 14;
+    -fx-min-height: 52;
+}
+
+.nombre-app {
+    -fx-text-fill: white;
+    -fx-font-size: 17px;
+    -fx-font-weight: bold;
 }
 
 .barra-superior .menu-bar {
     -fx-background-color: transparent;
-    -fx-font-size: 16px;
+    -fx-padding: 0;
 }
 
-.menu-bar .menu.activo {      /* la opción del menú en la que estamos, en azul como en el prototipo */
-    -fx-background-color: -ipo-azul;
-}
-
-.menu-bar .menu.activo > .label {
-    -fx-text-fill: white;
-}
-
-.button.salir {
+.barra-superior .menu-bar > .container > .menu-button {   /* cada opción de la barra */
     -fx-background-color: transparent;
-    -fx-font-weight: bold;
+    -fx-background-radius: 6;
+    -fx-padding: 8 9 8 9;
     -fx-cursor: hand;
 }
 
-/* ---------- Recuadros y títulos de sección (Stock Actual, Filtros, Año actual...) ---------- */
-.seccion {
-    -fx-font-size: 16px;
+.barra-superior .menu-bar .menu > .label {
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+}
+
+.barra-superior .menu-bar > .container > .menu-button:hover,
+.barra-superior .menu-bar > .container > .menu-button:showing {
+    -fx-background-color: rgba(255, 255, 255, 0.16);
+}
+
+.barra-superior .menu-bar .menu.activo,
+.barra-superior .button.boton-barra.activo {   /* la opción en la que estamos (la marca MainController) */
+    -fx-background-color: rgba(255, 255, 255, 0.28);
+    -fx-border-color: transparent transparent white transparent;
+    -fx-border-width: 0 0 3 0;
+}
+
+.barra-superior .menu-bar .menu.activo > .label,
+.barra-superior .button.boton-barra.activo {
     -fx-font-weight: bold;
 }
 
-.recuadro {
-    -fx-border-color: -ipo-borde;
-    -fx-border-radius: 8;
-    -fx-padding: 10 15 10 15;
+/* Avisos y Ayuda: botones que parecen una opción más del menú (un clic y se va a la pantalla) */
+.barra-superior .button.boton-barra {
+    -fx-background-color: transparent;
+    -fx-background-radius: 6;
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+    -fx-padding: 8 9 8 9;
+    -fx-graphic-text-gap: 6;
+    -fx-cursor: hand;
 }
 
-.dato {                       /* valores de solo lectura en el detalle de una operación */
+.barra-superior .button.boton-barra:hover {
+    -fx-background-color: rgba(255, 255, 255, 0.16);
+}
+
+.barra-superior .button.boton-barra.activo {
+    -fx-background-color: rgba(255, 255, 255, 0.28);
+    -fx-border-color: transparent transparent white transparent;
+    -fx-border-width: 0 0 3 0;
+}
+
+.context-menu {                       /* los desplegables del menú */
+    -fx-background-color: white;
+    -fx-background-radius: 8;
+    -fx-padding: 6;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.18), 14, 0, 0, 4);
+}
+
+.menu-item {
+    -fx-padding: 7 18 7 12;
+    -fx-background-radius: 5;
+}
+
+.menu-item:focused {
+    -fx-background-color: -ipo-primario-claro;
+}
+
+.menu-item:focused > .label {
+    -fx-text-fill: -ipo-primario-oscuro;
+}
+
+.button.apagar {                      /* cerrar sesión: botón redondo con el icono de apagado */
+    -fx-background-color: rgba(255, 255, 255, 0.14);
+    -fx-background-radius: 20;
+    -fx-padding: 7;
+    -fx-cursor: hand;
+}
+
+.button.apagar:hover {
+    -fx-background-color: -ipo-rojo;
+}
+
+.barra-estado {                       /* franja de abajo con el último mensaje */
+    -fx-background-color: white;
+    -fx-border-color: -ipo-linea transparent transparent transparent;
+    -fx-padding: 6 18 6 18;
+    -fx-min-height: 32;
+}
+
+.mensaje-titulo {                     /* barra de estado: qué ha pasado ("Venta registrada") */
+    -fx-font-weight: bold;
+    -fx-text-fill: -ipo-texto;
+    -fx-graphic-text-gap: 6;
+}
+
+.sin-guardar {                        /* "Cambios sin guardar" en la barra de estado */
+    -fx-text-fill: -ipo-ambar;
+    -fx-background-color: -ipo-ambar-suave;
+    -fx-background-radius: 10;
+    -fx-padding: 2 10 2 10;
+    -fx-font-size: 12px;
+}
+
+/* ---------- 7. Tarjetas de datos (cifras grandes: Resumen, Tesorería, Previsión, detalles) ---------- */
+.cifra {
+    -fx-background-color: -ipo-superficie;
+    -fx-background-radius: 12;
+    -fx-padding: 14 16 14 16;
+    -fx-effect: dropshadow(gaussian, rgba(15, 40, 60, 0.10), 14, 0, 0, 3);
+}
+
+.cifra-icono {                        /* círculo de color con el icono (blanco) de la cifra */
+    -fx-background-color: -ipo-primario;
+    -fx-background-radius: 20;
+    -fx-min-width: 30;
+    -fx-min-height: 30;
+    -fx-max-width: 30;
+    -fx-max-height: 30;
+}
+
+.cifra-titulo {
+    -fx-font-size: 12px;
+    -fx-text-fill: -ipo-texto-suave;
     -fx-font-weight: bold;
 }
 
-.negativo {                   /* saldo o previsión por debajo de cero */
+.cifra-valor {
+    -fx-font-size: 26px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -ipo-texto;
+}
+
+.cifra-nota {
+    -fx-font-size: 12px;
+    -fx-text-fill: -ipo-texto-suave;
+}
+
+.cifra-flecha {                       /* "›" de las tarjetas que llevan a otra pantalla */
+    -fx-font-size: 20px;
+    -fx-text-fill: -ipo-texto-suave;
+}
+
+.cifra-signo {                        /* + − = entre las tarjetas de la previsión */
+    -fx-font-size: 26px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -ipo-texto-suave;
+}
+
+/* tonos (Utils.BIEN, ATENCION, MAL, DESTACADA): colorean el círculo y el valor, nunca el borde */
+.bien .cifra-icono     { -fx-background-color: -ipo-verde; }
+.bien .cifra-valor     { -fx-text-fill: -ipo-verde; }
+.atencion .cifra-icono { -fx-background-color: #eab308; }
+.atencion .cifra-valor { -fx-text-fill: -ipo-ambar; }
+.mal .cifra-icono      { -fx-background-color: -ipo-rojo; }
+.mal .cifra-valor      { -fx-text-fill: -ipo-rojo; }
+.cifra.mal             { -fx-background-color: #fff8f8; }
+
+.cifra.destacada {                   /* la cifra más importante: fondo teal */
+    -fx-background-color: linear-gradient(to bottom right, -ipo-primario, -ipo-primario-oscuro);
+}
+
+.cifra.destacada .label {
+    -fx-text-fill: white;
+}
+
+.cifra.destacada .cifra-icono {
+    -fx-background-color: rgba(255, 255, 255, 0.22);
+}
+
+.cifra-valor.negativo {
     -fx-text-fill: -ipo-rojo;
+}
+
+.cifra.clicable {
+    -fx-cursor: hand;
+}
+
+.cifra.clicable:hover {               /* las tarjetas que llevan a otra pantalla: se "levantan" */
+    -fx-effect: dropshadow(gaussian, rgba(15, 118, 110, 0.35), 18, 0, 0, 5);
+}
+
+/* líneas de avisos del Resumen: círculo de color, texto y "›" */
+.aviso-linea {
+    -fx-background-color: -ipo-fondo;
+    -fx-background-radius: 8;
+    -fx-padding: 6 10 6 10;
+    -fx-cursor: hand;
+}
+
+.aviso-linea:hover {
+    -fx-background-color: -ipo-primario-suave;
+}
+
+.aviso-linea .cifra-icono {
+    -fx-min-width: 26;
+    -fx-min-height: 26;
+    -fx-max-width: 26;
+    -fx-max-height: 26;
+}
+
+.aviso-titulo {
     -fx-font-weight: bold;
 }
 
-/* ---------- Stock actual: borde rojo con la pseudoclase propia ":bajo" (StockController) ---------- */
-.stock-producto {
-    -fx-padding: 6 12 6 12;
-    -fx-border-color: transparent;
-    -fx-border-width: 2;
-    -fx-border-radius: 6;
+.avatar-mini {                        /* iniciales de los autores en Ayuda */
+    -fx-background-color: -ipo-primario-claro;
+    -fx-background-radius: 16;
+    -fx-text-fill: -ipo-primario-oscuro;
+    -fx-font-weight: bold;
+    -fx-min-width: 32;
+    -fx-min-height: 32;
+    -fx-max-width: 32;
+    -fx-max-height: 32;
 }
 
-.stock-producto:bajo {
-    -fx-border-color: -ipo-rojo;
-    -fx-text-fill: -ipo-rojo;
+.avatar {                             /* círculo con las iniciales del usuario */
+    -fx-background-color: -ipo-primario;
+    -fx-background-radius: 40;
+    -fx-text-fill: white;
+    -fx-font-size: 26px;
+    -fx-font-weight: bold;
+    -fx-alignment: center;
+    -fx-min-width: 72;
+    -fx-min-height: 72;
+    -fx-max-width: 72;
+    -fx-max-height: 72;
+}
+
+/* "Etiquetas" de colores: estados, roles... (una Label con fondo redondeado) */
+.etiqueta {
+    -fx-background-radius: 10;
+    -fx-padding: 1 9 1 9;
+    -fx-font-size: 12px;
     -fx-font-weight: bold;
 }
 
-/* ---------- Cabeceras de tabla con el color del prototipo ---------- */
-.tabla-salmon .column-header-background,
-.tabla-salmon .column-header-background .filler,
-.tabla-salmon .column-header {
-    -fx-background-color: -ipo-salmon;
+.etiqueta.pendiente { -fx-background-color: -ipo-ambar-suave; -fx-text-fill: -ipo-ambar; }
+.etiqueta.realizada { -fx-background-color: -ipo-verde-suave; -fx-text-fill: -ipo-verde; }
+.etiqueta.vencida   { -fx-background-color: -ipo-rojo-suave;  -fx-text-fill: -ipo-rojo; }
+.etiqueta.cliente   { -fx-background-color: -ipo-primario-claro; -fx-text-fill: -ipo-primario-oscuro; }
+.etiqueta.proveedor { -fx-background-color: #e0e7ff; -fx-text-fill: #3730a3; }
+.etiqueta.neutra    { -fx-background-color: -ipo-linea; -fx-text-fill: -ipo-texto-suave; }
+/* roles de los usuarios (Gestión de usuarios) */
+.etiqueta.rol-admin   { -fx-background-color: -ipo-primario-claro; -fx-text-fill: -ipo-primario-oscuro; }
+.etiqueta.rol-ventas  { -fx-background-color: #e0e7ff; -fx-text-fill: #3730a3; }
+.etiqueta.rol-almacen { -fx-background-color: #e2e8f0; -fx-text-fill: #334155; }
+
+/* ---------- 8. Tablas ---------- */
+.table-view {
+    -fx-background-color: -ipo-linea, white;
+    -fx-background-insets: 0, 1;
+    -fx-background-radius: 10;
+    -fx-padding: 1;
+    -fx-effect: dropshadow(gaussian, rgba(15, 40, 60, 0.08), 12, 0, 0, 3);
 }
 
-.tabla-azul .column-header-background,
-.tabla-azul .column-header-background .filler,
-.tabla-azul .column-header {
-    -fx-background-color: -ipo-celeste;
+.table-view:focused {
+    -fx-background-color: -ipo-primario, white;
 }
 
+.table-view .column-header-background {
+    -fx-background-color: -ipo-primario-suave;
+    -fx-background-radius: 10 10 0 0;
+    -fx-border-color: transparent transparent -ipo-linea transparent;
+}
+
+.table-view .column-header-background .filler,
 .table-view .column-header {
-    -fx-border-color: transparent derive(-ipo-borde, 60%) transparent transparent;
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-padding: 6 4 6 4;
 }
 
 .table-view .column-header .label {
     -fx-font-weight: bold;
+    -fx-text-fill: -ipo-primario-oscuro;
+    -fx-font-size: 13px;
+    -fx-alignment: CENTER-LEFT;       /* la cabecera alineada igual que sus celdas */
+    -fx-padding: 0 4 0 4;
 }
 
-/* ---------- Filas de tesorería: pseudoclases propias que activa TesoreriaController.FilaTesoreria ---------- */
-.table-row-cell:finalizada {              /* cobrada o pagada: gris */
-    -fx-background-color: #e0e0e0;
+.table-view .column-header.numero .label {   /* la TableColumn pasa su styleClass a su cabecera */
+    -fx-alignment: CENTER-RIGHT;
 }
 
-.table-row-cell:finalizada .table-cell {
-    -fx-text-fill: #6b6b6b;
+.table-view .column-header.centrado .label {
+    -fx-alignment: CENTER;
 }
 
-.table-row-cell:vence-pronto {            /* vence en 10 días o menos: "borde" rojo */
-    /* dos fondos: uno rojo y encima uno blanco 2px más pequeño. Con -fx-border el texto se movería */
-    -fx-background-color: -ipo-rojo, white;
-    -fx-background-insets: 0, 2;
+.table-row-cell {
+    -fx-background-color: white;
+    -fx-cell-size: 34;
+    -fx-border-color: transparent transparent #eef1f4 transparent;
 }
 
-.table-row-cell:vencida {                 /* ya vencida: fondo rojo */
-    -fx-background-color: #f3a5a5;
+.table-row-cell:odd {                 /* filas alternas */
+    -fx-background-color: #fafbfc;
 }
 
-.table-row-cell:finalizada:selected,
-.table-row-cell:vence-pronto:selected,
-.table-row-cell:vencida:selected {        /* que se vea la fila seleccionada aunque tenga color */
-    -fx-background-color: -ipo-azul;
+.table-row-cell:hover {
+    -fx-background-color: -ipo-primario-suave;
 }
 
-/* la leyenda de colores debajo de la tabla */
-.leyenda {
-    -fx-font-size: 12px;
-    -fx-padding: 2 8 2 8;
-    -fx-border-width: 2;
+.table-row-cell:selected {
+    -fx-background-color: -ipo-primario-claro;
 }
 
-.leyenda-finalizada {
-    -fx-background-color: #e0e0e0;
-    -fx-text-fill: #6b6b6b;
+.table-row-cell .table-cell {
+    -fx-text-fill: -ipo-texto;
+    -fx-border-color: transparent;
+    -fx-padding: 0 8 0 8;
+    -fx-alignment: CENTER-LEFT;      /* centrado en vertical; .numero y .centrado (más abajo) lo cambian */
 }
 
-.leyenda-vence-pronto {
-    -fx-border-color: -ipo-rojo;
-}
-
-.leyenda-vencida {
-    -fx-background-color: #f3a5a5;
-}
-
-/* ---------- Botones de filtro de tesorería (ToggleButton): el pulsado, azul oscuro ---------- */
-.toggle-button.filtro {
-    -fx-background-color: -ipo-azul-oscuro, white;
-    -fx-background-insets: 0, 1;
-    -fx-background-radius: 0;
-    -fx-padding: 6 18 6 18;
-    -fx-cursor: hand;
-}
-
-.toggle-button.filtro:selected {
-    -fx-background-color: -ipo-azul-oscuro;
-    -fx-text-fill: white;
-}
-
-/* ---------- Avisos: los indicadores inactivos están deshabilitados y JavaFX los atenúa ---------- */
-.indicador {
-    -fx-border-color: -ipo-rojo;
-    -fx-border-width: 2;
-    -fx-border-radius: 10;
-    -fx-padding: 15;
-    -fx-min-height: 140;
-}
-
-.indicador:disabled {
-    -fx-border-color: #9e9e9e;
-}
-
-.mini-tabla {
-    -fx-background-color: -ipo-borde;       /* el hueco de 1px entre celdas hace de línea */
-    -fx-padding: 1;
-    -fx-max-width: 260;
-}
-
-.mini-cabecera, .mini-celda {
-    -fx-pref-width: 130;
-    -fx-alignment: center;
-    -fx-padding: 4;
-}
-
-.mini-cabecera {
-    -fx-background-color: -ipo-salmon;
+.table-row-cell .table-cell.exito {    /* unidades que entran (+) */
+    -fx-text-fill: -ipo-verde;
     -fx-font-weight: bold;
 }
 
-.mini-celda {
+.table-row-cell .table-cell.negativo { /* unidades que salen (−) o importes negativos */
+    -fx-text-fill: -ipo-rojo;
+    -fx-font-weight: bold;
+}
+
+.table-row-cell .table-cell.numero {  /* columnas de números: a la derecha (styleClass de la TableColumn) */
+    -fx-alignment: CENTER-RIGHT;
+}
+
+.table-row-cell .table-cell.centrado {
+    -fx-alignment: CENTER;
+}
+
+.table-view .placeholder .label {     /* "No hay ventas con estos filtros" */
+    -fx-text-fill: -ipo-texto-suave;
+    -fx-font-size: 14px;
+}
+
+.fila-clicable {                       /* filas que abren un detalle: la mano lo indica */
+    -fx-cursor: hand;
+}
+
+/* ---------- 9. Tesorería: pseudoclases propias que activa Utils.FilaOperacion ---------- */
+.table-row-cell:finalizada .table-cell {     /* cobrada o pagada: gris */
+    -fx-text-fill: #8a96a1;
+}
+
+.table-row-cell:vence-pronto {               /* vence en 10 días o menos: fondo ámbar suave
+                                                (el prototipo decía borde rojo; se confundía con
+                                                las vencidas y con un error, ver CLAUDE.md) */
+    -fx-background-color: -ipo-ambar-suave;
+}
+
+.table-row-cell:vence-pronto .table-cell {
+    -fx-text-fill: #713f12;
+}
+
+.table-row-cell:vence-pronto .etiqueta.pendiente {   /* que la etiqueta se vea sobre el fondo ámbar */
     -fx-background-color: white;
+}
+
+.table-row-cell:vencida {                    /* ya vencida: fondo rojo */
+    -fx-background-color: -ipo-rojo-suave;
+}
+
+.table-row-cell:vencida .table-cell {
+    -fx-text-fill: #7f1d1d;
+}
+
+.table-row-cell:vence-pronto:selected,
+.table-row-cell:vencida:selected,
+.table-row-cell:finalizada:selected {
+    -fx-background-color: -ipo-primario-claro;
+}
+
+/* leyenda de colores de la tabla */
+.leyenda {
+    -fx-font-size: 12px;
+    -fx-padding: 2 10 2 10;
+    -fx-background-radius: 4;
+    -fx-border-radius: 4;
+}
+
+.leyenda-finalizada {
+    -fx-background-color: white;
+    -fx-border-color: -ipo-linea;
+    -fx-text-fill: #8a96a1;
+}
+
+.leyenda-vence-pronto {
+    -fx-background-color: -ipo-ambar-suave;
+    -fx-text-fill: #713f12;
+}
+
+.leyenda-vencida {
+    -fx-background-color: -ipo-rojo-suave;
+    -fx-text-fill: #7f1d1d;
+}
+
+/* botones de filtro (ToggleButton) pegados entre sí: el pulsado, relleno */
+.toggle-button.filtro {
+    -fx-background-color: -ipo-linea, white;
+    -fx-background-insets: 0, 1;
+    -fx-background-radius: 0;
+    -fx-padding: 6 16 6 16;
+}
+
+.toggle-button.filtro.primero {
+    -fx-background-radius: 6 0 0 6;
+}
+
+.toggle-button.filtro.ultimo {
+    -fx-background-radius: 0 6 6 0;
+}
+
+.toggle-button.filtro:hover {
+    -fx-background-color: -ipo-linea, -ipo-primario-suave;
+}
+
+.toggle-button.filtro:selected {
+    -fx-background-color: -ipo-primario;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+/* ---------- 10. Stock: una tarjeta por producto; ":bajo" (pseudoclase propia) la pinta de rojo ---------- */
+.stock-producto {
+    -fx-background-color: white;
+    -fx-background-radius: 10;
+    -fx-border-color: -ipo-linea;
+    -fx-border-radius: 10;
+    -fx-padding: 10 14 10 14;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(15, 40, 60, 0.08), 12, 0, 0, 3);
+}
+
+.stock-producto:hover {
+    -fx-border-color: -ipo-primario;
+}
+
+.stock-producto:bajo {                 /* bajo umbral: fondo rojo muy suave, número en rojo y etiqueta */
+    -fx-background-color: #fff5f5;
+}
+
+.stock-producto:bajo .cifra-valor {
+    -fx-text-fill: -ipo-rojo;
+}
+
+/* ---------- 11. Avisos (B22), con la disposición del prototipo ---------- */
+.indicador {                          /* cada aviso: caja blanca con borde, como en el prototipo */
+    -fx-background-color: -ipo-superficie;
+    -fx-background-radius: 10;
+    -fx-border-color: -ipo-linea;
+    -fx-border-radius: 10;
+    -fx-padding: 14 18 14 18;
+    -fx-effect: dropshadow(gaussian, rgba(15, 40, 60, 0.08), 12, 0, 0, 3);
+}
+
+.indicador-titulo {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+}
+
+/* "Vencimiento en 10 días" y "Vencidos": tablas de dos columnas con la cabecera de color */
+.aviso-tabla {
+    -fx-padding: 0;
+}
+
+.aviso-tabla-cabecera {               /* rojo suave (vencidos)... */
+    -fx-background-color: -ipo-rojo-suave;
+    -fx-background-radius: 10 10 0 0;
+    -fx-padding: 9 12 9 12;
+}
+
+.aviso-tabla.atencion .aviso-tabla-cabecera {   /* ...y amarillo (vence pronto), para no confundirlos */
+    -fx-background-color: -ipo-ambar-suave;
+}
+
+.aviso-tabla-cabecera .etiqueta {     /* que la etiqueta "Activo" se vea sobre el fondo de color */
+    -fx-background-color: white;
+}
+
+.aviso-tabla-titulo {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -ipo-rojo;
+}
+
+.aviso-tabla.atencion .aviso-tabla-titulo {
+    -fx-text-fill: -ipo-ambar;
+}
+
+.aviso-tabla-fila {                   /* línea fina encima de cada fila, como las celdas del prototipo */
+    -fx-border-color: -ipo-linea transparent transparent transparent;
+}
+
+.aviso-celda {
+    -fx-padding: 8 14 8 14;
+    -fx-font-size: 14px;
+}
+
+.aviso-celda.primera {                /* separación entre las dos columnas */
+    -fx-border-color: transparent -ipo-linea transparent transparent;
+}
+
+.aviso-numero {
+    -fx-font-weight: bold;
+    -fx-text-fill: -ipo-rojo;
+}
+
+.aviso-tabla.atencion .aviso-numero {
+    -fx-text-fill: -ipo-ambar;
+}
+
+.aviso-tabla-pie {
+    -fx-border-color: -ipo-linea transparent transparent transparent;
+    -fx-padding: 6 8 6 14;
+}
+
+/* "Balance Tesorería: X €" */
+.balance-texto {
     -fx-font-size: 18px;
+}
+
+.balance-valor {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -ipo-rojo;
+}
+
+/* inactivo (setDisable): "tenue", como dice el prototipo. JavaFX no atenúa un HBox por sí solo; lo hacemos aquí */
+.indicador:disabled {
+    -fx-opacity: 0.5;
+    -fx-effect: null;
+}
+
+/* con .aviso-tabla delante para que gane a ".aviso-tabla.atencion .aviso-tabla-cabecera" (más específico) */
+.indicador.aviso-tabla:disabled .aviso-tabla-cabecera {
+    -fx-background-color: -ipo-fondo;
+}
+
+.indicador.aviso-tabla:disabled .aviso-tabla-titulo, .indicador.aviso-tabla:disabled .aviso-numero,
+.indicador:disabled .balance-valor {
+    -fx-text-fill: -ipo-texto-suave;
+}
+
+/* ---------- 12. Inicio de sesión ---------- */
+.login-panel {                        /* mitad izquierda: degradado con el logo */
+    -fx-background-color: linear-gradient(to bottom right, -ipo-primario-medio, -ipo-primario 45%, -ipo-primario-oscuro);
+    -fx-padding: 40;
+}
+
+.login-panel .label {
+    -fx-text-fill: white;
+}
+
+.login-marca {
+    -fx-font-size: 30px;
+    -fx-font-weight: bold;
+}
+
+.login-lema {
+    -fx-font-size: 15px;
+    -fx-opacity: 0.9;
+}
+
+.login-tarjeta {
+    -fx-background-color: white;
+    -fx-background-radius: 14;
+    -fx-padding: 34 38 30 38;
+    -fx-effect: dropshadow(gaussian, rgba(15, 40, 60, 0.14), 24, 0, 0, 6);
+}
+
+.aviso-login {                        /* recuadro del mensaje de error o de éxito del login */
+    -fx-background-radius: 6;
+    -fx-padding: 6 10 6 10;
+    -fx-font-size: 13px;
+}
+
+.aviso-login.error {
+    -fx-background-color: -ipo-rojo-suave;
+}
+
+.aviso-login.exito {
+    -fx-background-color: -ipo-verde-suave;
+}
+
+/* ---------- 13. Diálogos estándar (Alert): Utils les añade esta hoja para que combinen ---------- */
+.dialog-pane {
+    -fx-background-color: white;
+}
+
+.dialog-pane > .header-panel {
+    -fx-background-color: -ipo-primario-suave;
+}
+
+.dialog-pane > .header-panel > .label {
+    -fx-font-weight: bold;
+    -fx-text-fill: -ipo-primario-oscuro;
+}
+
+.dialog-pane > .content {              /* el texto del diálogo, con aire alrededor */
+    -fx-padding: 20 22 12 22;
+}
+
+.dialog-pane > .button-bar > .container {   /* los botones, separados del borde de la ventana */
+    -fx-padding: 8 18 18 18;
+}
+
+.dialog-pane .button {
+    -fx-background-color: -ipo-linea, white;
+    -fx-background-insets: 0, 1;
+    -fx-background-radius: 6;
+    -fx-padding: 6 18 6 18;
+}
+
+.dialog-pane .button:hover {
+    -fx-background-color: -ipo-primario, -ipo-primario-suave;
+}
+
+.dialog-pane .button:default,
+.dialog-pane .button:default:hover {
+    -fx-background-color: -ipo-primario;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+.tarjeta.editando {                   /* Usuario: la tarjeta del formulario mientras se edita */
+    -fx-border-color: -ipo-primario;
+    -fx-border-width: 2;
+}
+
+.tooltip {
+    -fx-background-color: #1f2933;
+    -fx-text-fill: white;
+    -fx-font-size: 12px;
+    -fx-background-radius: 5;
+    -fx-padding: 5 9 5 9;
 }

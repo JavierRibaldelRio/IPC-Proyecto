@@ -11,6 +11,8 @@ import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
+import java.time.LocalDate;
+import javafx.beans.binding.BooleanBinding;
 import modelo.Empresa;
 import modelo.Externo;
 import modelo.Producto;
@@ -25,7 +27,7 @@ public class RegistrarVentaController implements Initializable {
     @FXML private ComboBox<Externo> clienteCombo;
     @FXML private ComboBox<Producto> productoCombo;
     @FXML private TextField cantidadField, importeField;
-    @FXML private Label stockLabel, cantidadError, importeError;
+    @FXML private Label stockLabel, clienteError, cantidadError, importeError, resumenLabel;
     @FXML private Button registrarButton;
 
     // la cantidad es correcta si es un entero > 0 Y no supera el stock del producto elegido.
@@ -37,7 +39,7 @@ public class RegistrarVentaController implements Initializable {
     public void initialize(URL url, ResourceBundle rb) {
         cantidadField.textProperty().addListener((obs, antes, ahora) -> comprobarCantidad());
         productoCombo.valueProperty().addListener((obs, antes, ahora) -> {
-            stockLabel.setText(ahora == null ? "" : "Stock disponible: " + ahora.getStock());
+            stockLabel.setText(ahora == null ? "" : "Disponibles: " + ahora.getStock() + " unidades");
             comprobarCantidad();
         });
         // al salir del campo, si la cantidad no vale, se muestra por qué (mismo patrón que Utils, sesión 5)
@@ -46,11 +48,32 @@ public class RegistrarVentaController implements Initializable {
         BooleanProperty importeValido = Utils.validoSi(importeField, texto -> Empresa.esEnteroPositivo(texto));
         Utils.validarAlPerderFoco(importeField, importeError, importeValido);
 
-        registrarButton.disableProperty().bind(
-            clienteCombo.valueProperty().isNull()
-                .or(productoCombo.valueProperty().isNull())
-                .or(cantidadValida.not())
-                .or(importeValido.not()));
+        // el ComboBox también avisa si se sale de él sin elegir (Utils acepta cualquier Control)
+        Utils.validarAlPerderFoco(clienteCombo, clienteError, clienteCombo.valueProperty().isNotNull());
+
+        BooleanBinding todoValido = clienteCombo.valueProperty().isNotNull()
+                .and(productoCombo.valueProperty().isNotNull())
+                .and(cantidadValida)
+                .and(importeValido);
+        registrarButton.disableProperty().bind(todoValido.not());
+
+        // debajo del formulario se explica qué va a pasar exactamente al pulsar Registrar
+        todoValido.addListener((obs, antes, ahora) -> actualizarResumen(ahora));
+        importeField.textProperty().addListener((obs, antes, ahora) -> actualizarResumen(todoValido.get()));
+        cantidadField.textProperty().addListener((obs, antes, ahora) -> actualizarResumen(todoValido.get()));
+    }
+
+    private void actualizarResumen(boolean valido) {
+        if (!valido) {
+            resumenLabel.setText("Al registrar la venta se descuenta el stock y se genera un cobro pendiente a "
+                    + Empresa.DIAS_VENCIMIENTO + " días.");
+            return;
+        }
+        Producto producto = productoCombo.getValue();
+        LocalDate vence = LocalDate.now().plusDays(Empresa.DIAS_VENCIMIENTO);
+        resumenLabel.setText("Quedarán " + (producto.getStock() - getCantidad()) + " unidades de " + producto
+                + ". Se generará un cobro pendiente de " + Utils.euros(getImporte())
+                + " que vence el " + vence.format(Utils.FORMATO_FECHA) + ".");
     }
 
     private void comprobarCantidad() {
@@ -60,7 +83,7 @@ public class RegistrarVentaController implements Initializable {
             cantidadError.setText("Entero mayor que 0");
             cantidadValida.set(false);
         } else if (producto == null) {                        // sin producto no se sabe el stock
-            cantidadError.setText("Elige antes el producto");
+            cantidadError.setText("Elija antes el producto");
             cantidadValida.set(false);
         } else if (Integer.parseInt(texto.trim()) > producto.getStock()) {
             cantidadError.setText("¡Supera Stock!");

@@ -23,7 +23,7 @@ public class RegistrarPedidoController implements Initializable {
     @FXML private ComboBox<Externo> proveedorCombo;
     @FXML private ComboBox<Producto> productoCombo;
     @FXML private TextField cantidadField, importeField;
-    @FXML private Label cantidadError, importeError;
+    @FXML private Label proveedorError, stockLabel, cantidadError, importeError;
     @FXML private Button registrarButton;
 
     private boolean aceptado = false;
@@ -34,6 +34,11 @@ public class RegistrarPedidoController implements Initializable {
         BooleanProperty importeValido = Utils.validoSi(importeField, texto -> Empresa.esEnteroPositivo(texto));
         Utils.validarAlPerderFoco(cantidadField, cantidadError, cantidadValida);
         Utils.validarAlPerderFoco(importeField, importeError, importeValido);
+        Utils.validarAlPerderFoco(proveedorCombo, proveedorError, proveedorCombo.valueProperty().isNotNull());
+
+        // al elegir el producto se ve su stock y su umbral, para decidir cuánto pedir
+        productoCombo.valueProperty().addListener((obs, antes, ahora) -> stockLabel.setText(ahora == null ? ""
+                : "Stock: " + ahora.getStock() + " · umbral: " + ahora.getUmbral()));
 
         // Registrar solo cuando hay proveedor, producto, y cantidad e importe correctos
         registrarButton.disableProperty().bind(

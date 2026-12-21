@@ -7,49 +7,72 @@
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.TableColumn?>
 <?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.Tooltip?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
 
 <!-- B5 - Ventas: filtros por fecha y cliente, tabla de ventas y botón "Registrar Venta" -->
-<VBox spacing="10.0" styleClass="fondo" stylesheets="@estilo.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="javafxmlapplication.VentasController">
+<VBox spacing="14.0" styleClass="vista" stylesheets="@estilo.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="javafxmlapplication.VentasController">
    <children>
-      <Label styleClass="miga" text="Ventas" />
-      <Label styleClass="seccion" text="Filtros" />
-      <HBox alignment="CENTER_LEFT" maxWidth="-Infinity" spacing="10.0" styleClass="recuadro">
+      <!-- cabecera: miga de pan + título + explicación -->
+      <VBox spacing="2.0">
          <children>
-            <Label text="Fecha: Desde" />
-            <DatePicker fx:id="desdePicker" editable="false" prefWidth="140.0" />
+            <Label styleClass="miga" text="Ventas  ›  Consultar ventas" />
+            <Label styleClass="titulo" text="Ventas" />
+            <Label styleClass="subtitulo" text="Haga clic en una venta para ver su detalle y registrar el cobro." />
+         </children>
+      </VBox>
+
+      <!-- filtros -->
+      <HBox alignment="CENTER_LEFT" spacing="10.0" styleClass="tarjeta">
+         <children>
+            <Label styleClass="seccion" text="Filtros">
+               <HBox.margin><Insets right="8.0" /></HBox.margin>
+            </Label>
+            <Label text="Desde" />
+            <DatePicker fx:id="desdePicker" editable="false" prefWidth="140.0" promptText="dd/mm/aaaa" />
             <Label text="Hasta" />
-            <DatePicker fx:id="hastaPicker" editable="false" prefWidth="140.0" />
-            <Label text="Cliente:">
-               <HBox.margin>
-                  <Insets left="20.0" />
-               </HBox.margin>
+            <DatePicker fx:id="hastaPicker" editable="false" prefWidth="140.0" promptText="dd/mm/aaaa" />
+            <Label text="Cliente">
+               <HBox.margin><Insets left="12.0" /></HBox.margin>
             </Label>
             <ComboBox fx:id="clienteCombo" prefWidth="220.0" promptText="Todos" />
-            <Button mnemonicParsing="false" onAction="#handleQuitarFiltros" styleClass="enlace" text="Quitar filtros" />
+            <Region HBox.hgrow="ALWAYS" />
+            <Button fx:id="quitarButton" mnemonicParsing="false" onAction="#handleQuitarFiltros" styleClass="enlace" text="Quitar filtros">
+               <tooltip><Tooltip text="Volver a ver todas las ventas" /></tooltip>
+            </Button>
          </children>
       </HBox>
-      <TableView fx:id="tabla" styleClass="tabla-salmon" VBox.vgrow="ALWAYS">
+
+      <TableView fx:id="tabla" VBox.vgrow="ALWAYS">
          <columns>
-            <TableColumn fx:id="fechaCol" prefWidth="120.0" text="Fecha" />
-            <TableColumn fx:id="clienteCol" prefWidth="240.0" text="Cliente" />
-            <TableColumn fx:id="productoCol" prefWidth="140.0" text="Producto" />
-            <TableColumn fx:id="cantidadCol" prefWidth="110.0" text="Cantidad" />
-            <TableColumn fx:id="importeCol" prefWidth="120.0" text="Importe (€)" />
-            <TableColumn fx:id="estadoCol" prefWidth="120.0" text="Cobro" />
+            <!-- prefWidth hace de "peso": Utils.repartirColumnas reparte el ancho en esa proporción -->
+            <TableColumn fx:id="fechaCol" prefWidth="100.0" text="Fecha" />
+            <TableColumn fx:id="clienteCol" prefWidth="220.0" text="Cliente" />
+            <TableColumn fx:id="productoCol" prefWidth="120.0" text="Producto" />
+            <TableColumn fx:id="cantidadCol" prefWidth="90.0" styleClass="numero" text="Cantidad" />
+            <TableColumn fx:id="importeCol" prefWidth="110.0" styleClass="numero" text="Importe" />
+            <TableColumn fx:id="vencimientoCol" prefWidth="110.0" text="Vencimiento" />
+            <TableColumn fx:id="estadoCol" prefWidth="110.0" styleClass="centrado" text="Cobro" />
          </columns>
       </TableView>
+
+      <!-- pie: totales de lo que se ve + acción principal abajo a la derecha (prototipo) -->
       <HBox alignment="CENTER_LEFT" spacing="10.0">
          <children>
-            <Label styleClass="nota" text="Haz clic en una venta para ver su detalle y registrar el cobro." />
+            <Label fx:id="totalLabel" styleClass="nota" text="0 ventas" />
             <Region HBox.hgrow="ALWAYS" />
-            <Button mnemonicParsing="false" onAction="#handleRegistrarVenta" styleClass="primario" text="Registrar Venta" />
+            <Button mnemonicParsing="false" onAction="#handleRegistrarVenta" styleClass="primario" text="Registrar Venta">
+               <graphic>
+                  <ImageView fitHeight="14.0" fitWidth="14.0" pickOnBounds="true" preserveRatio="true">
+                     <image><Image url="@iconos/mas-blanco.png" /></image>
+                  </ImageView>
+               </graphic>
+            </Button>
          </children>
       </HBox>
    </children>
-   <padding>
-      <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
-   </padding>
 </VBox>

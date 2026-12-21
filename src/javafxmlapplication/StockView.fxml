@@ -7,56 +7,80 @@
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.TableColumn?>
 <?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.Tooltip?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
 
 <!-- B8 - Stock: stock actual de cada producto, filtros y tabla de movimientos (ventas = salidas, compras = entradas) -->
-<VBox spacing="10.0" styleClass="fondo" stylesheets="@estilo.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="javafxmlapplication.StockController">
+<VBox spacing="14.0" styleClass="vista" stylesheets="@estilo.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="javafxmlapplication.StockController">
    <children>
-      <Label styleClass="miga" text="Stock" />
-      <Label styleClass="seccion" text="Stock Actual" />
-      <!-- las etiquetas de cada producto las crea StockController.pintarStock() -->
-      <HBox fx:id="stockBox" alignment="CENTER_LEFT" maxWidth="-Infinity" spacing="20.0" styleClass="recuadro" />
-      <Label styleClass="seccion" text="Filtros" />
-      <HBox alignment="CENTER_LEFT" maxWidth="-Infinity" spacing="10.0" styleClass="recuadro">
+      <VBox spacing="2.0">
          <children>
-            <Label text="Fecha: Desde" />
-            <DatePicker fx:id="desdePicker" editable="false" prefWidth="140.0" />
+            <Label styleClass="miga" text="Stock  ›  Consultar stock" />
+            <Label styleClass="titulo" text="Stock" />
+            <Label fx:id="subtituloLabel" styleClass="subtitulo" text="Haga clic en un producto para ver cómo ha evolucionado su stock." />
+         </children>
+      </VBox>
+
+      <!-- Stock actual: una tarjeta por producto, las crea StockController.pintarStock() -->
+      <HBox fx:id="stockBox" spacing="14.0" />
+
+      <!-- filtros de la tabla de movimientos -->
+      <HBox alignment="CENTER_LEFT" spacing="10.0" styleClass="tarjeta">
+         <children>
+            <Label styleClass="seccion" text="Movimientos">
+               <HBox.margin><Insets right="8.0" /></HBox.margin>
+            </Label>
+            <Label text="Desde" />
+            <DatePicker fx:id="desdePicker" editable="false" prefWidth="140.0" promptText="dd/mm/aaaa" />
             <Label text="Hasta" />
-            <DatePicker fx:id="hastaPicker" editable="false" prefWidth="140.0" />
-            <Label text="Producto:">
-               <HBox.margin>
-                  <Insets left="20.0" />
-               </HBox.margin>
+            <DatePicker fx:id="hastaPicker" editable="false" prefWidth="140.0" promptText="dd/mm/aaaa" />
+            <Label text="Producto">
+               <HBox.margin><Insets left="12.0" /></HBox.margin>
             </Label>
             <ComboBox fx:id="productoCombo" prefWidth="150.0" promptText="Todos" />
-            <Button mnemonicParsing="false" onAction="#handleQuitarFiltros" styleClass="enlace" text="Quitar filtros" />
+            <Region HBox.hgrow="ALWAYS" />
+            <Button fx:id="quitarButton" mnemonicParsing="false" onAction="#handleQuitarFiltros" styleClass="enlace" text="Quitar filtros">
+               <tooltip><Tooltip text="Volver a ver todos los movimientos" /></tooltip>
+            </Button>
          </children>
       </HBox>
-      <HBox spacing="20.0" VBox.vgrow="ALWAYS">
+
+      <TableView fx:id="tabla" VBox.vgrow="ALWAYS">
+         <columns>
+            <TableColumn fx:id="accionCol" prefWidth="90.0" text="Acción" />
+            <TableColumn fx:id="fechaCol" prefWidth="100.0" text="Fecha" />
+            <TableColumn fx:id="externoCol" prefWidth="210.0" text="Cliente / Proveedor" />
+            <TableColumn fx:id="productoCol" prefWidth="120.0" text="Producto" />
+            <TableColumn fx:id="cantidadCol" prefWidth="100.0" styleClass="numero" text="Unidades" />
+            <TableColumn fx:id="importeCol" prefWidth="110.0" styleClass="numero" text="Importe" />
+         </columns>
+      </TableView>
+
+      <!-- pie: contador + botones abajo a la derecha, como en el prototipo -->
+      <HBox alignment="CENTER_LEFT" spacing="10.0">
          <children>
-            <TableView fx:id="tabla" styleClass="tabla-salmon" HBox.hgrow="ALWAYS">
-               <columns>
-                  <TableColumn fx:id="accionCol" prefWidth="110.0" text="Acción" />
-                  <TableColumn fx:id="fechaCol" prefWidth="120.0" text="Fecha" />
-                  <TableColumn fx:id="productoCol" prefWidth="140.0" text="Producto" />
-                  <TableColumn fx:id="cantidadCol" prefWidth="110.0" text="Cantidad" />
-                  <TableColumn fx:id="importeCol" prefWidth="120.0" text="Importe (€)" />
-               </columns>
-            </TableView>
-            <!-- botones abajo a la derecha, como en el prototipo -->
-            <VBox alignment="BOTTOM_CENTER" spacing="12.0">
-               <children>
-                  <Region VBox.vgrow="ALWAYS" />
-                  <Button maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleUmbrales" styleClass="secundario" text="Umbrales" />
-                  <Button maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleRegistrarPedido" styleClass="primario" text="Registrar Pedido" />
-               </children>
-            </VBox>
+            <Label fx:id="totalLabel" styleClass="nota" text="0 movimientos" />
+            <Region HBox.hgrow="ALWAYS" />
+            <Button fx:id="umbralesButton" minWidth="110.0" mnemonicParsing="false" onAction="#handleUmbrales" styleClass="secundario" text="Umbrales">
+               <graphic>
+                  <ImageView fitHeight="14.0" fitWidth="14.0" pickOnBounds="true" preserveRatio="true">
+                     <image><Image url="@iconos/alerta-teal.png" /></image>
+                  </ImageView>
+               </graphic>
+               <tooltip><Tooltip text="Consultar y cambiar el stock mínimo de cada producto" /></tooltip>
+            </Button>
+            <Button fx:id="pedidoButton" mnemonicParsing="false" onAction="#handleRegistrarPedido" styleClass="primario" text="Registrar Pedido">
+               <graphic>
+                  <ImageView fitHeight="14.0" fitWidth="14.0" pickOnBounds="true" preserveRatio="true">
+                     <image><Image url="@iconos/mas-blanco.png" /></image>
+                  </ImageView>
+               </graphic>
+            </Button>
          </children>
       </HBox>
    </children>
-   <padding>
-      <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
-   </padding>
 </VBox>

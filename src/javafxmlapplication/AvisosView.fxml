@@ -1,71 +1,132 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
-<?import javafx.scene.layout.ColumnConstraints?>
-<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
 
-<!-- B22 - Avisos. Cuatro indicadores; los que no se cumplen salen atenuados (setDisable, ver AvisosController). -->
-<VBox spacing="15.0" styleClass="fondo" stylesheets="@estilo.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="javafxmlapplication.AvisosController">
+<!-- B22 - Avisos, con la disposición del prototipo: arriba "Umbral ≥ Stock", en medio las tablas
+     "Vencimiento en 10 días" y "Vencidos" (cobros y pagos) una al lado de la otra, y abajo "Balance Tesorería".
+     Los que no se cumplen salen deshabilitados (setDisable) y tenues; cada rol ve solo los suyos
+     (ver AvisosController). -->
+<VBox spacing="14.0" styleClass="vista" stylesheets="@estilo.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="javafxmlapplication.AvisosController">
    <children>
-      <Label styleClass="miga" text="Avisos" />
-      <GridPane hgap="25.0" vgap="25.0">
-         <columnConstraints>
-            <ColumnConstraints minWidth="10.0" prefWidth="420.0" />
-            <ColumnConstraints minWidth="10.0" prefWidth="420.0" />
-         </columnConstraints>
+      <VBox spacing="2.0">
          <children>
-            <!-- 1. Productos en su umbral o por debajo -->
-            <VBox fx:id="umbralBox" spacing="6.0" styleClass="indicador" GridPane.columnIndex="0" GridPane.rowIndex="0">
-               <children>
-                  <Label styleClass="seccion" text="Umbral ≥ Stock" />
-                  <Label fx:id="umbralLabel" wrapText="true" />
-               </children>
-            </VBox>
-
-            <!-- 2. Cobros y pagos que vencen en 10 días o menos -->
-            <VBox fx:id="vencenBox" spacing="6.0" styleClass="indicador" GridPane.columnIndex="1" GridPane.rowIndex="0">
-               <children>
-                  <Label styleClass="seccion" text="Vencimiento en 10 días" />
-                  <GridPane hgap="1.0" vgap="1.0" styleClass="mini-tabla">
-                     <children>
-                        <Label styleClass="mini-cabecera" text="Cobros" GridPane.columnIndex="0" GridPane.rowIndex="0" />
-                        <Label styleClass="mini-cabecera" text="Pagos" GridPane.columnIndex="1" GridPane.rowIndex="0" />
-                        <Label fx:id="cobrosVencenLabel" styleClass="mini-celda" text="0" GridPane.columnIndex="0" GridPane.rowIndex="1" />
-                        <Label fx:id="pagosVencenLabel" styleClass="mini-celda" text="0" GridPane.columnIndex="1" GridPane.rowIndex="1" />
-                     </children>
-                  </GridPane>
-               </children>
-            </VBox>
-
-            <!-- 3. Cobros y pagos ya vencidos -->
-            <VBox fx:id="vencidosBox" spacing="6.0" styleClass="indicador" GridPane.columnIndex="0" GridPane.rowIndex="1">
-               <children>
-                  <Label styleClass="seccion" text="Vencidos" />
-                  <GridPane hgap="1.0" vgap="1.0" styleClass="mini-tabla">
-                     <children>
-                        <Label styleClass="mini-cabecera" text="Cobros" GridPane.columnIndex="0" GridPane.rowIndex="0" />
-                        <Label styleClass="mini-cabecera" text="Pagos" GridPane.columnIndex="1" GridPane.rowIndex="0" />
-                        <Label fx:id="cobrosVencidosLabel" styleClass="mini-celda" text="0" GridPane.columnIndex="0" GridPane.rowIndex="1" />
-                        <Label fx:id="pagosVencidosLabel" styleClass="mini-celda" text="0" GridPane.columnIndex="1" GridPane.rowIndex="1" />
-                     </children>
-                  </GridPane>
-               </children>
-            </VBox>
-
-            <!-- 4. Saldo disponible (se avisa si es negativo) -->
-            <VBox fx:id="balanceBox" spacing="6.0" styleClass="indicador" GridPane.columnIndex="1" GridPane.rowIndex="1">
-               <children>
-                  <Label fx:id="balanceLabel" styleClass="seccion" text="Balance Tesorería: 0 €" />
-                  <Label fx:id="balanceNota" wrapText="true" />
-               </children>
-            </VBox>
+            <Label styleClass="miga" text="Avisos" />
+            <Label styleClass="titulo" text="Avisos" />
+            <Label fx:id="resumenLabel" styleClass="subtitulo" text="" />
          </children>
-      </GridPane>
-      <Label styleClass="nota" text="Los avisos atenuados no se cumplen en este momento. Se actualizan solos al registrar ventas, pedidos, cobros, pagos o umbrales." wrapText="true" />
+      </VBox>
+      <!-- las celdas de cada fila tienen el mismo prefWidth y hgrow: así las dos columnas miden lo mismo.
+           maxWidth: como en el prototipo, los avisos no ocupan todo el ancho de la ventana -->
+      <VBox maxWidth="860.0" spacing="16.0">
+         <children>
+            <!-- Umbral ≥ Stock -->
+            <HBox fx:id="umbralBox" alignment="CENTER_LEFT" spacing="16.0" styleClass="indicador, mal">
+               <children>
+                  <VBox spacing="3.0" HBox.hgrow="ALWAYS">
+                     <children>
+                        <HBox alignment="CENTER_LEFT" spacing="10.0">
+                           <children>
+                              <Label styleClass="indicador-titulo" text="Umbral ≥ Stock" />
+                              <Label fx:id="umbralEstado" styleClass="etiqueta" text="Activo" />
+                           </children>
+                        </HBox>
+                        <Label fx:id="umbralLabel" styleClass="nota" wrapText="true" />
+                     </children>
+                  </VBox>
+                  <Button fx:id="umbralEnlace" minWidth="-Infinity" mnemonicParsing="false" onAction="#handleVerStock" styleClass="enlace" text="Ver el stock  ›" />
+               </children>
+            </HBox>
+
+            <!-- las dos tablas del prototipo: cabecera de color y una fila para cobros y otra para pagos.
+                 Mismo prefWidth y hgrow en las dos, para que midan lo mismo -->
+            <HBox spacing="16.0">
+               <children>
+                  <!-- Vencimiento en 10 días -->
+                  <VBox fx:id="vencenBox" maxWidth="1.7976931348623157E308" prefWidth="420.0" styleClass="indicador, aviso-tabla, atencion" HBox.hgrow="ALWAYS">
+                     <children>
+                        <HBox alignment="CENTER" spacing="10.0" styleClass="aviso-tabla-cabecera">
+                           <children>
+                              <Label styleClass="aviso-tabla-titulo" text="Vencimiento en 10 días" />
+                              <Label fx:id="vencenEstado" styleClass="etiqueta" text="Activo" />
+                           </children>
+                        </HBox>
+                        <HBox fx:id="cobrosVencenDato" styleClass="aviso-tabla-fila">
+                           <children>
+                              <Label maxWidth="1.7976931348623157E308" prefWidth="100.0" styleClass="aviso-celda, primera" text="Cobros" HBox.hgrow="ALWAYS" />
+                              <Label fx:id="cobrosVencenLabel" maxWidth="1.7976931348623157E308" prefWidth="100.0" styleClass="aviso-celda, aviso-numero" text="0" HBox.hgrow="ALWAYS" />
+                           </children>
+                        </HBox>
+                        <HBox fx:id="pagosVencenDato" styleClass="aviso-tabla-fila">
+                           <children>
+                              <Label maxWidth="1.7976931348623157E308" prefWidth="100.0" styleClass="aviso-celda, primera" text="Pagos" HBox.hgrow="ALWAYS" />
+                              <Label fx:id="pagosVencenLabel" maxWidth="1.7976931348623157E308" prefWidth="100.0" styleClass="aviso-celda, aviso-numero" text="0" HBox.hgrow="ALWAYS" />
+                           </children>
+                        </HBox>
+                        <HBox alignment="CENTER_LEFT" spacing="10.0" styleClass="aviso-tabla-pie">
+                           <children>
+                              <Label fx:id="vencenLabel" maxWidth="1.7976931348623157E308" styleClass="nota" wrapText="true" HBox.hgrow="ALWAYS" />
+                              <Button fx:id="vencenEnlace" minWidth="-Infinity" mnemonicParsing="false" onAction="#handleVerTesoreria" styleClass="enlace" text="Ver  ›" />
+                           </children>
+                        </HBox>
+                     </children>
+                  </VBox>
+                  <!-- Vencidos -->
+                  <VBox fx:id="vencidosBox" maxWidth="1.7976931348623157E308" prefWidth="420.0" styleClass="indicador, aviso-tabla, mal" HBox.hgrow="ALWAYS">
+                     <children>
+                        <HBox alignment="CENTER" spacing="10.0" styleClass="aviso-tabla-cabecera">
+                           <children>
+                              <Label styleClass="aviso-tabla-titulo" text="Vencidos" />
+                              <Label fx:id="vencidosEstado" styleClass="etiqueta" text="Activo" />
+                           </children>
+                        </HBox>
+                        <HBox fx:id="cobrosVencidosDato" styleClass="aviso-tabla-fila">
+                           <children>
+                              <Label maxWidth="1.7976931348623157E308" prefWidth="100.0" styleClass="aviso-celda, primera" text="Cobros" HBox.hgrow="ALWAYS" />
+                              <Label fx:id="cobrosVencidosLabel" maxWidth="1.7976931348623157E308" prefWidth="100.0" styleClass="aviso-celda, aviso-numero" text="0" HBox.hgrow="ALWAYS" />
+                           </children>
+                        </HBox>
+                        <HBox fx:id="pagosVencidosDato" styleClass="aviso-tabla-fila">
+                           <children>
+                              <Label maxWidth="1.7976931348623157E308" prefWidth="100.0" styleClass="aviso-celda, primera" text="Pagos" HBox.hgrow="ALWAYS" />
+                              <Label fx:id="pagosVencidosLabel" maxWidth="1.7976931348623157E308" prefWidth="100.0" styleClass="aviso-celda, aviso-numero" text="0" HBox.hgrow="ALWAYS" />
+                           </children>
+                        </HBox>
+                        <HBox alignment="CENTER_LEFT" spacing="10.0" styleClass="aviso-tabla-pie">
+                           <children>
+                              <Label fx:id="vencidosLabel" maxWidth="1.7976931348623157E308" styleClass="nota" wrapText="true" HBox.hgrow="ALWAYS" />
+                              <Button fx:id="vencidosEnlace" minWidth="-Infinity" mnemonicParsing="false" onAction="#handleVerTesoreria" styleClass="enlace" text="Ver  ›" />
+                           </children>
+                        </HBox>
+                     </children>
+                  </VBox>
+               </children>
+            </HBox>
+
+            <!-- Balance Tesorería: X € -->
+            <HBox fx:id="balanceBox" alignment="CENTER_LEFT" spacing="16.0" styleClass="indicador, mal">
+               <children>
+                  <VBox spacing="3.0">
+                     <children>
+                        <HBox alignment="BASELINE_LEFT" spacing="10.0">
+                           <children>
+                              <Label styleClass="balance-texto" text="Balance Tesorería:" />
+                              <Label fx:id="balanceLabel" styleClass="balance-valor" text="0 €" />
+                              <Label fx:id="balanceEstado" styleClass="etiqueta" text="Activo" />
+                           </children>
+                        </HBox>
+                        <Label fx:id="balanceNota" styleClass="nota" wrapText="true" />
+                     </children>
+                  </VBox>
+                  <Region HBox.hgrow="ALWAYS" />
+                  <Button fx:id="balanceEnlace" minWidth="-Infinity" mnemonicParsing="false" onAction="#handleVerPrevision" styleClass="enlace" text="Ver la previsión  ›" />
+               </children>
+            </HBox>
+         </children>
+      </VBox>
+      <Label styleClass="nota" text="Los avisos se actualizan solos al registrar ventas, pedidos, cobros, pagos o umbrales." />
    </children>
-   <padding>
-      <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
-   </padding>
 </VBox>

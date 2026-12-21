@@ -32,7 +32,10 @@ public class UmbralesController {
         BooleanExpression todoValido = new SimpleBooleanProperty(true);
         int fila = 0;
         for (Producto p : productos) {
-            Label nombre = new Label(p.getNombre() + " (stock " + p.getStock() + "):");
+            Label nombre = new Label(p.getNombre());
+            nombre.getStyleClass().add("dato");
+            Label stock = new Label("stock actual: " + p.getStock());
+            stock.getStyleClass().add("nota");
             TextField campo = new TextField(String.valueOf(p.getUmbral()));
             campo.setPrefColumnCount(6);
             Label error = new Label("Número entero ≥ 0");
@@ -45,8 +48,9 @@ public class UmbralesController {
 
             // GridPane.add(nodo, columna, fila)
             umbralesGrid.add(nombre, 0, fila);
-            umbralesGrid.add(campo, 1, fila);
-            umbralesGrid.add(error, 2, fila);
+            umbralesGrid.add(stock, 1, fila);
+            umbralesGrid.add(campo, 2, fila);
+            umbralesGrid.add(error, 3, fila);
             campos.add(campo);
             fila++;
         }

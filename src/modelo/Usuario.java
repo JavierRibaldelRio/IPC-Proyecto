@@ -2,6 +2,7 @@ package modelo;
 
 /**
  * Un trabajador de la empresa que puede iniciar sesión (objeto de tarea "Usuario").
+ * Su rol (Administrador, Ventas o Almacén) decide qué partes de la aplicación ve.
  * Sus datos se ven y se editan en formularios, no en tablas, por eso basta con atributos normales.
  */
 public class Usuario {
@@ -12,7 +13,7 @@ public class Usuario {
     private String telefono;
     private String email;
     private String contrasena;
-    private final String rol;
+    private String rol;                     // lo puede cambiar un administrador (Gestión de usuarios)
 
     public Usuario(String dni, String nombre, String apellidos, String telefono,
                    String email, String contrasena, String rol) {
@@ -41,10 +42,27 @@ public class Usuario {
     public void setEmail(String email) { this.email = email; }
 
     public String getContrasena() { return contrasena; }
+    public void setContrasena(String contrasena) { this.contrasena = contrasena; }
 
     public String getRol() { return rol; }
+    public void setRol(String rol) { this.rol = rol; }
 
     public String getNombreCompleto() {
         return nombre + " " + apellidos;
+    }
+
+    // ---------- Permisos según el rol: qué partes de la aplicación puede ver y usar ----------
+    public boolean esAdmin() {
+        return rol.equals(Empresa.ROL_ADMIN);
+    }
+
+    /** Ventas, clientes y cobros: Administrador y Ventas. */
+    public boolean puedeVentas() {
+        return esAdmin() || rol.equals(Empresa.ROL_VENTAS);
+    }
+
+    /** Stock, umbrales, pedidos, proveedores y pagos: Administrador y Almacén. */
+    public boolean puedeAlmacen() {
+        return esAdmin() || rol.equals(Empresa.ROL_ALMACEN);
     }
 }

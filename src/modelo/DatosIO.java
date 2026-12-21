@@ -79,7 +79,12 @@ public final class DatosIO {
             try {
                 switch (c[0]) {
                     case "USUARIO":
-                        empresa.getUsuarios().add(new Usuario(c[1], c[2], c[3], c[4], c[5], c[6], c[7]));
+                        // los ficheros antiguos tenían el rol único "Trabajador": pasa a Administrador
+                        String rol = c[7].equals("Trabajador") ? Empresa.ROL_ADMIN : c[7];
+                        if (!java.util.Arrays.asList(Empresa.ROLES).contains(rol)) {
+                            throw new IllegalArgumentException("rol incorrecto");
+                        }
+                        empresa.getUsuarios().add(new Usuario(c[1], c[2], c[3], c[4], c[5], c[6], rol));
                         break;
                     case "EXTERNO":
                         if (!(c[2].equals(Externo.CLIENTE) || c[2].equals(Externo.PROVEEDOR))) {
@@ -102,10 +107,21 @@ public final class DatosIO {
                                 || !(c[1].equals(Operacion.VENTA) || c[1].equals(Operacion.COMPRA))) {
                             throw new IllegalArgumentException("externo, producto o tipo incorrecto");
                         }
-                        Operacion o = new Operacion(c[1], LocalDate.parse(c[2]), ext, prod,
-                                Integer.parseInt(c[5]), Integer.parseInt(c[6]), LocalDate.parse(c[7]));
+                        LocalDate fecha = LocalDate.parse(c[2]);
+                        LocalDate vencimiento = LocalDate.parse(c[7]);
+                        // fechas coherentes: la operación no es futura y no vence antes de hacerse
+                        if (fecha.isAfter(LocalDate.now()) || vencimiento.isBefore(fecha)) {
+                            throw new IllegalArgumentException("fechas incoherentes");
+                        }
+                        Operacion o = new Operacion(c[1], fecha, ext, prod,
+                                Integer.parseInt(c[5]), Integer.parseInt(c[6]), vencimiento);
                         if (!c[8].equals(Operacion.PENDIENTE)) {
-                            o.realizar(LocalDate.parse(c[9]));
+                            // el cobro/pago, entre la fecha de la operación y hoy
+                            LocalDate realizada = LocalDate.parse(c[9]);
+                            if (realizada.isBefore(fecha) || realizada.isAfter(LocalDate.now())) {
+                                throw new IllegalArgumentException("fecha de cobro/pago incoherente");
+                            }
+                            o.realizar(realizada);
                         }
                         empresa.getOperaciones().add(o);
                         break;

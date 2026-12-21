@@ -6,36 +6,81 @@
 <?import javafx.scene.control.TableColumn?>
 <?import javafx.scene.control.TableView?>
 <?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ToggleButton?>
+<?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.control.Tooltip?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
 
-<!-- B18 - Clientes y B20 - Proveedores. El MISMO FXML se incluye dos veces en MainView;
-     ExternosController.configurar() decide si es la de clientes o la de proveedores. -->
-<VBox spacing="15.0" styleClass="fondo" stylesheets="@estilo.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="javafxmlapplication.ExternosController">
+<!-- B18 - Clientes, B20 - Proveedores y Externos → Todos (clientes y proveedores juntos).
+     El MISMO FXML se incluye tres veces en MainView; ExternosController.configurar() decide cuál es. -->
+<VBox spacing="14.0" styleClass="vista" stylesheets="@estilo.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="javafxmlapplication.ExternosController">
+   <fx:define>
+      <ToggleGroup fx:id="rolGroup" />
+   </fx:define>
    <children>
-      <Label fx:id="migaLabel" styleClass="miga" text="Externos → Clientes" />
-      <HBox alignment="CENTER_LEFT" maxWidth="-Infinity" spacing="10.0" styleClass="recuadro">
+      <VBox spacing="2.0">
          <children>
-            <Label fx:id="buscadorLabel" text="Buscador cliente:" />
-            <TextField fx:id="buscarField" prefWidth="320.0" promptText="Nombre o NIF  🔍" />
+            <Label fx:id="migaLabel" styleClass="miga" text="Externos  ›  Clientes" />
+            <Label fx:id="tituloLabel" styleClass="titulo" text="Clientes" />
+            <Label fx:id="subtituloLabel" styleClass="subtitulo" text="Haga clic en un cliente para ver su ficha y sus operaciones." />
+         </children>
+      </VBox>
+
+      <!-- buscador (+ filtro por rol, solo en "Todos") -->
+      <HBox alignment="CENTER_LEFT" spacing="10.0" styleClass="tarjeta">
+         <children>
+            <ImageView fitHeight="18.0" fitWidth="18.0" pickOnBounds="true" preserveRatio="true">
+               <image><Image url="@iconos/buscar-gris.png" /></image>
+            </ImageView>
+            <TextField fx:id="buscarField" prefWidth="340.0" promptText="Buscar por nombre, NIF o email">
+               <tooltip><Tooltip text="La tabla se filtra mientras escribe" /></tooltip>
+            </TextField>
+            <HBox fx:id="rolBox">
+               <children>
+                  <ToggleButton fx:id="todosToggle" mnemonicParsing="false" selected="true" styleClass="filtro, primero" text="Todos" toggleGroup="$rolGroup" />
+                  <ToggleButton fx:id="clientesToggle" mnemonicParsing="false" styleClass="filtro" text="Clientes" toggleGroup="$rolGroup" />
+                  <ToggleButton fx:id="proveedoresToggle" mnemonicParsing="false" styleClass="filtro, ultimo" text="Proveedores" toggleGroup="$rolGroup" />
+               </children>
+               <HBox.margin><Insets left="10.0" /></HBox.margin>
+            </HBox>
+            <Region HBox.hgrow="ALWAYS" />
+            <Label fx:id="contadorLabel" styleClass="nota" text="0 clientes" />
          </children>
       </HBox>
-      <TableView fx:id="tabla" styleClass="tabla-salmon" VBox.vgrow="ALWAYS">
+
+      <TableView fx:id="tabla" VBox.vgrow="ALWAYS">
          <columns>
-            <TableColumn fx:id="idCol" prefWidth="60.0" text="ID" />
-            <TableColumn fx:id="nombreCol" prefWidth="260.0" text="Nombre" />
-            <TableColumn fx:id="nifCol" prefWidth="130.0" text="NIF" />
-            <TableColumn fx:id="telefonoCol" prefWidth="130.0" text="Teléfono" />
-            <TableColumn fx:id="emailCol" prefWidth="300.0" text="Email" />
+            <TableColumn fx:id="idCol" prefWidth="50.0" styleClass="centrado" text="ID" />
+            <TableColumn fx:id="rolCol" prefWidth="100.0" styleClass="centrado" text="Rol" />
+            <TableColumn fx:id="nombreCol" prefWidth="230.0" text="Nombre" />
+            <TableColumn fx:id="nifCol" prefWidth="110.0" text="NIF" />
+            <TableColumn fx:id="telefonoCol" prefWidth="110.0" text="Teléfono" />
+            <TableColumn fx:id="emailCol" prefWidth="210.0" text="Email" />
          </columns>
       </TableView>
-      <HBox alignment="CENTER_RIGHT">
+
+      <!-- "Registrar" abajo a la derecha (evaluación del prototipo); en "Todos" se ven los dos botones -->
+      <HBox alignment="CENTER_RIGHT" spacing="10.0">
          <children>
-            <Button fx:id="nuevoButton" mnemonicParsing="false" onAction="#handleNuevo" styleClass="primario" text="Nuevo Cliente" />
+            <Button fx:id="nuevoClienteButton" mnemonicParsing="false" onAction="#handleNuevoCliente" styleClass="primario" text="Registrar Cliente">
+               <graphic>
+                  <ImageView fitHeight="14.0" fitWidth="14.0" pickOnBounds="true" preserveRatio="true">
+                     <image><Image url="@iconos/mas-blanco.png" /></image>
+                  </ImageView>
+               </graphic>
+            </Button>
+            <Button fx:id="nuevoProveedorButton" mnemonicParsing="false" onAction="#handleNuevoProveedor" styleClass="primario" text="Registrar Proveedor">
+               <graphic>
+                  <ImageView fitHeight="14.0" fitWidth="14.0" pickOnBounds="true" preserveRatio="true">
+                     <image><Image url="@iconos/mas-blanco.png" /></image>
+                  </ImageView>
+               </graphic>
+            </Button>
          </children>
       </HBox>
    </children>
-   <padding>
-      <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
-   </padding>
 </VBox>
