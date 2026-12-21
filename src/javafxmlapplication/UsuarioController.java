@@ -138,7 +138,7 @@ public class UsuarioController implements Initializable {
     @FXML
     private void handleCambiarContrasena(ActionEvent event) {
         try {
-            String nueva = CambiarContrasenaController.abrir(usuario, true, contrasenaButton);
+            String nueva = CambiarContrasenaController.abrir(usuario, contrasenaButton);
             if (nueva != null) {                     // null = ha cancelado
                 empresa.cambiarContrasena(usuario, nueva);
                 Utils.avisar("Contraseña cambiada", "úsela la próxima vez que inicie sesión");

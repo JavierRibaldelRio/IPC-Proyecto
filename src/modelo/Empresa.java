@@ -66,8 +66,8 @@ public class Empresa {
                 "javier@empresa.es", "1234", ROL_ADMIN));
         e.usuarios.add(new Usuario("22222222J", "Pau", "Minguet Micó", "622222222",
                 "pau@empresa.es", "1234", ROL_VENTAS));
-        e.usuarios.add(new Usuario("33333333P", "Xumaio", "Cheng", "633333333",
-                "xumaio@empresa.es", "1234", ROL_ALMACEN));
+        e.usuarios.add(new Usuario("33333333P", "Xumiao", "Cheng", "633333333",
+                "xumiao@empresa.es", "1234", ROL_ALMACEN));
         e.usuarios.add(new Usuario("44444444A", "Sonia", "Chimeno", "644444444",
                 "sonia@empresa.es", "1234", ROL_VENTAS));
 
@@ -169,8 +169,11 @@ public class Empresa {
         sinGuardar.set(true);
     }
 
-    /** Cambia la contraseña (desde Mis datos, o un administrador desde Gestión de usuarios). */
+    /** Cambia la contraseña (desde Mis datos). Cada usuario solo puede cambiar la suya, ni siquiera un administrador la de otro. */
     public void cambiarContrasena(Usuario u, String nueva) {
+        if (u != usuarioActual) {
+            throw new IllegalArgumentException("Solo puede cambiar su propia contraseña");
+        }
         u.setContrasena(nueva);
         sinGuardar.set(true);
     }

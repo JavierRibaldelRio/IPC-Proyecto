@@ -11,8 +11,8 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
-<!-- Cambiar contraseña (ventana modal). La abren Mis datos (el propio usuario: pide la actual) y
-     Gestión de usuarios (un administrador cambia la de otro: no la pide). La modal no toca el modelo. -->
+<!-- Cambiar contraseña (ventana modal). La abre Mis datos: cada usuario cambia SOLO la suya y tiene que
+     escribir la actual. La modal no toca el modelo. -->
 <VBox prefWidth="620.0" styleClass="fondo" stylesheets="@estilo.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="javafxmlapplication.CambiarContrasenaController">
    <children>
       <!-- cabecera: icono + título + explicación -->
@@ -24,7 +24,7 @@
             <VBox spacing="2.0">
                <children>
                   <Label styleClass="titulo" text="Cambiar contraseña" />
-                  <Label fx:id="subtituloLabel" styleClass="subtitulo" text="Escriba su contraseña actual y la nueva dos veces." />
+                  <Label styleClass="subtitulo" text="Escriba su contraseña actual y la nueva dos veces." />
                </children>
             </VBox>
          </children>
@@ -39,7 +39,7 @@
                   <ColumnConstraints minWidth="-Infinity" prefWidth="160.0" />
                </columnConstraints>
                <children>
-                  <Label fx:id="actualTitulo" contentDisplay="RIGHT" text="Contraseña actual:" GridPane.rowIndex="0">
+                  <Label contentDisplay="RIGHT" text="Contraseña actual:" GridPane.rowIndex="0">
                      <graphic><Label styleClass="obligatorio" text="*" /></graphic>
                   </Label>
                   <PasswordField fx:id="actualField" GridPane.columnIndex="1" GridPane.rowIndex="0" />

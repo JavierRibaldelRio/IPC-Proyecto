@@ -24,9 +24,10 @@ import modelo.Empresa;
 import modelo.Usuario;
 
 /**
- * Gestión de usuarios (solo administradores): dar de alta, modificar, cambiar la contraseña y eliminar.
+ * Gestión de usuarios (solo administradores): dar de alta, modificar y eliminar.
+ * Las contraseñas NO: cada usuario cambia solo la suya, en Mis datos.
  * Buscador + tabla como en Externos (sesión 7). Los botones actúan sobre el usuario elegido en la tabla.
- * Las ventanas modales son las de siempre: RegistroUsuario (también para modificar) y CambiarContrasena.
+ * La ventana modal es la de siempre: RegistroUsuario (también para modificar).
  * Las reglas (no eliminarse a sí mismo, que quede algún administrador) las comprueba Empresa.
  */
 public class UsuariosController implements Initializable {
@@ -35,7 +36,7 @@ public class UsuariosController implements Initializable {
     @FXML private Label contadorLabel;
     @FXML private TableView<Usuario> tabla;
     @FXML private TableColumn<Usuario, String> dniCol, nombreCol, emailCol, telefonoCol, rolCol;
-    @FXML private Button eliminarButton, contrasenaButton, modificarButton;
+    @FXML private Button eliminarButton, modificarButton;
     @FXML private Tooltip eliminarTooltip;
 
     private Empresa empresa;
@@ -128,7 +129,6 @@ public class UsuariosController implements Initializable {
         Usuario elegido = tabla.getSelectionModel().getSelectedItem();
         boolean ninguno = elegido == null;
         modificarButton.setDisable(ninguno);
-        contrasenaButton.setDisable(ninguno);
         boolean usted = !ninguno && elegido == empresa.getUsuarioActual();
         eliminarButton.setDisable(ninguno || usted);
         eliminarTooltip.setText(usted ? "No puede eliminar su propio usuario" : "Dar de baja al usuario elegido");
@@ -189,22 +189,6 @@ public class UsuariosController implements Initializable {
             Utils.mostrarError("No se ha podido abrir la ventana", e.getMessage());
         } catch (IllegalArgumentException e) {
             Utils.mostrarError("No se ha podido modificar el usuario", e.getMessage());
-        }
-    }
-
-    // ---------- Cambiar la contraseña ----------
-    @FXML
-    private void handleContrasena(ActionEvent event) {
-        Usuario u = tabla.getSelectionModel().getSelectedItem();
-        try {
-            // la suya, pidiendo la actual (como en Mis datos); la de otro, sin pedirla
-            String nueva = CambiarContrasenaController.abrir(u, u == empresa.getUsuarioActual(), tabla);
-            if (nueva != null) {
-                empresa.cambiarContrasena(u, nueva);
-                Utils.avisar("Contraseña cambiada", u.getNombreCompleto());
-            }
-        } catch (IOException e) {
-            Utils.mostrarError("No se ha podido abrir la ventana", e.getMessage());
         }
     }
 

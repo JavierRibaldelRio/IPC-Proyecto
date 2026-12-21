@@ -26,7 +26,7 @@
             <!-- versión y autores -->
             <Label styleClass="seccion" text="Gestión G2 - Versión 1.1" />
             <Label text="Proyecto de IPC, curso 2026-27, grupo G2 (Doble Grado en ADE e Ingeniería Informática)." wrapText="true" />
-            <Label text="Autores: Javier Ribal del Río, Pau Minguet Micó, Xumaio Cheng y Sonia Chimeno." wrapText="true" />
+            <Label text="Autores: Javier Ribal del Río, Pau Minguet Micó, Xumiao Cheng y Sonia Chimeno." wrapText="true" />
             <Separator />
 
             <!-- usuarios de prueba: solo para probar los permisos de cada rol -->
@@ -43,7 +43,7 @@
                   <Label text="Pau Minguet Micó" GridPane.columnIndex="1" GridPane.rowIndex="2" />
                   <Label text="Ventas" GridPane.columnIndex="2" GridPane.rowIndex="2" />
                   <Label text="33333333P" GridPane.columnIndex="0" GridPane.rowIndex="3" />
-                  <Label text="Xumaio Cheng" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                  <Label text="Xumiao Cheng" GridPane.columnIndex="1" GridPane.rowIndex="3" />
                   <Label text="Almacén" GridPane.columnIndex="2" GridPane.rowIndex="3" />
                   <Label text="44444444A" GridPane.columnIndex="0" GridPane.rowIndex="4" />
                   <Label text="Sonia Chimeno" GridPane.columnIndex="1" GridPane.rowIndex="4" />

@@ -12,7 +12,8 @@
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
 
-<!-- Gestión de usuarios (solo administradores): dar de alta, modificar, cambiar la contraseña y eliminar.
+<!-- Gestión de usuarios (solo administradores): dar de alta, modificar y eliminar.
+     Las contraseñas no: cada usuario cambia la suya en Mis datos.
      Mismo esquema que Externos: buscador + tabla + botones abajo a la derecha ("Registrar" el último). -->
 <VBox spacing="14.0" styleClass="vista" stylesheets="@estilo.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="javafxmlapplication.UsuariosController">
    <children>
@@ -20,7 +21,7 @@
          <children>
             <Label styleClass="miga" text="Usuario  ›  Gestión de usuarios" />
             <Label styleClass="titulo" text="Gestión de usuarios" />
-            <Label styleClass="subtitulo" text="Solo administradores. Elija un usuario en la tabla para modificarlo, cambiar su contraseña o eliminarlo (doble clic: modificar)." />
+            <Label styleClass="subtitulo" text="Solo administradores. Elija un usuario en la tabla para modificarlo o eliminarlo (doble clic: modificar). Cada usuario cambia su contraseña en Mis datos." />
          </children>
       </VBox>
 
@@ -58,13 +59,6 @@
                   </ImageView>
                </graphic>
                <tooltip><Tooltip fx:id="eliminarTooltip" text="Dar de baja al usuario elegido" /></tooltip>
-            </Button>
-            <Button fx:id="contrasenaButton" mnemonicParsing="false" onAction="#handleContrasena" styleClass="secundario" text="Cambiar contraseña…">
-               <graphic>
-                  <ImageView fitHeight="14.0" fitWidth="14.0" pickOnBounds="true" preserveRatio="true">
-                     <image><Image url="@iconos/escudo-teal.png" /></image>
-                  </ImageView>
-               </graphic>
             </Button>
             <Button fx:id="modificarButton" mnemonicParsing="false" onAction="#handleModificar" styleClass="secundario" text="Modificar…">
                <graphic>
