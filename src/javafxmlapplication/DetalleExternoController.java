@@ -33,7 +33,8 @@ import modelo.Producto;
  */
 public class DetalleExternoController implements Initializable {
 
-    @FXML private Label nombreLabel, rolLabel, idLabel, nifTitulo, nifLabel, telefonoLabel, emailLabel, tablaTitulo;
+    @FXML private Label nombreLabel, rolLabel, idLabel, nifTitulo, nifLabel, telefonoLabel, emailLabel, tablaTitulo,
+                        confirmacionLabel;
     @FXML private HBox cifrasBox;
     @FXML private TableView<Operacion> tabla;
     @FXML private TableColumn<Operacion, LocalDate> fechaCol, vencimientoCol;
@@ -68,14 +69,22 @@ public class DetalleExternoController implements Initializable {
         estadoCol.setCellFactory(c -> new Utils.CeldaEstado<>());
         Utils.repartirColumnas(tabla);
 
+        // si la confirmación no se ve, que tampoco ocupe sitio (managed enlazado a visible, sesión 4)
+        confirmacionLabel.managedProperty().bind(confirmacionLabel.visibleProperty());
+        confirmacionLabel.setGraphic(Utils.icono("check-verde", 16));
+
         tabla.setRowFactory(t -> {
             Utils.FilaOperacion fila = new Utils.FilaOperacion();
             fila.getStyleClass().add("fila-clicable");
             fila.setOnMouseClicked(e -> {
                 if (!fila.isEmpty()) {
                     try {
-                        DetalleOperacionController.abrir(empresa, fila.getItem(), tabla);
-                        actualizarCifras();              // por si se ha registrado el cobro o el pago
+                        Operacion operacion = fila.getItem();
+                        confirmacionLabel.setVisible(false);     // era de la operación anterior
+                        if (DetalleOperacionController.abrir(empresa, operacion, tabla)) {
+                            actualizarCifras();
+                            confirmar(operacion);
+                        }
                     } catch (IOException ex) {
                         Utils.mostrarError("No se ha podido abrir el detalle", ex.getMessage());
                     }
@@ -123,6 +132,17 @@ public class DetalleExternoController implements Initializable {
                 pendiente == 0 ? Utils.BIEN : Utils.ATENCION));
         anadir(Utils.cifra("alerta", "VENCIDAS", String.valueOf(vencidas),
                 vencidas == 0 ? "ninguna fuera de plazo" : "fuera de plazo", vencidas > 0 ? Utils.MAL : Utils.BIEN));
+    }
+
+    /**
+     * Realimentación dentro de la ficha: la banda verde está en la ventana principal, que queda
+     * DETRÁS de esta ventana modal, así que el cobro o el pago se confirma también aquí.
+     */
+    private void confirmar(Operacion operacion) {
+        confirmacionLabel.setText((operacion.isVenta() ? "Cobro registrado:  " : "Pago registrado:  ")
+                + Utils.euros(operacion.getImporte()) + "  ·  " + operacion.getProducto()
+                + "  ·  " + operacion.getFechaRealizacion().format(Utils.FORMATO_FECHA));
+        confirmacionLabel.setVisible(true);
     }
 
     private void anadir(VBox cifra) {

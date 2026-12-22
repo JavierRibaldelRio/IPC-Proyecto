@@ -54,6 +54,8 @@
                   <Label fx:id="emailLabel" styleClass="dato" GridPane.columnIndex="2" GridPane.rowIndex="1" />
                </children>
             </GridPane>
+            <!-- confirmación del cobro o pago registrado desde esta ficha (oculta mientras no haya ninguno) -->
+            <Label fx:id="confirmacionLabel" maxWidth="1.7976931348623157E308" styleClass="confirmacion-ficha" text="Cobro registrado" visible="false" />
             <!-- cifras: las crea DetalleExternoController.actualizarCifras() -->
             <HBox fx:id="cifrasBox" spacing="12.0" />
             <HBox alignment="BOTTOM_LEFT">

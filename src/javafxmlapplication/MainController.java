@@ -17,6 +17,7 @@ import javafx.scene.control.MenuBar;
 import javafx.scene.control.MenuItem;
 import javafx.scene.control.SeparatorMenuItem;
 import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.HBox;
 import javafx.stage.FileChooser;
 import javafx.stage.Stage;
 import javafx.stage.Window;
@@ -43,6 +44,8 @@ public class MainController implements Initializable {
     @FXML private SeparatorMenuItem previsionSep;
     @FXML private Button avisosButton, ayudaButton;
     @FXML private Label mensajeLabel, detalleLabel, sinGuardarLabel;
+    @FXML private HBox confirmacionBox;                             // banda verde: "✔ Venta registrada ..."
+    @FXML private Label confirmacionLabel, confirmacionDetalleLabel;
 
     // las vistas (Node) y sus controladores: <fx:include fx:id="xxxView"> => campo xxxViewController
     @FXML private Node resumenView, usuarioView, usuariosView, ventasView, stockView, globalView, pagosView, cobrosView,
@@ -69,6 +72,8 @@ public class MainController implements Initializable {
         // aparece (listener sobre una property, sesión 4) volvemos a marcar el menú activo.
         menuBar.skinProperty().addListener((obs, antes, ahora) -> marcarMenu(menuActivo));
         usuarioBar.skinProperty().addListener((obs, antes, ahora) -> marcarMenu(menuActivo));
+        // si la banda de confirmación no se ve, que tampoco ocupe sitio (managed enlazado a visible, sesión 4)
+        confirmacionBox.managedProperty().bind(confirmacionBox.visibleProperty());
     }
 
     /** Lo llama JavaFXMLApplication justo después de cargar MainView.fxml. */
@@ -79,9 +84,10 @@ public class MainController implements Initializable {
         rolItem.setText("Rol: " + usuario.getRol());   // deshabilitado: solo informa
         aplicarPermisos();
 
-        // barra de estado: Utils.avisar() escribe en mensajeLabel y detalleLabel; "Cambios sin guardar"
+        // realimentación: Utils.avisar() escribe en la banda verde y en la barra de estado; "Cambios sin guardar"
         // solo se ve mientras la empresa tenga cambios pendientes (binding con una BooleanProperty, sesión 4)
         Utils.setBarraEstado(mensajeLabel, detalleLabel);
+        Utils.setBanda(confirmacionBox, confirmacionLabel, confirmacionDetalleLabel);
         sinGuardarLabel.visibleProperty().bind(empresa.sinGuardarProperty());
 
         // cada vista que necesita los datos recibe la empresa; las repetidas, además, su modo.
@@ -144,6 +150,7 @@ public class MainController implements Initializable {
 
     /** Pone la vista en el centro y resalta la opción de la barra a la que pertenece (clase CSS "activo", sesión 9). */
     private void mostrar(Node vista, Styleable opcion) {
+        Utils.ocultarConfirmacion();                    // era de lo que se hizo en la otra pantalla
         rootPane.setCenter(vista);
         marcarMenu(opcion);
     }
@@ -163,6 +170,12 @@ public class MainController implements Initializable {
         if (opcion != null) {
             opcion.getStyleClass().add("activo");
         }
+    }
+
+    /** La X de la banda de confirmación. */
+    @FXML
+    private void handleOcultarConfirmacion(ActionEvent event) {
+        Utils.ocultarConfirmacion();
     }
 
     // ---------- Navegación que usan otras vistas (Resumen y Avisos) ----------
@@ -310,12 +323,14 @@ public class MainController implements Initializable {
                     "Se han cargado los datos, pero su usuario no aparece en ellos.\n"
                     + "Inicie sesión con un usuario de ese fichero.");
             Utils.setBarraEstado(null, null);
-            JavaFXMLApplication.mostrarLogin();
+            Utils.setBanda(null, null, null);
+            JavaFXMLApplication.mostrarLogin(null);     // el aviso ya ha explicado qué ha pasado
         }
     }
 
     /** FileChooser que solo enseña ficheros .csv y empieza en la carpeta del último fichero usado. */
     private FileChooser crearSelector(String titulo) {
+        Utils.ocultarConfirmacion();                    // empieza otra acción (como en Utils.crearModal)
         FileChooser selector = new FileChooser();
         selector.setTitle(titulo);
         selector.getExtensionFilters().add(new FileChooser.ExtensionFilter("Ficheros CSV", "*.csv"));
@@ -337,7 +352,8 @@ public class MainController implements Initializable {
         if (Utils.confirmar("Cerrar sesión", "¿Seguro que quiere cerrar la sesión?")) {
             empresa.cerrarSesion();
             Utils.setBarraEstado(null, null);           // ya no hay ventana principal
-            JavaFXMLApplication.mostrarLogin();
+            Utils.setBanda(null, null, null);
+            JavaFXMLApplication.mostrarLogin("Sesión cerrada correctamente.");
         }
     }
 

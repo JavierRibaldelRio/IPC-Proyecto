@@ -113,6 +113,7 @@ public class UsuarioController implements Initializable {
 
     @FXML
     private void handleModificar(ActionEvent event) {
+        Utils.ocultarConfirmacion();     // si ahora cancela, no debe seguir poniendo "Datos guardados"
         editando.set(true);
         nombreField.requestFocus();
     }

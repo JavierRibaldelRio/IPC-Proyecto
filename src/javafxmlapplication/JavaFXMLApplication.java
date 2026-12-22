@@ -44,16 +44,22 @@ public class JavaFXMLApplication extends Application {
             }
         });
 
-        mostrarLogin();
+        mostrarLogin(null);
         stage.show();
     }
 
-    /** Pone la pantalla de inicio de sesión en la ventana. */
-    public static void mostrarLogin() throws IOException {
+    /**
+     * Pone la pantalla de inicio de sesión en la ventana.
+     * confirmacion = lo que se acaba de hacer ("Sesión cerrada..."), o null si no hay nada que confirmar.
+     */
+    public static void mostrarLogin(String confirmacion) throws IOException {
         FXMLLoader loader = new FXMLLoader(JavaFXMLApplication.class.getResource("LoginView.fxml"));
         Parent root = loader.load();
         LoginController controlador = loader.getController();
         controlador.setEmpresa(empresa);
+        if (confirmacion != null) {
+            controlador.confirmar(confirmacion);
+        }
         escena.setRoot(root);
         ventana.setTitle("Gestión G2 — Iniciar sesión");
     }

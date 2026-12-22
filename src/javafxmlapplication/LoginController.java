@@ -51,6 +51,11 @@ public class LoginController implements Initializable {
         avisoLabel.setVisible(true);
     }
 
+    /** Confirma en verde lo que se acaba de hacer. Lo usa JavaFXMLApplication al volver de cerrar la sesión. */
+    public void confirmar(String texto) {
+        mostrarAviso(texto, false);
+    }
+
     /** Lo llama JavaFXMLApplication después de cargar el FXML (paso de parámetros, sesión 6). */
     public void setEmpresa(Empresa empresa) {
         this.empresa = empresa;

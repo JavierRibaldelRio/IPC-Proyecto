@@ -314,6 +314,39 @@
     -fx-background-color: -ipo-rojo;
 }
 
+.confirmacion {                       /* banda verde debajo del menú: confirma la acción que se acaba de hacer */
+    -fx-background-color: -ipo-verde-suave;
+    -fx-border-color: transparent transparent -ipo-verde transparent;
+    -fx-border-width: 0 0 2 0;
+    -fx-padding: 8 14 8 18;
+}
+
+.confirmacion-titulo {                /* "Venta registrada" */
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -ipo-verde;
+}
+
+.confirmacion-ficha {                 /* lo mismo dentro de la ficha de un cliente o proveedor */
+    -fx-background-color: -ipo-verde-suave;
+    -fx-background-radius: 6;
+    -fx-text-fill: -ipo-verde;
+    -fx-font-weight: bold;
+    -fx-graphic-text-gap: 8;
+    -fx-padding: 8 12 8 12;
+}
+
+.button.cerrar-confirmacion {         /* la X de la banda */
+    -fx-background-color: transparent;
+    -fx-padding: 6;
+    -fx-cursor: hand;
+}
+
+.button.cerrar-confirmacion:hover {
+    -fx-background-color: rgba(0, 0, 0, 0.08);
+    -fx-background-radius: 12;
+}
+
 .barra-estado {                       /* franja de abajo con el último mensaje */
     -fx-background-color: white;
     -fx-border-color: -ipo-linea transparent transparent transparent;

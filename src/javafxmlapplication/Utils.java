@@ -94,7 +94,7 @@ public final class Utils {
     // ===================== Diálogos estándar (sesión 8) =====================
 
     // Los diálogos solo se usan para PREGUNTAR (confirmar) y para los ERRORES.
-    // Lo que ha ido bien se cuenta en la barra de estado (avisar), sin interrumpir.
+    // Lo que ha ido bien se confirma en la banda verde y en la barra de estado (avisar), sin interrumpir.
 
     /** Pregunta Aceptar / Cancelar. Devuelve true solo si el usuario pulsa Aceptar (la X devuelve un Optional vacío). */
     public static boolean confirmar(String titulo, String mensaje) {
@@ -130,16 +130,25 @@ public final class Utils {
      * con el resto de la aplicación, y el icono de la aplicación (sesión 9: stage.getIcons()).
      */
     private static void darEstilo(Alert alerta) {
+        ocultarConfirmacion();                 // la confirmación de la acción anterior ya no viene a cuento
         alerta.getDialogPane().getStylesheets().add(Utils.class.getResource("estilo.css").toExternalForm());
         Stage ventana = (Stage) alerta.getDialogPane().getScene().getWindow();
         ventana.getIcons().add(ICONO_APP);
     }
 
-    // ===================== Barra de estado (mensajes que no interrumpen) =====================
+    // ===================== Realimentación: confirmar lo que ha ido bien, sin interrumpir =====================
+
+    // Principio de realimentación: después de cada acción, la aplicación dice qué ha pasado. En dos sitios:
+    //   - la banda verde, debajo del menú: se ve bien y dura hasta que se cambia de pantalla, se empieza
+    //     otra acción o se pulsa su X (si no, parecería que confirma algo que no se ha hecho);
+    //   - la barra de estado, abajo: se queda siempre con el último resultado y su hora.
 
     // la ponen en MainController; null mientras no hay sesión
     private static Label barraEstado;      // el resultado, en negrita y con un icono de "hecho"
     private static Label barraDetalle;     // los datos del resultado, en gris
+    private static HBox banda;             // la banda verde y sus dos etiquetas
+    private static Label bandaResultado;
+    private static Label bandaDetalle;
 
     /** MainController le da a Utils las dos etiquetas de la barra de estado de la ventana principal. */
     public static void setBarraEstado(Label resultado, Label detalle) {
@@ -147,8 +156,22 @@ public final class Utils {
         barraDetalle = detalle;
     }
 
+    /** Lo mismo con la banda verde de confirmación. */
+    public static void setBanda(HBox caja, Label resultado, Label detalle) {
+        banda = caja;
+        bandaResultado = resultado;
+        bandaDetalle = detalle;
+    }
+
+    /** Quita la banda verde. La barra de estado no se toca: sigue diciendo cuál fue el último resultado. */
+    public static void ocultarConfirmacion() {
+        if (banda != null) {
+            banda.setVisible(false);
+        }
+    }
+
     /**
-     * Cuenta en la barra de estado que algo ha ido bien, sin abrir ninguna ventana:
+     * Confirma que algo ha ido bien (banda verde + barra de estado), sin abrir ninguna ventana:
      * "✔ Venta registrada   3 × Grapadoras · Cliente 2 · 450 € a cobrar antes del 16/01/2027   · 10:42".
      * resultado = qué ha pasado (corto); detalle = los datos que interesan.
      */
@@ -158,6 +181,11 @@ public final class Utils {
             barraEstado.setText(resultado);
             barraEstado.setGraphic(icono("check-verde", 16));
             barraDetalle.setText(detalle + "   ·  " + hora);
+        }
+        if (banda != null) {
+            bandaResultado.setText(resultado);
+            bandaDetalle.setText(detalle);
+            banda.setVisible(true);
         }
     }
 
@@ -169,6 +197,7 @@ public final class Utils {
      * Quien la llama hace después showAndWait() y pregunta al controlador qué ha pasado.
      */
     public static Stage crearModal(Parent root, String titulo, Node propietario) {
+        ocultarConfirmacion();                 // empieza otra acción: si se cancela, no debe quedar un "hecho"
         Stage stage = new Stage();
         stage.setTitle(titulo);
         stage.initModality(Modality.APPLICATION_MODAL);

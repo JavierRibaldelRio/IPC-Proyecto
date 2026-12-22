@@ -43,9 +43,10 @@ public class DetalleOperacionController implements Initializable {
 
     /**
      * Abre la ventana para una operación y, si el usuario pulsa Finalizar, registra el cobro/pago.
-     * Es static porque la usan dos vistas (Ventas y Tesorería) y así no se repite el código.
+     * Es static porque la usan varias vistas (Ventas, Tesorería...) y así no se repite el código.
+     * Devuelve true si se ha registrado: la ficha de externo lo usa para confirmarlo en su propia ventana.
      */
-    public static void abrir(Empresa empresa, Operacion operacion, Node propietario) throws IOException {
+    public static boolean abrir(Empresa empresa, Operacion operacion, Node propietario) throws IOException {
         FXMLLoader loader = new FXMLLoader(DetalleOperacionController.class.getResource("DetalleOperacion.fxml"));
         Parent root = loader.load();
         DetalleOperacionController controlador = loader.getController();
@@ -59,6 +60,7 @@ public class DetalleOperacionController implements Initializable {
                     Utils.euros(operacion.getImporte()) + "  ·  " + operacion.getExterno()
                     + "  ·  " + controlador.getFecha().format(Utils.FORMATO_FECHA));
         }
+        return controlador.isAceptado();
     }
 
     @Override
