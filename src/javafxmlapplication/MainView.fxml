@@ -42,7 +42,7 @@
    <top>
       <VBox>
          <children>
-            <!-- barra superior: logo y nombre, menú, Avisos y Ayuda (un clic), menú del usuario y apagar -->
+            <!-- barra superior: logo y nombre, menú, Avisos y Ayuda (un clic), menú del usuario y cerrar sesión -->
             <HBox alignment="CENTER_LEFT" spacing="6.0" styleClass="barra-superior">
                <children>
                   <ImageView fitHeight="26.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
@@ -61,7 +61,7 @@
                               <MenuItem mnemonicParsing="false" onAction="#handleGuardar" text="Guardar datos…"><graphic><ImageView fitHeight="16.0" fitWidth="16.0" pickOnBounds="true" preserveRatio="true"><image><Image url="@iconos/guardar-teal.png" /></image></ImageView></graphic><accelerator><KeyCodeCombination alt="UP" code="S" control="DOWN" meta="UP" shift="UP" shortcut="UP" /></accelerator></MenuItem>
                               <MenuItem mnemonicParsing="false" onAction="#handleAbrir" text="Abrir datos…"><graphic><ImageView fitHeight="16.0" fitWidth="16.0" pickOnBounds="true" preserveRatio="true"><image><Image url="@iconos/abrir-teal.png" /></image></ImageView></graphic><accelerator><KeyCodeCombination alt="UP" code="O" control="DOWN" meta="UP" shift="UP" shortcut="UP" /></accelerator></MenuItem>
                               <SeparatorMenuItem />
-                              <MenuItem mnemonicParsing="false" onAction="#handleSalir" text="Salir de la aplicación"><graphic><ImageView fitHeight="16.0" fitWidth="16.0" pickOnBounds="true" preserveRatio="true"><image><Image url="@iconos/salir-teal.png" /></image></ImageView></graphic></MenuItem>
+                              <MenuItem mnemonicParsing="false" onAction="#handleSalir" text="Salir de la aplicación"><graphic><ImageView fitHeight="16.0" fitWidth="16.0" pickOnBounds="true" preserveRatio="true"><image><Image url="@iconos/apagar-teal.png" /></image></ImageView></graphic></MenuItem>
                            </items>
                         </Menu>
                         <Menu fx:id="ventasMenu" mnemonicParsing="true" text="_Ventas">
@@ -121,13 +121,13 @@
                               <!-- solo administradores (MainController.aplicarPermisos) -->
                               <MenuItem fx:id="gestionItem" mnemonicParsing="false" onAction="#handleGestionUsuarios" text="Gestión de usuarios"><graphic><ImageView fitHeight="16.0" fitWidth="16.0" pickOnBounds="true" preserveRatio="true"><image><Image url="@iconos/escudo-teal.png" /></image></ImageView></graphic></MenuItem>
                               <SeparatorMenuItem />
-                              <MenuItem mnemonicParsing="false" onAction="#handleCerrarSesion" text="Cerrar sesión"><graphic><ImageView fitHeight="16.0" fitWidth="16.0" pickOnBounds="true" preserveRatio="true"><image><Image url="@iconos/apagar-teal.png" /></image></ImageView></graphic></MenuItem>
+                              <MenuItem mnemonicParsing="false" onAction="#handleCerrarSesion" text="Cerrar sesión"><graphic><ImageView fitHeight="16.0" fitWidth="16.0" pickOnBounds="true" preserveRatio="true"><image><Image url="@iconos/puerta-teal.png" /></image></ImageView></graphic></MenuItem>
                            </items>
                         </Menu>
                      </menus>
                   </MenuBar>
-                  <Button minWidth="-Infinity" mnemonicParsing="false" onAction="#handleCerrarSesion" styleClass="apagar">
-                     <graphic><ImageView fitHeight="18.0" fitWidth="18.0" pickOnBounds="true" preserveRatio="true"><image><Image url="@iconos/apagar-blanco.png" /></image></ImageView></graphic>
+                  <Button minWidth="-Infinity" mnemonicParsing="false" onAction="#handleCerrarSesion" styleClass="cerrar-sesion">
+                     <graphic><ImageView fitHeight="18.0" fitWidth="18.0" pickOnBounds="true" preserveRatio="true"><image><Image url="@iconos/puerta-blanco.png" /></image></ImageView></graphic>
                      <tooltip><Tooltip text="Cerrar sesión" /></tooltip>
                   </Button>
                </children>

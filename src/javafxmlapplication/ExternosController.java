@@ -27,7 +27,7 @@ import modelo.Externo;
 
 /**
  * B18 - Clientes (T27, T28), B20 - Proveedores (T29, T30) y Externos → Todos (los dos juntos).
- * Buscador + tabla + "Registrar ...". Un clic en una fila abre la ficha del cliente o proveedor.
+ * Buscador + tabla + un botón "Registrar ..." (en Todos, el formulario pregunta si es cliente o proveedor). Un clic en una fila abre la ficha del cliente o proveedor.
  * Un solo controlador para las tres vistas: lo que cambia (textos, lista, columnas) lo fija configurar().
  */
 public class ExternosController implements Initializable {
@@ -43,7 +43,7 @@ public class ExternosController implements Initializable {
     @FXML private TableView<Externo> tabla;
     @FXML private TableColumn<Externo, Integer> idCol;
     @FXML private TableColumn<Externo, String> rolCol, nombreCol, nifCol, telefonoCol, emailCol;
-    @FXML private Button nuevoClienteButton, nuevoProveedorButton;
+    @FXML private Button registrarButton;
 
     private Empresa empresa;
     private String modo;                     // TODOS, Externo.CLIENTE o Externo.PROVEEDOR
@@ -111,14 +111,11 @@ public class ExternosController implements Initializable {
         tabla.setPlaceholder(new Label(todos ? "No hay clientes ni proveedores que coincidan."
                 : clientes ? "No hay clientes que coincidan." : "No hay proveedores que coincidan."));
 
-        // en Clientes y Proveedores sobran la columna Rol y los botones de rol; cada uno registra lo suyo
+        // en Clientes y Proveedores sobran la columna Rol y los botones de rol
         rolBox.setVisible(todos);
         rolBox.setManaged(todos);
         rolCol.setVisible(todos);
-        nuevoClienteButton.setVisible(todos || clientes);
-        nuevoClienteButton.setManaged(todos || clientes);
-        nuevoProveedorButton.setVisible(todos || !clientes);
-        nuevoProveedorButton.setManaged(todos || !clientes);
+        registrarButton.setText(todos ? "Registrar Externo" : clientes ? "Registrar Cliente" : "Registrar Proveedor");
         Utils.repartirColumnas(tabla);
 
         // la tabla muestra la lista de la empresa, filtrada y ordenable (sesión 7)
@@ -163,27 +160,27 @@ public class ExternosController implements Initializable {
     }
 
     @FXML
-    private void handleNuevoCliente(ActionEvent event) throws IOException {
-        abrirRegistro(Externo.CLIENTE);
+    private void handleRegistrar(ActionEvent event) throws IOException {
+        // en Clientes y Proveedores el tipo ya se sabe; en Todos (null) lo pregunta el formulario
+        abrirRegistro(modo.equals(TODOS) ? null : modo);
     }
 
-    @FXML
-    private void handleNuevoProveedor(ActionEvent event) throws IOException {
-        abrirRegistro(Externo.PROVEEDOR);
-    }
-
-    /** B19 / B21: formulario modal de registro. Público: también lo usa Resumen (acceso rápido). */
+    /**
+     * B19 / B21: formulario modal de registro. rol = Externo.CLIENTE, Externo.PROVEEDOR o null (que lo pregunte).
+     * Público: también lo usa Resumen (acceso rápido).
+     */
     public void abrirRegistro(String rol) throws IOException {
         FXMLLoader loader = new FXMLLoader(getClass().getResource("RegistroExterno.fxml"));
         Parent root = loader.load();
         RegistroExternoController controlador = loader.getController();
         controlador.initData(empresa, rol);
 
-        Utils.crearModal(root, rol.equals(Externo.CLIENTE) ? "Registrar cliente" : "Registrar proveedor", tabla)
-             .showAndWait();
+        String titulo = rol == null ? "Registrar externo"
+                : rol.equals(Externo.CLIENTE) ? "Registrar cliente" : "Registrar proveedor";
+        Utils.crearModal(root, titulo, tabla).showAndWait();
 
         if (controlador.isAceptado()) {
-            Externo nuevo = empresa.registrarExterno(rol, controlador.getNif(), controlador.getNombre(),
+            Externo nuevo = empresa.registrarExterno(controlador.getRol(), controlador.getNif(), controlador.getNombre(),
                     controlador.getTelefono(), controlador.getEmail());
             buscarField.clear();                              // que se vea en la tabla
             todosToggle.setSelected(true);

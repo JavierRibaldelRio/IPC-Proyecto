@@ -8,6 +8,8 @@
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.PasswordField?>
 <?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ToggleButton?>
+<?import javafx.scene.control.ToggleGroup?>
 <?import javafx.scene.control.Tooltip?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
@@ -19,6 +21,9 @@
 
 <!-- B19 - Registrar cliente y B21 - Registrar proveedor (ventana modal). Mismo esquema que RegistroUsuario. -->
 <VBox prefWidth="660.0" styleClass="fondo" stylesheets="@estilo.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="javafxmlapplication.RegistroExternoController">
+   <fx:define>
+      <ToggleGroup fx:id="rolGroup" />
+   </fx:define>
    <children>
       <!-- cabecera: icono + título + explicación -->
       <HBox alignment="CENTER_LEFT" spacing="14.0" styleClass="cabecera-modal">
@@ -39,6 +44,26 @@
          <Label styleClass="nota" text="Los campos con * son obligatorios.">
             <graphic><Label styleClass="obligatorio" text="*" /></graphic>
          </Label>
+         <!-- tipo de externo: solo se pregunta desde Externos → Todos (initData con rol null).
+              Va fuera del GridPane para que, al ocultarla, no quede un hueco; mismas medidas que sus columnas -->
+         <HBox fx:id="tipoBox" alignment="CENTER_LEFT" spacing="12.0">
+            <children>
+               <HBox alignment="CENTER_RIGHT" minWidth="-Infinity" prefWidth="110.0">
+                  <children>
+                     <Label contentDisplay="RIGHT" text="Tipo:">
+                        <graphic><Label styleClass="obligatorio" text="*" /></graphic>
+                     </Label>
+                  </children>
+               </HBox>
+               <HBox>
+                  <children>
+                     <ToggleButton fx:id="clienteToggle" minWidth="140.0" mnemonicParsing="false" styleClass="filtro, primero" text="Cliente" toggleGroup="$rolGroup" />
+                     <ToggleButton fx:id="proveedorToggle" minWidth="140.0" mnemonicParsing="false" styleClass="filtro, ultimo" text="Proveedor" toggleGroup="$rolGroup" />
+                  </children>
+               </HBox>
+               <Label fx:id="tipoLabel" styleClass="nota" text="Elija uno para poder registrar" />
+            </children>
+         </HBox>
          <GridPane hgap="12.0" vgap="12.0">
             <columnConstraints>
                <ColumnConstraints halignment="RIGHT" minWidth="-Infinity" prefWidth="110.0" />

@@ -63,17 +63,10 @@
          </columns>
       </TableView>
 
-      <!-- "Registrar" abajo a la derecha (evaluación del prototipo); en "Todos" se ven los dos botones -->
+      <!-- "Registrar" abajo a la derecha (evaluación del prototipo); un solo botón: en "Todos", el formulario pregunta el tipo -->
       <HBox alignment="CENTER_RIGHT" spacing="10.0">
          <children>
-            <Button fx:id="nuevoClienteButton" mnemonicParsing="false" onAction="#handleNuevoCliente" styleClass="primario" text="Registrar Cliente">
-               <graphic>
-                  <ImageView fitHeight="14.0" fitWidth="14.0" pickOnBounds="true" preserveRatio="true">
-                     <image><Image url="@iconos/mas-blanco.png" /></image>
-                  </ImageView>
-               </graphic>
-            </Button>
-            <Button fx:id="nuevoProveedorButton" mnemonicParsing="false" onAction="#handleNuevoProveedor" styleClass="primario" text="Registrar Proveedor">
+            <Button fx:id="registrarButton" mnemonicParsing="false" onAction="#handleRegistrar" styleClass="primario" text="Registrar Externo">
                <graphic>
                   <ImageView fitHeight="14.0" fitWidth="14.0" pickOnBounds="true" preserveRatio="true">
                      <image><Image url="@iconos/mas-blanco.png" /></image>

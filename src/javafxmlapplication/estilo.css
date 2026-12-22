@@ -22,7 +22,8 @@
     -ipo-rojo: #c62828;              /* errores, vencidos, bajo umbral */
     -ipo-rojo-suave: #fde4e4;
     -ipo-ambar: #a16207;             /* pendientes, vence pronto: amarillo oscuro (que no se confunda con el rojo) */
-    -ipo-ambar-suave: #fef9c3;
+    -ipo-ambar-suave: #fefce8;       /* fondo casi crema: avisa sin llenar la pantalla de amarillo */
+    -ipo-ambar-borde: #d6b04a;       /* borde de las etiquetas y franja de las filas: el fondo solo se ve poco */
     -ipo-verde: #15803d;             /* cobrado / pagado, todo en orden */
     -ipo-verde-suave: #dcfce7;
 
@@ -303,14 +304,14 @@
     -fx-text-fill: -ipo-primario-oscuro;
 }
 
-.button.apagar {                      /* cerrar sesión: botón redondo con el icono de apagado */
+.button.cerrar-sesion {               /* cerrar sesión: botón redondo con una puerta de salida */
     -fx-background-color: rgba(255, 255, 255, 0.14);
     -fx-background-radius: 20;
     -fx-padding: 7;
     -fx-cursor: hand;
 }
 
-.button.apagar:hover {
+.button.cerrar-sesion:hover {
     -fx-background-color: -ipo-rojo;
 }
 
@@ -362,8 +363,9 @@
 
 .sin-guardar {                        /* "Cambios sin guardar" en la barra de estado */
     -fx-text-fill: -ipo-ambar;
-    -fx-background-color: -ipo-ambar-suave;
-    -fx-background-radius: 10;
+    -fx-background-color: -ipo-ambar-borde, -ipo-ambar-suave;   /* dos fondos: el de debajo asoma 1 px y hace de borde */
+    -fx-background-insets: 0, 1;
+    -fx-background-radius: 10, 9;
     -fx-padding: 2 10 2 10;
     -fx-font-size: 12px;
 }
@@ -416,7 +418,7 @@
 /* tonos (Utils.BIEN, ATENCION, MAL, DESTACADA): colorean el círculo y el valor, nunca el borde */
 .bien .cifra-icono     { -fx-background-color: -ipo-verde; }
 .bien .cifra-valor     { -fx-text-fill: -ipo-verde; }
-.atencion .cifra-icono { -fx-background-color: #eab308; }
+.atencion .cifra-icono { -fx-background-color: #ca8a04; }
 .atencion .cifra-valor { -fx-text-fill: -ipo-ambar; }
 .mal .cifra-icono      { -fx-background-color: -ipo-rojo; }
 .mal .cifra-valor      { -fx-text-fill: -ipo-rojo; }
@@ -501,7 +503,12 @@
     -fx-font-weight: bold;
 }
 
-.etiqueta.pendiente { -fx-background-color: -ipo-ambar-suave; -fx-text-fill: -ipo-ambar; }
+.etiqueta.pendiente {                 /* fondo suave con borde fino (dos fondos, como los botones de filtro) */
+    -fx-background-color: -ipo-ambar-borde, -ipo-ambar-suave;
+    -fx-background-insets: 0, 1;
+    -fx-background-radius: 10, 9;
+    -fx-text-fill: -ipo-ambar;
+}
 .etiqueta.realizada { -fx-background-color: -ipo-verde-suave; -fx-text-fill: -ipo-verde; }
 .etiqueta.vencida   { -fx-background-color: -ipo-rojo-suave;  -fx-text-fill: -ipo-rojo; }
 .etiqueta.cliente   { -fx-background-color: -ipo-primario-claro; -fx-text-fill: -ipo-primario-oscuro; }
@@ -611,10 +618,11 @@
     -fx-text-fill: #8a96a1;
 }
 
-.table-row-cell:vence-pronto {               /* vence en 10 días o menos: fondo ámbar suave
-                                                (el prototipo decía borde rojo; se confundía con
-                                                las vencidas y con un error, ver CLAUDE.md) */
-    -fx-background-color: -ipo-ambar-suave;
+.table-row-cell:vence-pronto {               /* vence en 10 días o menos: fondo ámbar muy suave y una
+                                                franja más oscura a la izquierda (el prototipo decía
+                                                borde rojo; se confundía con las vencidas) */
+    -fx-background-color: -ipo-linea, -ipo-ambar-borde, -ipo-ambar-suave;
+    -fx-background-insets: 0, 0 0 1 0, 0 0 1 4;
 }
 
 .table-row-cell:vence-pronto .table-cell {
@@ -622,7 +630,7 @@
 }
 
 .table-row-cell:vence-pronto .etiqueta.pendiente {   /* que la etiqueta se vea sobre el fondo ámbar */
-    -fx-background-color: white;
+    -fx-background-color: -ipo-ambar-borde, white;
 }
 
 .table-row-cell:vencida {                    /* ya vencida: fondo rojo */
@@ -631,6 +639,12 @@
 
 .table-row-cell:vencida .table-cell {
     -fx-text-fill: #7f1d1d;
+}
+
+.table-row-cell:vencida .etiqueta.pendiente {        /* sobre el fondo rojo, sin mezclar con el amarillo */
+    -fx-background-color: white;
+    -fx-background-insets: 0;
+    -fx-text-fill: -ipo-rojo;
 }
 
 .table-row-cell:vence-pronto:selected,
@@ -653,8 +667,9 @@
     -fx-text-fill: #8a96a1;
 }
 
-.leyenda-vence-pronto {
-    -fx-background-color: -ipo-ambar-suave;
+.leyenda-vence-pronto {                /* con la misma franja que las filas */
+    -fx-background-color: -ipo-ambar-borde, -ipo-ambar-suave;
+    -fx-background-insets: 0, 0 0 0 4;
     -fx-text-fill: #713f12;
 }
 
@@ -744,6 +759,10 @@
 
 .aviso-tabla-cabecera .etiqueta {     /* que la etiqueta "Activo" se vea sobre el fondo de color */
     -fx-background-color: white;
+}
+
+.aviso-tabla.atencion .aviso-tabla-cabecera .etiqueta.pendiente {
+    -fx-background-color: -ipo-ambar-borde, white;
 }
 
 .aviso-tabla-titulo {
